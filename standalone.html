@@ -1,0 +1,4316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T3CODE · ARCHITECTURAL PLAN (DWG VM-T3C0DE)</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-sheet: #F2EFE9;
+  --bg-frame: #F5F2EB;
+  --ink-primary: #1D1E1C;
+  --ink-secondary: #6B685F;
+  --ink-muted: #9E9A8F;
+  --line-border: #CEC9BD;
+  --line-dark: #A5A095;
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-border: #D8D3C8;
+
+  /* Category Architectural Washes */
+  --cat-sys: #5A738E;
+  --cat-ui: #589390;
+  --cat-dat: #C6A664;
+  --cat-cfg: #C07A57;
+  --cat-inf: #A85D6E;
+
+  --accent-red: #B84A39;
+  --accent-green: #2E8B57;
+
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-sheet);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ============================================================================
+   MAIN DRAFTING SHEET LAYOUT
+   ============================================================================ */
+.drafting-sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  padding: 14px 28px 14px 28px;
+  background-image: radial-gradient(rgba(29, 30, 28, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* ============================================================================
+   TOP ARCHITECTURAL HEADER BAR
+   ============================================================================ */
+.header-bar {
+  display: grid;
+  grid-template-columns: 1fr 340px 100px;
+  align-items: center;
+  height: 54px;
+  border-top: 1px solid var(--line-border);
+  border-bottom: 1px solid var(--line-border);
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.header-section {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.header-left {
+  padding-right: 20px;
+}
+
+.plan-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-primary);
+  margin-bottom: 4px;
+}
+
+.plan-title .dot {
+  color: var(--ink-secondary);
+  margin: 0 3px;
+}
+
+.plan-subtitle {
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+  text-transform: uppercase;
+}
+
+.header-center {
+  border-left: 1px solid var(--line-border);
+  border-right: 1px solid var(--line-border);
+  padding: 0 18px;
+}
+
+.dwg-code {
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+  margin-bottom: 6px;
+}
+
+.legend-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 3px;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.legend-item:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+.legend-item.dimmed {
+  opacity: 0.3;
+}
+
+.legend-item.active {
+  background-color: rgba(29, 30, 28, 0.08);
+  font-weight: 700;
+}
+
+.swatch {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+  border: 1px solid rgba(29, 30, 28, 0.45);
+}
+
+.swatch-sys { background-color: var(--cat-sys); }
+.swatch-ui  { background-color: var(--cat-ui); }
+.swatch-dat { background-color: var(--cat-dat); }
+.swatch-cfg { background-color: var(--cat-cfg); }
+.swatch-inf { background-color: var(--cat-inf); }
+
+.header-right {
+  align-items: center;
+  justify-content: center;
+}
+
+.compass-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  gap: 2px;
+}
+
+.compass-n {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ink-primary);
+}
+
+.compass-circle {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--ink-secondary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.compass-widget:hover .compass-circle {
+  border-color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+#compass-arrow {
+  transition: transform 0.1s linear;
+}
+
+/* ============================================================================
+   MAIN DRAFTING VIEWPORT & ELEVATION RULER
+   ============================================================================ */
+.viewport-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.elevation-ruler {
+  width: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+}
+
+.ruler-line {
+  height: 132px;
+  border-left: 1px solid var(--line-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+}
+
+.ruler-tick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 1px;
+}
+
+.ruler-tick::before {
+  content: '';
+  width: 5px;
+  height: 1px;
+  background-color: var(--line-dark);
+  display: block;
+}
+
+.ruler-tick span {
+  font-size: 8.5px;
+  color: var(--ink-secondary);
+  padding-left: 4px;
+  letter-spacing: 0.04em;
+}
+
+.canvas-frame {
+  position: relative;
+  flex: 1;
+  background-color: var(--bg-frame);
+  border: 1px solid var(--line-border);
+  overflow: hidden;
+  box-shadow: inset 0 0 40px rgba(210, 204, 190, 0.25);
+}
+
+#blueprint-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+
+#blueprint-canvas:active {
+  cursor: grabbing;
+}
+
+/* Corner Crop Marks */
+.crop-mark {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.crop-tl {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid var(--ink-secondary);
+  border-left: 1.5px solid var(--ink-secondary);
+}
+
+.crop-tr {
+  top: -1px;
+  right: -1px;
+  border-top: 1.5px solid var(--ink-secondary);
+  border-right: 1.5px solid var(--ink-secondary);
+}
+
+.crop-bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 1.5px solid var(--ink-secondary);
+  border-left: 1.5px solid var(--ink-secondary);
+}
+
+.crop-br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid var(--ink-secondary);
+  border-right: 1.5px solid var(--ink-secondary);
+}
+
+/* ============================================================================
+   TOP-RIGHT FLOATING TOOLBAR PILL
+   ============================================================================ */
+.floating-toolbar {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(29, 30, 28, 0.06);
+  z-index: 10;
+}
+
+.tool-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tool-btn:hover {
+  color: var(--ink-primary);
+  background: rgba(29, 30, 28, 0.05);
+}
+
+.tool-btn.active {
+  color: var(--ink-primary);
+  background: rgba(29, 30, 28, 0.07);
+  border-color: rgba(29, 30, 28, 0.14);
+}
+
+.tool-pill-btn {
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 11px;
+  background: #FFFFFF;
+  border: 1px solid var(--line-border);
+  border-radius: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tool-pill-btn:hover {
+  border-color: var(--ink-secondary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 18px;
+  background-color: var(--line-border);
+  margin: 0 3px;
+}
+
+.export-wrapper {
+  position: relative;
+}
+
+.export-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 215px;
+  background: #FFFFFF;
+  border: 1px solid var(--line-dark);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(29, 30, 28, 0.12);
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 30;
+}
+
+.export-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 9px;
+  background: none;
+  border: none;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.export-option:hover {
+  background: var(--bg-sheet);
+}
+
+.export-ext {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 5px;
+  background: var(--bg-sheet);
+  border: 1px solid var(--line-border);
+  border-radius: 3px;
+}
+
+/* ============================================================================
+   ARCHITECTURAL BUILDING INSPECTOR CARD
+   ============================================================================ */
+.inspector-card {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 230px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line-dark);
+  padding: 10px 12px;
+  z-index: 15;
+  box-shadow: 0 4px 14px rgba(29, 30, 28, 0.06);
+  pointer-events: none;
+}
+
+.inspector-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.insp-badge {
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  color: #fff;
+  background: var(--cat-sys);
+  letter-spacing: 0.05em;
+}
+
+.insp-district {
+  font-size: 9px;
+  color: var(--ink-secondary);
+  letter-spacing: 0.05em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.insp-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line-border);
+  padding-bottom: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.insp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+}
+
+.insp-cell {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+}
+
+.insp-label {
+  color: var(--ink-secondary);
+}
+
+.insp-val {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+/* ============================================================================
+   BOTTOM FLOATING GIT TIMELINE PILL
+   ============================================================================ */
+.timeline-pill {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 40px));
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 9px 14px 8px 14px;
+  box-shadow: 0 6px 22px rgba(29, 30, 28, 0.07);
+  z-index: 10;
+}
+
+.timeline-top-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.timeline-play-btn {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.timeline-play-btn:hover {
+  color: var(--ink-primary);
+}
+
+.scrubber-container {
+  position: relative;
+  flex: 1;
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.scrubber-ticks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 3px;
+  height: 8px;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--line-border) 0px,
+    var(--line-border) 1px,
+    transparent 1px,
+    transparent 10px
+  );
+  pointer-events: none;
+}
+
+#timeline-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: var(--accent-red);
+  outline: none;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+}
+
+#timeline-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  background: var(--accent-red);
+  border: 1px solid var(--ink-primary);
+  transform: rotate(45deg);
+  cursor: grab;
+  transition: transform 0.12s ease;
+}
+
+#timeline-slider::-webkit-slider-thumb:hover {
+  transform: rotate(45deg) scale(1.25);
+}
+
+#timeline-slider::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  background: var(--accent-red);
+  border: 1px solid var(--ink-primary);
+  border-radius: 0;
+  transform: rotate(45deg);
+  cursor: grab;
+}
+
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  background: rgba(29, 30, 28, 0.05);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.live-badge.active {
+  color: var(--ink-primary);
+  background: rgba(46, 139, 87, 0.1);
+  border-color: rgba(46, 139, 87, 0.25);
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--ink-muted);
+}
+
+.live-badge.active .live-dot {
+  background-color: var(--accent-green);
+}
+
+.timeline-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+#commit-count {
+  color: var(--ink-primary);
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.mono-sha {
+  color: var(--ink-primary);
+}
+
+.commit-msg {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================================================
+   BOTTOM ENGINEERING TITLE BLOCK (FOOTER BAR)
+   ============================================================================ */
+.footer-bar {
+  display: grid;
+  grid-template-columns: 1fr 220px 260px;
+  align-items: center;
+  height: 54px;
+  margin-top: 10px;
+  border-top: 1px solid var(--line-border);
+  padding-top: 6px;
+  flex-shrink: 0;
+}
+
+.footer-col {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.footer-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, auto);
+  row-gap: 6px;
+  column-gap: 12px;
+  padding-right: 16px;
+}
+
+.metric-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  color: var(--ink-primary);
+}
+
+.m-box {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  border: 1px solid rgba(29, 30, 28, 0.55);
+}
+
+.m-sys { background-color: rgba(90, 115, 142, 0.45); }
+.m-ui  { background-color: rgba(88, 147, 144, 0.45); }
+.m-dat { background-color: rgba(198, 166, 100, 0.45); }
+.m-cfg { background-color: rgba(192, 122, 87, 0.45); }
+.m-inf { background-color: rgba(168, 93, 110, 0.45); }
+
+.footer-center {
+  border-left: 1px solid var(--line-border);
+  border-right: 1px solid var(--line-border);
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.project-num {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-primary);
+}
+
+.scale-bar-graphic {
+  width: 84px;
+  height: 5px;
+  border-bottom: 1px solid var(--ink-secondary);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.scale-bar-graphic .tick-end {
+  width: 1px;
+  height: 5px;
+  background: var(--ink-secondary);
+}
+
+.scale-bar-graphic .tick-mid {
+  width: 1px;
+  height: 3px;
+  background: var(--ink-secondary);
+}
+
+.scale-caption {
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+}
+
+.footer-right {
+  padding-left: 18px;
+  gap: 6px;
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  color: var(--ink-secondary);
+}
+
+.summary-pair {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.summary-pair strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.sloc-strong strong {
+  font-weight: 700;
+}
+
+/* === CLI Studio & Search Extensions === */
+/* ==========================================================================
+   Toolbar Search & Autocomplete Popover
+   ========================================================================== */
+.search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.toolbar-search {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: #1D1E1C;
+  background-color: #F2EFE9;
+  border: 1px solid rgba(29, 30, 28, 0.16);
+  border-radius: 3px;
+  padding: 5px 10px;
+  width: 175px;
+  outline: none;
+  transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.toolbar-search::placeholder {
+  color: rgba(29, 30, 28, 0.42);
+}
+
+.toolbar-search:focus {
+  width: 230px;
+  background-color: #FAF8F3;
+  border-color: #C07A57;
+  box-shadow: 0 0 0 2px rgba(192, 122, 87, 0.14);
+}
+
+.search-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 280px;
+  max-height: 240px;
+  overflow-y: auto;
+  background-color: #FAF8F3;
+  border: 1px solid rgba(29, 30, 28, 0.16);
+  border-radius: 4px;
+  box-shadow: 0 10px 28px rgba(29, 30, 28, 0.12), 0 2px 6px rgba(29, 30, 28, 0.06);
+  z-index: 120;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.search-popover[hidden] {
+  display: none !important;
+}
+
+.search-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: #1D1E1C;
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.search-item::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--dot-color, #C07A57);
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(29, 30, 28, 0.15);
+}
+
+.search-item:hover,
+.search-item.active {
+  background-color: #F2EFE9;
+  color: #C07A57;
+}
+
+/* ==========================================================================
+   Local Directory / Repo Scan Popover
+   ========================================================================== */
+.scan-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.scan-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 310px;
+  background-color: #FAF8F3;
+  border: 1px solid rgba(29, 30, 28, 0.18);
+  border-radius: 4px;
+  box-shadow: 0 12px 32px rgba(29, 30, 28, 0.14), 0 2px 6px rgba(29, 30, 28, 0.06);
+  padding: 14px;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scan-popover[hidden] {
+  display: none !important;
+}
+
+.scan-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(29, 30, 28, 0.65);
+  margin: 0;
+}
+
+.scan-input {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: #1D1E1C;
+  background-color: #F2EFE9;
+  border: 1px solid rgba(29, 30, 28, 0.18);
+  border-radius: 3px;
+  padding: 7px 9px;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.scan-input:focus {
+  background-color: #FAF8F3;
+  border-color: #C07A57;
+}
+
+.scan-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.scan-btn-primary,
+.scan-btn-secondary {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.scan-btn-primary {
+  background-color: #C07A57;
+  color: #FAF8F3;
+  border: 1px solid #C07A57;
+}
+
+.scan-btn-primary:hover {
+  background-color: #ab6846;
+  border-color: #ab6846;
+}
+
+.scan-btn-secondary {
+  background-color: transparent;
+  color: #1D1E1C;
+  border: 1px solid rgba(29, 30, 28, 0.2);
+}
+
+.scan-btn-secondary:hover {
+  background-color: #F2EFE9;
+  border-color: rgba(29, 30, 28, 0.35);
+}
+
+.scan-status {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: rgba(29, 30, 28, 0.72);
+  min-height: 14px;
+  word-break: break-word;
+}
+
+/* ==========================================================================
+   Inspector Dependency Chips
+   ========================================================================== */
+.insp-deps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-height: 90px;
+  overflow-y: auto;
+  padding: 2px 2px 4px 0;
+  margin-top: 5px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(29, 30, 28, 0.22) transparent;
+}
+
+.insp-deps::-webkit-scrollbar {
+  width: 4px;
+}
+
+.insp-deps::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.insp-deps::-webkit-scrollbar-thumb {
+  background-color: rgba(29, 30, 28, 0.22);
+  border-radius: 2px;
+}
+
+.insp-deps-label {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: rgba(29, 30, 28, 0.52);
+  margin-top: 12px;
+}
+
+.insp-dep-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  color: #1D1E1C;
+  background-color: #F2EFE9;
+  border: 1px solid rgba(29, 30, 28, 0.14);
+  border-radius: 3px;
+  padding: 3px 7px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.1s ease;
+}
+
+.insp-dep-chip:hover {
+  background-color: #FAF8F3;
+  border-color: #C07A57;
+  color: #C07A57;
+  transform: translateY(-1px);
+}
+
+.insp-dep-chip:active {
+  transform: translateY(0);
+}
+
+</style>
+</head>
+<body>
+  <div class="drafting-sheet">
+    <!-- TOP ARCHITECTURAL HEADER BAR -->
+    <header class="header-bar">
+      <div class="header-section header-left">
+        <h1 id="plan-title" class="plan-title">T3CODE <span class="dot">·</span> ARCHITECTURAL PLAN</h1>
+        <div class="plan-subtitle" id="stat-summary">
+          13 DISTRICTS · 143 BUILDINGS · 116 VIADUCTS · 9 CONDUITS
+        </div>
+      </div>
+
+      <div class="header-section header-center">
+        <div id="dwg-code" class="dwg-code">DWG VM-T3C0DE · AXONOMETRIC</div>
+        <div class="legend-bar" id="category-legend" role="group" aria-label="Architecture Layer Filter">
+          <button class="legend-item" data-cat="SYS" title="Filter System / Core Services">
+            <span class="swatch swatch-sys"></span>
+            <span class="legend-label">SYS</span>
+          </button>
+          <button class="legend-item" data-cat="UI" title="Filter User Interface & Client">
+            <span class="swatch swatch-ui"></span>
+            <span class="legend-label">UI</span>
+          </button>
+          <button class="legend-item" data-cat="DAT" title="Filter Data & Schemas">
+            <span class="swatch swatch-dat"></span>
+            <span class="legend-label">DAT</span>
+          </button>
+          <button class="legend-item" data-cat="CFG" title="Filter Configuration & Tooling">
+            <span class="swatch swatch-cfg"></span>
+            <span class="legend-label">CFG</span>
+          </button>
+          <button class="legend-item" data-cat="INF" title="Filter Infrastructure & Scripts">
+            <span class="swatch swatch-inf"></span>
+            <span class="legend-label">INF</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-section header-right">
+        <div class="compass-widget" id="compass-reset" title="Click to reset North orientation">
+          <span class="compass-n">N</span>
+          <div class="compass-circle">
+            <svg id="compass-arrow" viewBox="0 0 24 24" width="18" height="18">
+              <line x1="4" y1="12" x2="19" y2="12" stroke="#1D1E1C" stroke-width="1.4" />
+              <polyline points="14,8.5 19.5,12 14,15.5" fill="none" stroke="#1D1E1C" stroke-width="1.4" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN DRAFTING VIEWPORT -->
+    <main class="viewport-wrapper">
+      <!-- Vertical Floor Elevation Scale Ruler -->
+      <aside class="elevation-ruler" aria-hidden="true">
+        <div class="ruler-line">
+          <div class="ruler-tick"><span>F6</span></div>
+          <div class="ruler-tick"><span>F5</span></div>
+          <div class="ruler-tick"><span>F4</span></div>
+          <div class="ruler-tick"><span>F3</span></div>
+          <div class="ruler-tick"><span>F2</span></div>
+          <div class="ruler-tick"><span>F1</span></div>
+        </div>
+      </aside>
+
+      <!-- Inner Framed Sheet with Crop Marks -->
+      <div class="canvas-frame" id="canvas-container">
+        <!-- 4 Corner Crop Marks -->
+        <div class="crop-mark crop-tl"></div>
+        <div class="crop-mark crop-tr"></div>
+        <div class="crop-mark crop-bl"></div>
+        <div class="crop-mark crop-br"></div>
+
+        <!-- Interactive Axonometric Canvas -->
+        <canvas id="blueprint-canvas"></canvas>
+
+        <!-- Top-Right Floating Pill Toolbar -->
+        <div class="floating-toolbar" role="toolbar" aria-label="Drafting Controls">
+          <div class="search-wrapper">
+            <input id="module-search" class="toolbar-search" type="search" placeholder="Find module (/)" aria-label="Find module" />
+            <div id="search-results" class="search-popover hidden"></div>
+          </div>
+
+          <div class="scan-wrapper">
+            <button id="btn-scan" class="tool-pill-btn" title="Scan Local Repo or Load JSON">
+              <span>Scan / Open</span>
+            </button>
+            <div id="scan-popover" class="scan-popover hidden">
+              <div class="scan-title">LOAD REPOSITORY OR JSON</div>
+              <input id="scan-path-input" class="scan-input" type="text" placeholder="C:\path\to\repo" />
+              <div class="scan-actions">
+                <button id="btn-scan-run" class="scan-btn-primary">Scan Path</button>
+                <label class="scan-btn-secondary" for="file-load-json">Load JSON</label>
+                <input id="file-load-json" type="file" accept=".json,application/json" hidden />
+              </div>
+              <div id="scan-status" class="scan-status"></div>
+            </div>
+          </div>
+
+          <button id="btn-play-top" class="tool-btn" title="Play / Pause Commit Evolution">
+            <svg class="icon-play" viewBox="0 0 20 20" width="15" height="15">
+              <polygon points="5,3.5 16,10 5,16.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="export-wrapper">
+            <button id="btn-export-a1" class="tool-pill-btn" title="Export Archival A1 Sheet">
+              <svg viewBox="0 0 20 20" width="14" height="14">
+                <path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 14.5v2h12v-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Export A1</span>
+            </button>
+            <div id="export-menu" class="export-popover hidden">
+              <button id="btn-export-svg" class="export-option">
+                <span class="export-ext">SVG</span>
+                <span>A1 Vector Plotter Sheet</span>
+              </button>
+              <button id="btn-export-png" class="export-option">
+                <span class="export-ext">PNG</span>
+                <span>A1 Archival Print (300 DPI)</span>
+              </button>
+            </div>
+          </div>
+
+          <span class="toolbar-divider"></span>
+
+          <button id="btn-palette" class="tool-btn active" title="Toggle Architectural Wash / Wireframe X-Ray">
+            <svg viewBox="0 0 20 20" width="16" height="16">
+              <path d="M10 2.5a7.5 7.5 0 1 0 0 15c1.1 0 1.8-.7 1.8-1.6 0-.4-.2-.8-.4-1.1-.2-.3-.3-.6-.3-1 0-.9.7-1.6 1.6-1.6h1.3A3.5 3.5 0 0 0 17.5 8.7C17.5 5.2 14.1 2.5 10 2.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="6.5" cy="8.5" r="1" fill="currentColor"/>
+              <circle cx="9.5" cy="6.2" r="1" fill="currentColor"/>
+              <circle cx="13" cy="7.5" r="1" fill="currentColor"/>
+            </svg>
+          </button>
+
+          <button id="btn-links" class="tool-btn active" title="Toggle Viaducts & Conduits">
+            <svg viewBox="0 0 20 20" width="15" height="15">
+              <polygon points="11,2 4.5,11 10,11 9,18 15.5,9 10,9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <button id="btn-fit" class="tool-btn" title="Center & Fit Axonometric Plan">
+            <svg viewBox="0 0 20 20" width="16" height="16">
+              <circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="10" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="10" cy="10" r="1" fill="currentColor"/>
+              <path d="M13.5 6.5L17 3m0 0h-2.5M17 3v2.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <button id="btn-reset-view" class="tool-btn" title="Toggle Turntable Orbit / Reset Angle">
+            <svg viewBox="0 0 20 20" width="15" height="15">
+              <path d="M4 7h10.5l-2.5-2.5M16 13H5.5l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Hover / Selected Building Architectural Inspector -->
+        <div id="inspector" class="inspector-card hidden" aria-live="polite">
+          <div class="inspector-header">
+            <span id="insp-cat" class="insp-badge">SYS</span>
+            <span id="insp-district" class="insp-district">PACKAGES/SERVER</span>
+          </div>
+          <div id="insp-name" class="insp-title">ws-orchestrator.ts</div>
+          <div class="insp-grid">
+            <div class="insp-cell">
+              <span class="insp-label">SLOC</span>
+              <span id="insp-sloc" class="insp-val">1,420</span>
+            </div>
+            <div class="insp-cell">
+              <span class="insp-label">ELEV</span>
+              <span id="insp-floors" class="insp-val">F5</span>
+            </div>
+            <div class="insp-cell">
+              <span class="insp-label">VIADUCTS</span>
+              <span id="insp-viaducts" class="insp-val">7</span>
+            </div>
+            <div class="insp-cell">
+              <span class="insp-label">LANG</span>
+              <span id="insp-lang" class="insp-val">TS</span>
+            </div>
+          </div>
+          <div id="insp-deps" class="insp-deps hidden"></div>
+        </div>
+
+        <!-- Bottom Floating Git Commit Scrubber Pill -->
+        <div class="timeline-pill">
+          <div class="timeline-top-row">
+            <button id="btn-play-timeline" class="timeline-play-btn" title="Replay Git History">
+              <svg viewBox="0 0 20 20" width="15" height="15">
+                <polygon points="5,3.5 16,10 5,16.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <div class="scrubber-container">
+              <div class="scrubber-ticks"></div>
+              <input
+                type="range"
+                id="timeline-slider"
+                min="1"
+                max="64"
+                value="64"
+                step="1"
+                aria-label="Commit history timeline"
+              />
+            </div>
+
+            <button id="btn-live" class="live-badge active" title="Jump to Latest Commit (HEAD)">
+              <span class="live-dot"></span>
+              <span>LIVE</span>
+            </button>
+          </div>
+
+          <div class="timeline-meta-row">
+            <strong id="commit-count">64 commits</strong>
+            <span id="commit-date">2025-05-14</span>
+            <span class="meta-sep">·</span>
+            <span id="commit-sha" class="mono-sha">9e4b12c</span>
+            <span class="meta-sep">·</span>
+            <span id="commit-msg" class="commit-msg">feat(server): multiplex terminal PTY streams over duckdb rpc...</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- BOTTOM ENGINEERING TITLE BLOCK -->
+    <footer class="footer-bar">
+      <div class="footer-col footer-metrics-grid" id="footer-metrics">
+        <!-- Populated dynamically by app.js, static fallback included -->
+        <div class="metric-item"><span class="m-box m-sys"></span><span>DISTRICTS 13</span></div>
+        <div class="metric-item"><span class="m-box m-ui"></span><span>BUILDINGS 143</span></div>
+        <div class="metric-item"><span class="m-box m-cfg"></span><span>VIADUCTS 116</span></div>
+        <div class="metric-item"><span class="m-box m-ui"></span><span>CONDUITS 9</span></div>
+        <div class="metric-item"><span class="m-box m-sys"></span><span>TYPESCRIPT 42,890</span></div>
+        <div class="metric-item"><span class="m-box m-ui"></span><span>TSX 18,420</span></div>
+        <div class="metric-item"><span class="m-box m-cfg"></span><span>JSON 4,110</span></div>
+        <div class="metric-item"><span class="m-box m-dat"></span><span>SQL 1,980</span></div>
+      </div>
+
+      <div class="footer-col footer-center">
+        <div class="project-num" id="project-code">PROJECT #7401</div>
+        <div class="scale-bar-graphic">
+          <span class="tick-end"></span>
+          <span class="tick-mid"></span>
+          <span class="tick-end"></span>
+        </div>
+        <div class="scale-caption">1:100 · ARCHIVAL RAG</div>
+      </div>
+
+      <div class="footer-col footer-right">
+        <div class="summary-pair">
+          <span>DIST: <strong id="sum-dist">13</strong></span>
+          <span>BLDG: <strong id="sum-bldg">143</strong></span>
+        </div>
+        <div class="summary-pair">
+          <span>VIAD: <strong id="sum-viad">116</strong></span>
+          <span>COND: <strong id="sum-cond">9</strong></span>
+          <span class="sloc-strong">SLOC: <strong id="sum-sloc">67.4K</strong></span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+(function() {
+window.__T3CODE_ARCH_DATA__ = {"meta":{"project":"T3CODE","subtitle":"ARCHITECTURAL PLAN","dwgId":"DWG VM-T3C0DE","projection":"AXONOMETRIC","projectNumber":"PROJECT #7401","scale":"1:100 · ARCHIVAL RAG","repo":"pingdotgg/t3code","totalCommitsApprox":18500,"totalSloc":7508489,"districtsCount":13,"buildingsCount":143,"viaductsCount":116,"conduitsCount":9,"languages":[{"name":"TYPESCRIPT","count":6936},{"name":"TSX","count":1770},{"name":"IMAGE","count":505},{"name":"JSON","count":228}]},"districts":[{"id":"packages","label":"PACKAGES","files":1620,"sloc":828580,"category":"SYS","buildings":[{"id":"packages/client-runtime/state","name":"client-runtime/state","district":"packages","category":"UI","form":"block","files":216,"bytes":3176063,"sloc":99252,"floors":6,"introStep":0},{"id":"packages/effect-codex-app-server/_generated","name":"effect-codex-app-server/_generated","district":"packages","category":"SYS","form":"block","files":3,"bytes":2415854,"sloc":75495,"floors":6,"introStep":0.08},{"id":"packages/issue-tracker-linear","name":"issue-tracker-linear","district":"packages","category":"SYS","form":"block","files":5,"bytes":1710673,"sloc":53459,"floors":6,"introStep":0.16},{"id":"packages/source-control-github","name":"source-control-github","district":"packages","category":"SYS","form":"block","files":6,"bytes":1633136,"sloc":51036,"floors":6,"introStep":0.24},{"id":"packages/source-control-github/server","name":"source-control-github/server","district":"packages","category":"SYS","form":"block","files":62,"bytes":1201953,"sloc":37561,"floors":6,"introStep":0.32},{"id":"packages/provider-opencode/server","name":"provider-opencode/server","district":"packages","category":"SYS","form":"block","files":38,"bytes":1087792,"sloc":33994,"floors":6,"introStep":0.4},{"id":"packages/provider-acp/server","name":"provider-acp/server","district":"packages","category":"SYS","form":"block","files":19,"bytes":1010814,"sloc":31588,"floors":6,"introStep":0.48},{"id":"packages/effect-acp/_generated","name":"effect-acp/_generated","district":"packages","category":"SYS","form":"block","files":3,"bytes":1006657,"sloc":31458,"floors":6,"introStep":0.56},{"id":"packages/provider-cursor/server","name":"provider-cursor/server","district":"packages","category":"SYS","form":"block","files":39,"bytes":719950,"sloc":22498,"floors":6,"introStep":0.64},{"id":"packages/provider-pi/server","name":"provider-pi/server","district":"packages","category":"SYS","form":"block","files":19,"bytes":677117,"sloc":21160,"floors":6,"introStep":0.72},{"id":"packages/provider-core/server","name":"provider-core/server","district":"packages","category":"SYS","form":"block","files":68,"bytes":604457,"sloc":18889,"floors":6,"introStep":0},{"id":"packages/client-runtime/connection","name":"client-runtime/connection","district":"packages","category":"UI","form":"block","files":33,"bytes":590626,"sloc":18457,"floors":6,"introStep":0.08},{"id":"packages/source-control-gitlab/server","name":"source-control-gitlab/server","district":"packages","category":"SYS","form":"block","files":21,"bytes":522497,"sloc":16328,"floors":6,"introStep":0.16},{"id":"packages/client-runtime/work-log","name":"client-runtime/work-log","district":"packages","category":"UI","form":"block","files":15,"bytes":511150,"sloc":15973,"floors":6,"introStep":0.24},{"id":"packages/provider-acp-registry/server","name":"provider-acp-registry/server","district":"packages","category":"SYS","form":"block","files":30,"bytes":436531,"sloc":13642,"floors":6,"introStep":0.32},{"id":"packages/source-control-azure-devops/server","name":"source-control-azure-devops/server","district":"packages","category":"SYS","form":"block","files":22,"bytes":322446,"sloc":10076,"floors":6,"introStep":0.4},{"id":"packages/provider-muse/server","name":"provider-muse/server","district":"packages","category":"SYS","form":"block","files":23,"bytes":299672,"sloc":9365,"floors":6,"introStep":0.48},{"id":"packages/source-control-forgejo/server","name":"source-control-forgejo/server","district":"packages","category":"SYS","form":"block","files":16,"bytes":266557,"sloc":8330,"floors":6,"introStep":0.56},{"id":"packages/client-runtime/rpc","name":"client-runtime/rpc","district":"packages","category":"UI","form":"block","files":12,"bytes":245112,"sloc":7660,"floors":6,"introStep":0.64},{"id":"packages/contracts/orchestrationV2.ts","name":"contracts/orchestrationV2.ts","district":"packages","category":"DAT","form":"monolith","files":1,"bytes":217264,"sloc":6790,"floors":6,"introStep":0.72},{"id":"packages/source-control-gitcafe/server","name":"source-control-gitcafe/server","district":"packages","category":"SYS","form":"block","files":13,"bytes":205216,"sloc":6413,"floors":6,"introStep":0},{"id":"packages/client-runtime/device","name":"client-runtime/device","district":"packages","category":"UI","form":"block","files":28,"bytes":200307,"sloc":6260,"floors":6,"introStep":0.08},{"id":"packages/source-control-bitbucket/server","name":"source-control-bitbucket/server","district":"packages","category":"SYS","form":"block","files":12,"bytes":193093,"sloc":6034,"floors":6,"introStep":0.16},{"id":"packages/source-control-tanstack-source/server","name":"source-control-tanstack-source/server","district":"packages","category":"SYS","form":"block","files":22,"bytes":183686,"sloc":5740,"floors":6,"introStep":0.24},{"id":"packages/client-runtime/relay","name":"client-runtime/relay","district":"packages","category":"UI","form":"block","files":12,"bytes":156592,"sloc":4894,"floors":6,"introStep":0.32},{"id":"packages/client-runtime/operations","name":"client-runtime/operations","district":"packages","category":"UI","form":"block","files":7,"bytes":134837,"sloc":4214,"floors":6,"introStep":0.4},{"id":"packages/client-runtime/authorization","name":"client-runtime/authorization","district":"packages","category":"UI","form":"block","files":6,"bytes":114416,"sloc":3576,"floors":6,"introStep":0.48},{"id":"packages/source-control-core/server","name":"source-control-core/server","district":"packages","category":"SYS","form":"block","files":17,"bytes":113787,"sloc":3556,"floors":6,"introStep":0.56},{"id":"packages/contracts/settings.ts","name":"contracts/settings.ts","district":"packages","category":"DAT","form":"monolith","files":1,"bytes":113293,"sloc":3540,"floors":6,"introStep":0.64},{"id":"packages/issue-tracker-linear/server","name":"issue-tracker-linear/server","district":"packages","category":"SYS","form":"block","files":6,"bytes":108756,"sloc":3399,"floors":6,"introStep":0.72},{"id":"packages/provider-fx/server","name":"provider-fx/server","district":"packages","category":"SYS","form":"block","files":11,"bytes":107805,"sloc":3369,"floors":6,"introStep":0},{"id":"packages/contracts/rpc.ts","name":"contracts/rpc.ts","district":"packages","category":"DAT","form":"monolith","files":1,"bytes":107257,"sloc":3352,"floors":6,"introStep":0.08},{"id":"packages/source-control-cursor-origin/server","name":"source-control-cursor-origin/server","district":"packages","category":"SYS","form":"block","files":7,"bytes":94430,"sloc":2951,"floors":6,"introStep":0.16},{"id":"packages/ssh/tunnel.ts","name":"ssh/tunnel.ts","district":"packages","category":"SYS","form":"block","files":1,"bytes":94048,"sloc":2939,"floors":6,"introStep":0.24},{"id":"packages/shared/markdownChunks.ts","name":"shared/markdownChunks.ts","district":"packages","category":"DAT","form":"monolith","files":1,"bytes":82084,"sloc":2565,"floors":6,"introStep":0.32},{"id":"packages/client-runtime/voice-input","name":"client-runtime/voice-input","district":"packages","category":"UI","form":"block","files":8,"bytes":82006,"sloc":2563,"floors":6,"introStep":0.4},{"id":"packages/shared/paletteSearch.ts","name":"shared/paletteSearch.ts","district":"packages","category":"DAT","form":"monolith","files":1,"bytes":80138,"sloc":2504,"floors":6,"introStep":0.48},{"id":"packages/issue-tracker-jira/server","name":"issue-tracker-jira/server","district":"packages","category":"SYS","form":"block","files":6,"bytes":79513,"sloc":2485,"floors":6,"introStep":0.56}]},{"id":"apps","label":"APPS","files":7741,"sloc":5140194,"category":"CFG","buildings":[{"id":"apps/mobile","name":"mobile","district":"apps","category":"UI","form":"block","files":489,"bytes":50312441,"sloc":1572264,"floors":6,"introStep":0},{"id":"apps/web/components","name":"web/components","district":"apps","category":"UI","form":"block","files":1506,"bytes":27167589,"sloc":848987,"floors":6,"introStep":0.08},{"id":"apps/server/orchestration-v2","name":"server/orchestration-v2","district":"apps","category":"SYS","form":"tower","files":643,"bytes":17179374,"sloc":536855,"floors":6,"introStep":0.16},{"id":"apps/web/i18n","name":"web/i18n","district":"apps","category":"UI","form":"block","files":17,"bytes":10570893,"sloc":330340,"floors":6,"introStep":0.24},{"id":"apps/mobile/i18n","name":"mobile/i18n","district":"apps","category":"UI","form":"block","files":17,"bytes":6119881,"sloc":191246,"floors":6,"introStep":0.32},{"id":"apps/mobile/features","name":"mobile/features","district":"apps","category":"UI","form":"block","files":864,"bytes":6089624,"sloc":190301,"floors":6,"introStep":0.4},{"id":"apps/mobile-nitro/features","name":"mobile-nitro/features","district":"apps","category":"UI","form":"block","files":384,"bytes":3374007,"sloc":105438,"floors":6,"introStep":0.48},{"id":"apps/server/provider","name":"server/provider","district":"apps","category":"SYS","form":"tower","files":170,"bytes":2881940,"sloc":90061,"floors":6,"introStep":0.56},{"id":"apps/mobile-nitro/assets","name":"mobile-nitro/assets","district":"apps","category":"UI","form":"block","files":5,"bytes":2764362,"sloc":86386,"floors":6,"introStep":0.64},{"id":"apps/web/terminal","name":"web/terminal","district":"apps","category":"UI","form":"block","files":15,"bytes":2182525,"sloc":68204,"floors":6,"introStep":0.72},{"id":"apps/mobile-nitro","name":"mobile-nitro","district":"apps","category":"UI","form":"block","files":293,"bytes":1852192,"sloc":57881,"floors":6,"introStep":0},{"id":"apps/server/mcp","name":"server/mcp","district":"apps","category":"SYS","form":"tower","files":105,"bytes":1796844,"sloc":56151,"floors":6,"introStep":0.08},{"id":"apps/marketing","name":"marketing","district":"apps","category":"UI","form":"block","files":65,"bytes":1767822,"sloc":55244,"floors":6,"introStep":0.16},{"id":"apps/web","name":"web","district":"apps","category":"UI","form":"block","files":26,"bytes":1616154,"sloc":50505,"floors":6,"introStep":0.24},{"id":"apps/server/vcs","name":"server/vcs","district":"apps","category":"SYS","form":"tower","files":28,"bytes":1412620,"sloc":44144,"floors":6,"introStep":0.32},{"id":"apps/server","name":"server","district":"apps","category":"SYS","form":"tower","files":52,"bytes":1388087,"sloc":43378,"floors":6,"introStep":0.4},{"id":"apps/desktop/preview","name":"desktop/preview","district":"apps","category":"UI","form":"block","files":65,"bytes":930218,"sloc":29069,"floors":6,"introStep":0.48},{"id":"apps/mobile/state","name":"mobile/state","district":"apps","category":"UI","form":"block","files":138,"bytes":901242,"sloc":28164,"floors":6,"introStep":0.56},{"id":"apps/server/cloud","name":"server/cloud","district":"apps","category":"SYS","form":"tower","files":54,"bytes":780724,"sloc":24398,"floors":6,"introStep":0.64},{"id":"apps/server/peer","name":"server/peer","district":"apps","category":"SYS","form":"tower","files":29,"bytes":778415,"sloc":24325,"floors":6,"introStep":0.72},{"id":"apps/server/preview","name":"server/preview","district":"apps","category":"SYS","form":"tower","files":26,"bytes":728750,"sloc":22773,"floors":6,"introStep":0},{"id":"apps/server/cli","name":"server/cli","district":"apps","category":"SYS","form":"tower","files":61,"bytes":722740,"sloc":22586,"floors":6,"introStep":0.08},{"id":"apps/web/lib","name":"web/lib","district":"apps","category":"UI","form":"block","files":141,"bytes":666094,"sloc":20815,"floors":6,"introStep":0.16},{"id":"apps/mobile/lib","name":"mobile/lib","district":"apps","category":"UI","form":"block","files":187,"bytes":661476,"sloc":20671,"floors":6,"introStep":0.24},{"id":"apps/server/workflows","name":"server/workflows","district":"apps","category":"SYS","form":"tower","files":21,"bytes":656142,"sloc":20504,"floors":6,"introStep":0.32},{"id":"apps/server/project","name":"server/project","district":"apps","category":"SYS","form":"tower","files":31,"bytes":638340,"sloc":19948,"floors":6,"introStep":0.4},{"id":"apps/server/device","name":"server/device","district":"apps","category":"SYS","form":"tower","files":38,"bytes":630277,"sloc":19696,"floors":6,"introStep":0.48},{"id":"apps/desktop","name":"desktop","district":"apps","category":"UI","form":"block","files":30,"bytes":588386,"sloc":18387,"floors":6,"introStep":0.56},{"id":"apps/server/speech","name":"server/speech","district":"apps","category":"SYS","form":"tower","files":41,"bytes":570948,"sloc":17842,"floors":6,"introStep":0.64},{"id":"apps/mobile/components","name":"mobile/components","district":"apps","category":"UI","form":"block","files":186,"bytes":540394,"sloc":16887,"floors":6,"introStep":0.72},{"id":"apps/server/persistence","name":"server/persistence","district":"apps","category":"SYS","form":"tower","files":192,"bytes":526387,"sloc":16450,"floors":6,"introStep":0},{"id":"apps/server/workspace","name":"server/workspace","district":"apps","category":"SYS","form":"tower","files":23,"bytes":506153,"sloc":15817,"floors":6,"introStep":0.08},{"id":"apps/server/git","name":"server/git","district":"apps","category":"SYS","form":"tower","files":11,"bytes":492522,"sloc":15391,"floors":6,"introStep":0.16},{"id":"apps/server/pullRequest","name":"server/pullRequest","district":"apps","category":"SYS","form":"tower","files":23,"bytes":491390,"sloc":15356,"floors":6,"introStep":0.24},{"id":"apps/server/auth","name":"server/auth","district":"apps","category":"SYS","form":"tower","files":28,"bytes":462545,"sloc":14455,"floors":6,"introStep":0.32},{"id":"apps/server/usage","name":"server/usage","district":"apps","category":"SYS","form":"tower","files":19,"bytes":442503,"sloc":13828,"floors":6,"introStep":0.4}]},{"id":"scripts","label":"SCRIPTS","files":551,"sloc":119581,"category":"INF","buildings":[{"id":"scripts/scenarios","name":"scenarios","district":"scripts","category":"INF","form":"spire","files":400,"bytes":1184772,"sloc":37024,"floors":6,"introStep":0},{"id":"scripts/fixtures","name":"fixtures","district":"scripts","category":"INF","form":"spire","files":3,"bytes":868102,"sloc":27128,"floors":6,"introStep":0.08},{"id":"scripts/metrics","name":"metrics","district":"scripts","category":"INF","form":"spire","files":19,"bytes":455848,"sloc":14245,"floors":6,"introStep":0.16},{"id":"scripts/build-desktop-artifact","name":"build-desktop-artifact","district":"scripts","category":"INF","form":"spire","files":1,"bytes":163574,"sloc":5112,"floors":6,"introStep":0.24},{"id":"scripts/lib","name":"lib","district":"scripts","category":"INF","form":"spire","files":35,"bytes":160393,"sloc":5012,"floors":6,"introStep":0.32},{"id":"scripts/mobile-behavior","name":"mobile-behavior","district":"scripts","category":"INF","form":"spire","files":13,"bytes":126435,"sloc":3951,"floors":6,"introStep":0.4},{"id":"scripts/mobile-native-client","name":"mobile-native-client","district":"scripts","category":"INF","form":"spire","files":1,"bytes":65111,"sloc":2035,"floors":5,"introStep":0.48},{"id":"scripts/mobile-e2e","name":"mobile-e2e","district":"scripts","category":"INF","form":"spire","files":9,"bytes":58660,"sloc":1833,"floors":5,"introStep":0.56},{"id":"scripts/mobile-showcase","name":"mobile-showcase","district":"scripts","category":"INF","form":"spire","files":1,"bytes":57100,"sloc":1784,"floors":5,"introStep":0.64},{"id":"scripts/build-desktop-artifact.test","name":"build-desktop-artifact.test","district":"scripts","category":"INF","form":"spire","files":1,"bytes":43111,"sloc":1347,"floors":5,"introStep":0.72},{"id":"scripts/mobile-audit","name":"mobile-audit","district":"scripts","category":"INF","form":"spire","files":3,"bytes":40730,"sloc":1273,"floors":5,"introStep":0},{"id":"scripts/dev-runner","name":"dev-runner","district":"scripts","category":"INF","form":"spire","files":1,"bytes":40540,"sloc":1267,"floors":5,"introStep":0.08}]},{"id":"infra","label":"INFRA","files":217,"sloc":47851,"category":"INF","buildings":[{"id":"infra/relay","name":"relay","district":"infra","category":"INF","form":"spire","files":154,"bytes":1307354,"sloc":40855,"floors":6,"introStep":0},{"id":"infra/task-cache","name":"task-cache","district":"infra","category":"INF","form":"spire","files":63,"bytes":223870,"sloc":6996,"floors":6,"introStep":0.08}]},{"id":"docs","label":"DOCS","files":93,"sloc":35586,"category":"UI","buildings":[{"id":"docs/internals","name":"internals","district":"docs","category":"UI","form":"pavilion","files":21,"bytes":589036,"sloc":18407,"floors":6,"introStep":0},{"id":"docs/user","name":"user","district":"docs","category":"UI","form":"pavilion","files":65,"bytes":512297,"sloc":16009,"floors":6,"introStep":0.08},{"id":"docs/operations","name":"operations","district":"docs","category":"UI","form":"pavilion","files":6,"bytes":32530,"sloc":1017,"floors":4,"introStep":0.16},{"id":"docs/README","name":"README","district":"docs","category":"UI","form":"pavilion","files":1,"bytes":4893,"sloc":153,"floors":2,"introStep":0.24}]},{"id":"oxlint-plugin-t3code","label":"OXLINT-PLUGIN-T3CODE","files":83,"sloc":9275,"category":"SYS","buildings":[{"id":"oxlint-plugin-t3code/rules","name":"rules","district":"oxlint-plugin-t3code","category":"SYS","form":"spire","files":76,"bytes":241453,"sloc":7545,"floors":6,"introStep":0},{"id":"oxlint-plugin-t3code/legacy-mock-soup-allowlist","name":"legacy-mock-soup-allowlist","district":"oxlint-plugin-t3code","category":"SYS","form":"spire","files":1,"bytes":38189,"sloc":1193,"floors":4,"introStep":0.08},{"id":"oxlint-plugin-t3code/test","name":"test","district":"oxlint-plugin-t3code","category":"SYS","form":"spire","files":1,"bytes":6096,"sloc":191,"floors":2,"introStep":0.16},{"id":"oxlint-plugin-t3code/index","name":"index","district":"oxlint-plugin-t3code","category":"SYS","form":"spire","files":1,"bytes":5267,"sloc":165,"floors":2,"introStep":0.24},{"id":"oxlint-plugin-t3code/effectImports","name":"effectImports","district":"oxlint-plugin-t3code","category":"SYS","form":"spire","files":1,"bytes":3307,"sloc":103,"floors":2,"introStep":0.32},{"id":"oxlint-plugin-t3code/utils","name":"utils","district":"oxlint-plugin-t3code","category":"SYS","form":"spire","files":1,"bytes":1912,"sloc":60,"floors":1,"introStep":0.4},{"id":"oxlint-plugin-t3code/package","name":"package","district":"oxlint-plugin-t3code","category":"SYS","form":"spire","files":1,"bytes":381,"sloc":40,"floors":1,"introStep":0.48},{"id":"oxlint-plugin-t3code/tsconfig","name":"tsconfig","district":"oxlint-plugin-t3code","category":"SYS","form":"spire","files":1,"bytes":184,"sloc":40,"floors":1,"introStep":0.56}]},{"id":"native","label":"NATIVE","files":70,"sloc":25575,"category":"SYS","buildings":[{"id":"native/libghostty-vt","name":"libghostty-vt","district":"native","category":"SYS","form":"block","files":38,"bytes":553337,"sloc":17292,"floors":6,"introStep":0},{"id":"native/hyprland-snap-shot","name":"hyprland-snap-shot","district":"native","category":"SYS","form":"block","files":10,"bytes":100265,"sloc":3133,"floors":6,"introStep":0.08},{"id":"native/kde-snap-shot","name":"kde-snap-shot","district":"native","category":"SYS","form":"block","files":13,"bytes":78150,"sloc":2442,"floors":5,"introStep":0.16},{"id":"native/resource-monitor","name":"resource-monitor","district":"native","category":"SYS","form":"block","files":5,"bytes":76825,"sloc":2401,"floors":5,"introStep":0.24},{"id":"native/apple-speech","name":"apple-speech","district":"native","category":"SYS","form":"block","files":2,"bytes":5181,"sloc":162,"floors":2,"introStep":0.32},{"id":"native/browser-secret","name":"browser-secret","district":"native","category":"SYS","form":"block","files":2,"bytes":4657,"sloc":146,"floors":2,"introStep":0.4}]},{"id":"evals","label":"EVALS","files":65,"sloc":57593,"category":"DAT","buildings":[{"id":"evals/mcp-tool-use","name":"mcp-tool-use","district":"evals","category":"DAT","form":"spire","files":33,"bytes":1721105,"sloc":53785,"floors":6,"introStep":0},{"id":"evals/workflow-authoring","name":"workflow-authoring","district":"evals","category":"DAT","form":"spire","files":11,"bytes":34944,"sloc":1092,"floors":4,"introStep":0.08},{"id":"evals/test-signal","name":"test-signal","district":"evals","category":"DAT","form":"spire","files":5,"bytes":29530,"sloc":923,"floors":4,"introStep":0.16},{"id":"evals/thread-titles","name":"thread-titles","district":"evals","category":"DAT","form":"spire","files":3,"bytes":20827,"sloc":651,"floors":4,"introStep":0.24},{"id":"evals/pr-content","name":"pr-content","district":"evals","category":"DAT","form":"spire","files":4,"bytes":17325,"sloc":541,"floors":3,"introStep":0.32},{"id":"evals/voice-cleanup","name":"voice-cleanup","district":"evals","category":"DAT","form":"spire","files":4,"bytes":10435,"sloc":326,"floors":3,"introStep":0.4},{"id":"evals/README","name":"README","district":"evals","category":"DAT","form":"spire","files":1,"bytes":4526,"sloc":141,"floors":2,"introStep":0.48},{"id":"evals/shared","name":"shared","district":"evals","category":"DAT","form":"spire","files":1,"bytes":2950,"sloc":92,"floors":2,"introStep":0.56}]},{"id":"patches","label":"PATCHES","files":47,"sloc":586583,"category":"CFG","buildings":[{"id":"patches/@cursor__sdk@1.5.5.pat","name":"@cursor__sdk@1.5.5.pat","district":"patches","category":"CFG","form":"pavilion","files":1,"bytes":17976752,"sloc":561774,"floors":6,"introStep":0},{"id":"patches/effect@4.2.0.patch","name":"effect@4.2.0.patch","district":"patches","category":"CFG","form":"pavilion","files":1,"bytes":165354,"sloc":5167,"floors":6,"introStep":0.08},{"id":"patches/nitro-ui-renderer@0.4.","name":"nitro-ui-renderer@0.4.","district":"patches","category":"CFG","form":"pavilion","files":1,"bytes":129457,"sloc":4046,"floors":6,"introStep":0.16},{"id":"patches/nitro-ui-navigation@0.","name":"nitro-ui-navigation@0.","district":"patches","category":"CFG","form":"pavilion","files":1,"bytes":116889,"sloc":3653,"floors":6,"introStep":0.24},{"id":"patches/react-native-keyboard-","name":"react-native-keyboard-","district":"patches","category":"CFG","form":"pavilion","files":1,"bytes":62473,"sloc":1952,"floors":5,"introStep":0.32},{"id":"patches/@react-native-menu__me","name":"@react-native-menu__me","district":"patches","category":"CFG","form":"pavilion","files":1,"bytes":28304,"sloc":885,"floors":4,"introStep":0.4},{"id":"patches/react-native-image-vie","name":"react-native-image-vie","district":"patches","category":"CFG","form":"pavilion","files":1,"bytes":25652,"sloc":802,"floors":4,"introStep":0.48},{"id":"patches/@ff-labs__fff-node@0.1","name":"@ff-labs__fff-node@0.1","district":"patches","category":"CFG","form":"pavilion","files":1,"bytes":24590,"sloc":768,"floors":4,"introStep":0.56}]},{"id":"assets","label":"ASSETS","files":43,"sloc":580145,"category":"UI","buildings":[{"id":"assets/dev","name":"dev","district":"assets","category":"UI","form":"pavilion","files":14,"bytes":9692637,"sloc":302895,"floors":6,"introStep":0},{"id":"assets/nightly","name":"nightly","district":"assets","category":"UI","form":"pavilion","files":15,"bytes":6728499,"sloc":210266,"floors":6,"introStep":0.08},{"id":"assets/prod","name":"prod","district":"assets","category":"UI","form":"pavilion","files":13,"bytes":2139788,"sloc":66868,"floors":6,"introStep":0.16},{"id":"assets/README","name":"README","district":"assets","category":"UI","form":"pavilion","files":1,"bytes":3702,"sloc":116,"floors":2,"introStep":0.24}]},{"id":"packaging","label":"PACKAGING","files":5,"sloc":363,"category":"INF","buildings":[{"id":"packaging/aur","name":"aur","district":"packaging","category":"INF","form":"spire","files":5,"bytes":11613,"sloc":363,"floors":3,"introStep":0}]},{"id":".github","label":".GITHUB","files":65,"sloc":23563,"category":"INF","buildings":[{"id":".github/workflows","name":"workflows","district":".github","category":"INF","form":"spire","files":30,"bytes":389376,"sloc":12168,"floors":6,"introStep":0},{"id":".github/scripts","name":"scripts","district":".github","category":"INF","form":"spire","files":20,"bytes":175370,"sloc":5480,"floors":6,"introStep":0.08},{"id":".github/readme","name":"readme","district":".github","category":"INF","form":"spire","files":1,"bytes":145746,"sloc":4555,"floors":6,"introStep":0.16},{"id":".github/actions","name":"actions","district":".github","category":"INF","form":"spire","files":6,"bytes":24518,"sloc":766,"floors":4,"introStep":0.24},{"id":".github/triage","name":"triage","district":".github","category":"INF","form":"spire","files":1,"bytes":8722,"sloc":273,"floors":3,"introStep":0.32},{"id":".github/ISSUE_TEMPLATE","name":"ISSUE_TEMPLATE","district":".github","category":"INF","form":"spire","files":3,"bytes":5808,"sloc":182,"floors":2,"introStep":0.4},{"id":".github/VOUCHED","name":"VOUCHED","district":".github","category":"INF","form":"spire","files":1,"bytes":2113,"sloc":66,"floors":1,"introStep":0.48},{"id":".github/pull_request_template","name":"pull_request_template","district":".github","category":"INF","form":"spire","files":1,"bytes":1626,"sloc":51,"floors":1,"introStep":0.56}]},{"id":"root","label":"ROOT","files":80,"sloc":53601,"category":"CFG","buildings":[{"id":"root/pnpm-lock.yaml","name":"pnpm-lock.yaml","district":"root","category":"CFG","form":"pavilion","files":1,"bytes":1085989,"sloc":33937,"floors":6,"introStep":0},{"id":"root/story.html","name":"story.html","district":"root","category":"CFG","form":"pavilion","files":3,"bytes":95409,"sloc":2982,"floors":6,"introStep":0.08},{"id":"root/SKILL.md","name":"SKILL.md","district":"root","category":"CFG","form":"pavilion","files":6,"bytes":93908,"sloc":2935,"floors":6,"introStep":0.16},{"id":"root/inter.woff2","name":"inter.woff2","district":"root","category":"CFG","form":"pavilion","files":1,"bytes":48256,"sloc":1508,"floors":5,"introStep":0.24},{"id":"root/jbmono.woff2","name":"jbmono.woff2","district":"root","category":"CFG","form":"pavilion","files":1,"bytes":40404,"sloc":1263,"floors":5,"introStep":0.32},{"id":"root/vite.config.ts","name":"vite.config.ts","district":"root","category":"CFG","form":"pavilion","files":1,"bytes":37205,"sloc":1163,"floors":4,"introStep":0.4},{"id":"root/serve.mjs","name":"serve.mjs","district":"root","category":"CFG","form":"pavilion","files":2,"bytes":28402,"sloc":888,"floors":4,"introStep":0.48},{"id":"root/third-party-licenses.c","name":"third-party-licenses.c","district":"root","category":"CFG","form":"pavilion","files":1,"bytes":24157,"sloc":755,"floors":4,"introStep":0.56}]}],"links":[{"from":"apps/desktop/preview","to":"packages/client-runtime/state","kind":"viaduct","dep":"@t3tools/client-runtime"},{"from":"apps/desktop/preview","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"apps/desktop/preview","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"apps/desktop/preview","to":"packages/ssh/tunnel.ts","kind":"viaduct","dep":"@t3tools/ssh"},{"from":"apps/mobile-nitro/features","to":"packages/client-runtime/state","kind":"viaduct","dep":"@t3tools/client-runtime"},{"from":"apps/mobile-nitro/features","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"apps/mobile-nitro/features","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"apps/server/orchestration-v2","to":"packages/issue-tracker-jira/server","kind":"viaduct","dep":"@t3tools/issue-tracker-jira"},{"from":"apps/server/orchestration-v2","to":"packages/issue-tracker-linear","kind":"viaduct","dep":"@t3tools/issue-tracker-linear"},{"from":"apps/server/orchestration-v2","to":"packages/provider-acp/server","kind":"viaduct","dep":"@t3tools/provider-acp"},{"from":"apps/server/orchestration-v2","to":"packages/provider-acp-registry/server","kind":"viaduct","dep":"@t3tools/provider-acp-registry"},{"from":"apps/server/orchestration-v2","to":"packages/provider-core/server","kind":"viaduct","dep":"@t3tools/provider-core"},{"from":"apps/server/orchestration-v2","to":"packages/provider-cursor/server","kind":"viaduct","dep":"@t3tools/provider-cursor"},{"from":"apps/server/orchestration-v2","to":"packages/provider-fx/server","kind":"viaduct","dep":"@t3tools/provider-fx"},{"from":"apps/server/orchestration-v2","to":"packages/provider-muse/server","kind":"viaduct","dep":"@t3tools/provider-muse"},{"from":"apps/server/orchestration-v2","to":"packages/provider-opencode/server","kind":"viaduct","dep":"@t3tools/provider-opencode"},{"from":"apps/server/orchestration-v2","to":"packages/provider-pi/server","kind":"viaduct","dep":"@t3tools/provider-pi"},{"from":"apps/server/orchestration-v2","to":"packages/source-control-azure-devops/server","kind":"viaduct","dep":"@t3tools/source-control-azure-devops"},{"from":"apps/server/orchestration-v2","to":"packages/source-control-bitbucket/server","kind":"viaduct","dep":"@t3tools/source-control-bitbucket"},{"from":"apps/server/orchestration-v2","to":"packages/source-control-core/server","kind":"viaduct","dep":"@t3tools/source-control-core"},{"from":"apps/server/orchestration-v2","to":"packages/source-control-cursor-origin/server","kind":"viaduct","dep":"@t3tools/source-control-cursor-origin"},{"from":"apps/server/orchestration-v2","to":"packages/source-control-forgejo/server","kind":"viaduct","dep":"@t3tools/source-control-forgejo"},{"from":"apps/server/orchestration-v2","to":"packages/source-control-gitcafe/server","kind":"viaduct","dep":"@t3tools/source-control-gitcafe"},{"from":"apps/server/orchestration-v2","to":"packages/source-control-github","kind":"viaduct","dep":"@t3tools/source-control-github"},{"from":"apps/server/orchestration-v2","to":"packages/source-control-gitlab/server","kind":"viaduct","dep":"@t3tools/source-control-gitlab"},{"from":"apps/server/orchestration-v2","to":"packages/source-control-tanstack-source/server","kind":"viaduct","dep":"@t3tools/source-control-tanstack-source"},{"from":"apps/server/orchestration-v2","to":"packages/contracts/orchestrationV2.ts","kind":"conduit","dep":"@t3tools/contracts"},{"from":"apps/server/orchestration-v2","to":"packages/shared/markdownChunks.ts","kind":"conduit","dep":"@t3tools/shared"},{"from":"apps/server/orchestration-v2","to":"packages/ssh/tunnel.ts","kind":"conduit","dep":"@t3tools/ssh"},{"from":"apps/server/orchestration-v2","to":"apps/web/components","kind":"conduit","dep":"@t3tools/web"},{"from":"apps/server/orchestration-v2","to":"packages/effect-acp/_generated","kind":"conduit","dep":"effect-acp"},{"from":"apps/server/orchestration-v2","to":"packages/effect-codex-app-server/_generated","kind":"conduit","dep":"effect-codex-app-server"},{"from":"apps/web/components","to":"packages/client-runtime/state","kind":"viaduct","dep":"@t3tools/client-runtime"},{"from":"apps/web/components","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"apps/web/components","to":"packages/provider-core/server","kind":"viaduct","dep":"@t3tools/provider-core"},{"from":"apps/web/components","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"apps/marketing","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"apps/mobile","to":"packages/client-runtime/state","kind":"viaduct","dep":"@t3tools/client-runtime"},{"from":"apps/mobile","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"apps/mobile","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"evals/mcp-tool-use","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"evals/mcp-tool-use","to":"packages/provider-core/server","kind":"viaduct","dep":"@t3tools/provider-core"},{"from":"evals/mcp-tool-use","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"infra/relay","to":"packages/client-runtime/state","kind":"viaduct","dep":"@t3tools/client-runtime"},{"from":"infra/relay","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"infra/relay","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"packages/client-runtime/state","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/client-runtime/state","to":"packages/issue-tracker-linear","kind":"viaduct","dep":"@t3tools/issue-tracker-linear"},{"from":"packages/client-runtime/state","to":"packages/provider-acp-registry/server","kind":"viaduct","dep":"@t3tools/provider-acp-registry"},{"from":"packages/client-runtime/state","to":"packages/provider-core/server","kind":"viaduct","dep":"@t3tools/provider-core"},{"from":"packages/client-runtime/state","to":"packages/provider-cursor/server","kind":"viaduct","dep":"@t3tools/provider-cursor"},{"from":"packages/client-runtime/state","to":"packages/provider-fx/server","kind":"viaduct","dep":"@t3tools/provider-fx"},{"from":"packages/client-runtime/state","to":"packages/provider-muse/server","kind":"viaduct","dep":"@t3tools/provider-muse"},{"from":"packages/client-runtime/state","to":"packages/provider-opencode/server","kind":"viaduct","dep":"@t3tools/provider-opencode"},{"from":"packages/client-runtime/state","to":"packages/provider-pi/server","kind":"viaduct","dep":"@t3tools/provider-pi"},{"from":"packages/client-runtime/state","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"packages/client-runtime/state","to":"packages/source-control-core/server","kind":"viaduct","dep":"@t3tools/source-control-core"},{"from":"packages/issue-tracker-jira/server","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/issue-tracker-jira/server","to":"packages/source-control-core/server","kind":"viaduct","dep":"@t3tools/source-control-core"},{"from":"packages/provider-cursor/server","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/provider-cursor/server","to":"packages/provider-core/server","kind":"viaduct","dep":"@t3tools/provider-core"},{"from":"packages/provider-cursor/server","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"packages/provider-acp-registry/server","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/provider-acp-registry/server","to":"packages/provider-acp/server","kind":"viaduct","dep":"@t3tools/provider-acp"},{"from":"packages/provider-acp-registry/server","to":"packages/provider-core/server","kind":"viaduct","dep":"@t3tools/provider-core"},{"from":"packages/provider-acp-registry/server","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"packages/provider-acp-registry/server","to":"packages/effect-acp/_generated","kind":"conduit","dep":"effect-acp"},{"from":"packages/provider-acp/server","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/provider-acp/server","to":"packages/provider-core/server","kind":"viaduct","dep":"@t3tools/provider-core"},{"from":"packages/provider-acp/server","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"packages/provider-acp/server","to":"packages/effect-acp/_generated","kind":"conduit","dep":"effect-acp"},{"from":"packages/provider-core/server","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/provider-core/server","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"packages/issue-tracker-linear","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/issue-tracker-linear","to":"packages/source-control-core/server","kind":"viaduct","dep":"@t3tools/source-control-core"},{"from":"packages/provider-fx/server","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/provider-fx/server","to":"packages/provider-acp/server","kind":"viaduct","dep":"@t3tools/provider-acp"},{"from":"packages/provider-fx/server","to":"packages/provider-core/server","kind":"viaduct","dep":"@t3tools/provider-core"},{"from":"packages/provider-fx/server","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"packages/provider-fx/server","to":"packages/effect-acp/_generated","kind":"conduit","dep":"effect-acp"},{"from":"packages/provider-muse/server","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/provider-muse/server","to":"packages/provider-core/server","kind":"viaduct","dep":"@t3tools/provider-core"},{"from":"packages/provider-muse/server","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"packages/provider-pi/server","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/provider-pi/server","to":"packages/provider-core/server","kind":"viaduct","dep":"@t3tools/provider-core"},{"from":"packages/provider-pi/server","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"packages/provider-opencode/server","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/provider-opencode/server","to":"packages/provider-core/server","kind":"viaduct","dep":"@t3tools/provider-core"},{"from":"packages/provider-opencode/server","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"packages/source-control-core/server","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/source-control-core/server","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"packages/shared/markdownChunks.ts","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/source-control-forgejo/server","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/source-control-forgejo/server","to":"packages/provider-core/server","kind":"viaduct","dep":"@t3tools/provider-core"},{"from":"packages/source-control-forgejo/server","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"packages/source-control-forgejo/server","to":"packages/source-control-core/server","kind":"viaduct","dep":"@t3tools/source-control-core"},{"from":"packages/source-control-azure-devops/server","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/source-control-azure-devops/server","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"packages/source-control-azure-devops/server","to":"packages/source-control-core/server","kind":"viaduct","dep":"@t3tools/source-control-core"},{"from":"packages/source-control-bitbucket/server","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/source-control-bitbucket/server","to":"packages/provider-core/server","kind":"viaduct","dep":"@t3tools/provider-core"},{"from":"packages/source-control-bitbucket/server","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"packages/source-control-bitbucket/server","to":"packages/source-control-core/server","kind":"viaduct","dep":"@t3tools/source-control-core"},{"from":"packages/source-control-cursor-origin/server","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/source-control-cursor-origin/server","to":"packages/provider-core/server","kind":"viaduct","dep":"@t3tools/provider-core"},{"from":"packages/source-control-cursor-origin/server","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"packages/source-control-cursor-origin/server","to":"packages/source-control-core/server","kind":"viaduct","dep":"@t3tools/source-control-core"},{"from":"packages/source-control-gitcafe/server","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/source-control-gitcafe/server","to":"packages/provider-core/server","kind":"viaduct","dep":"@t3tools/provider-core"},{"from":"packages/source-control-gitcafe/server","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"packages/source-control-gitcafe/server","to":"packages/source-control-core/server","kind":"viaduct","dep":"@t3tools/source-control-core"},{"from":"packages/source-control-gitlab/server","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/source-control-gitlab/server","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"packages/source-control-gitlab/server","to":"packages/source-control-core/server","kind":"viaduct","dep":"@t3tools/source-control-core"},{"from":"packages/source-control-tanstack-source/server","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/source-control-tanstack-source/server","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"packages/source-control-tanstack-source/server","to":"packages/source-control-core/server","kind":"viaduct","dep":"@t3tools/source-control-core"},{"from":"packages/ssh/tunnel.ts","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/ssh/tunnel.ts","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"packages/source-control-github","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"packages/source-control-github","to":"packages/provider-core/server","kind":"viaduct","dep":"@t3tools/provider-core"},{"from":"packages/source-control-github","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"},{"from":"packages/source-control-github","to":"packages/source-control-core/server","kind":"viaduct","dep":"@t3tools/source-control-core"},{"from":"scripts/scenarios","to":"packages/contracts/orchestrationV2.ts","kind":"viaduct","dep":"@t3tools/contracts"},{"from":"scripts/scenarios","to":"packages/shared/markdownChunks.ts","kind":"viaduct","dep":"@t3tools/shared"}],"commits":[{"sha":"3abbeba582","date":"2026-12-01","message":"fix(source-control): route nested GitLab merge requests before GitHub pr","district":"apps"},{"sha":"8adc39c567","date":"2026-12-01","message":"fix(server): parse webhook JSON by media type rather than a parameter su","district":"apps"},{"sha":"ae9bc1bdf0","date":"2026-12-01","message":"fix(server): imported thread titles no longer end in half a flag or join","district":"apps"},{"sha":"9eba01ec86","date":"2026-12-01","message":"fix(web): issue rows show the hand cursor on hover, like pull request ro","district":"apps"},{"sha":"9b27e5a424","date":"2026-12-01","message":"fix(web): second Mod+T keeps right-panel Add menu shortcuts working (#46","district":"apps"},{"sha":"a1181e85c7","date":"2026-12-01","message":"fix(shared): preview .cts files that Linux labels application/typescript","district":"packages"},{"sha":"286cd6d7ee","date":"2026-12-01","message":"fix(server): shortened commit text keeps a joined emoji whole (#46545)","district":"apps"},{"sha":"42f4bcf63f","date":"2026-12-01","message":"fix(client-runtime): highlight inline scripts after bundled env unset op","district":"apps"},{"sha":"a74c8e5612","date":"2026-12-04","message":"fix(web): Workflows list scrolls smoothly and numbers pick a choice from","district":"apps"},{"sha":"7e1d374762","date":"2026-12-04","message":"fix(web): ignore modified navigation keys in table and large text previe","district":"apps"},{"sha":"915054b0a2","date":"2026-12-04","message":"fix(server): agents use a forge CLI when the user asks instead of refusi","district":"apps"},{"sha":"d443b1a18e","date":"2026-12-04","message":"fix(desktop): AppImage deep links open from no_new_privs processes (#490","district":"apps"},{"sha":"b992c196d4","date":"2026-12-04","message":"fix(shared): ignore phantom file links inside image labels and across he","district":"packages"},{"sha":"975b7aa892","date":"2026-12-04","message":"fix(server): a rejected commit-all keeps what a terminal staged while ho","district":"apps"},{"sha":"8941adb5b3","date":"2026-12-04","message":"perf(server): limit history reads when stopping a thread (#48987)","district":"apps"},{"sha":"f12f153155","date":"2026-12-04","message":"fix(web): Escape on a retention rule's switch discards its unsaved age i","district":"apps"},{"sha":"cd81f5c376","date":"2026-12-08","message":"fix(web): a quick second arrow-key viewport resize is no longer lost (#5","district":"apps"},{"sha":"127e9c1970","date":"2026-12-08","message":"fix(web): entering an address from a desktop tab shows the new page (#51","district":"apps"},{"sha":"dde7b49df1","date":"2026-12-08","message":"fix(antigravity): live sessions learn per-model thinking levels for non-","district":"apps"},{"sha":"30501282d6","date":"2026-12-08","message":"fix(web): a diff comment quotes the lines it was started on after a refr","district":"apps"},{"sha":"63071628ce","date":"2026-12-08","message":"fix(server): shells from an updated macOS service run the new t3 (#51345","district":"apps"},{"sha":"294ded711e","date":"2026-12-08","message":"fix(server): Antigravity waits for plugin MCP servers before the first p","district":"apps"},{"sha":"67ca94f82d","date":"2026-12-08","message":"fix(web): empty group drafts keep their group when switching projects (#","district":"apps"},{"sha":"8f56d15546","date":"2026-12-08","message":"fix(web): desktop browser tabs line up after the right panel sheet opens","district":"apps"},{"sha":"1efd5421a8","date":"2026-12-11","message":"feat(mobile): voice settings open on one short screen with the rest unde","district":"apps"},{"sha":"d93ad2704d","date":"2026-12-11","message":"fix(shared): extract JSON after a quoted brace in prose (#53152)","district":"packages"},{"sha":"9c6d6f124d","date":"2026-12-11","message":"fix(shared): Read Aloud reads Codex citations and follow-ups as the chip","district":"packages"},{"sha":"8afa46bc3a","date":"2026-12-11","message":"fix(web): the chosen color scheme shows in Windows contrast themes (#531","district":"apps"},{"sha":"9b4f3fb3c6","date":"2026-12-11","message":"fix(server): Antigravity turns recover from mid-turn network transport d","district":"apps"},{"sha":"105fd9ad42","date":"2026-12-11","message":"fix(web): hover cards and popovers no longer cut a letter in half in sho","district":"apps"},{"sha":"594284c9a6","date":"2026-12-11","message":"fix(web): the browser panel reopens on the tab it showed after an agent ","district":"apps"},{"sha":"d98975fba0","date":"2026-12-11","message":"fix(mobile-nitro): sending a new thread no longer waits on the server, s","district":"apps"},{"sha":"0546d8a700","date":"2026-12-11","message":"perf(server): stream Claude transcripts during auto-memory rollback (#53","district":"apps"},{"sha":"11b4e3e09e","date":"2026-12-11","message":"fix(server): imported Claude sessions are no longer titled <system-remin","district":"apps"},{"sha":"97878097f8","date":"2026-12-11","message":"fix(web): a right-to-left EPUB chapter title keeps its opening words in ","district":"apps"},{"sha":"54dce92b45","date":"2026-12-11","message":"fix(web): link hover excerpt keeps a raw HTML break between words (#5364","district":"apps"},{"sha":"adaa9aa871","date":"2026-12-11","message":"fix(server): Claude import keeps messages sent while Claude was working ","district":"apps"},{"sha":"107a69e1c2","date":"2026-12-11","message":"fix(web): the timeline minimap tooltip runs unwrapped inline HTML text t","district":"apps"},{"sha":"6f4faae79b","date":"2026-12-11","message":"fix(web): a right-to-left project name keeps its opening words in the sc","district":"apps"},{"sha":"e2ecc68504","date":"2026-12-11","message":"fix(server): a cut-off Antigravity subagent transcript no longer shows a","district":"apps"},{"sha":"337ed197c3","date":"2026-12-11","message":"fix(server): t3_pending_request accepts quoted question ids from MCP har","district":"apps"},{"sha":"8d0fa0c029","date":"2026-12-11","message":"fix(web): a right-to-left commit headline in the Code tab diff scope men","district":"apps"},{"sha":"364e80e55f","date":"2026-12-11","message":"fix(web): Welcome opened at /welcome/ shows agent setup (#53637)","district":"apps"},{"sha":"84305c916b","date":"2026-12-11","message":"fix(web): the selected calendar day shows in Windows contrast themes (#5","district":"apps"},{"sha":"a090b306af","date":"2026-12-11","message":"fix(cursor): Grok Build reports the bundled Cursor SDK version (#53679)","district":"apps"},{"sha":"994feb8fb8","date":"2026-12-11","message":"fix(web): the model picker's provider marker stops gliding when reduced ","district":"apps"},{"sha":"7f4700b224","date":"2026-12-11","message":"fix(web): a right-to-left pull request title in the PR status tooltip ke","district":"apps"},{"sha":"9f49fdc79b","date":"2026-12-11","message":"test(server): migrate Areas 1-3 to stories and prune legacy orchestratio","district":"apps"},{"sha":"1afc29bef5","date":"2026-12-11","message":"fix(client): show input when an idle parent waits on a child question (#","district":"apps"},{"sha":"048060a11a","date":"2026-12-11","message":"feat(web): thread menus show keyboard shortcuts for the open thread (#53","district":"apps"},{"sha":"00788552c8","date":"2026-12-11","message":"fix(mobile): keep thread row menu short with More submenu (#53370)","district":"apps"},{"sha":"d46bf4d428","date":"2026-12-11","message":"fix: stuck runs, checkpoint renames, worktree races and four more bugs f","district":"apps"},{"sha":"98a435d242","date":"2026-12-11","message":"fix(client-runtime): OpenCode partial file reads strip line numbers and ","district":"apps"},{"sha":"106a59ce7d","date":"2026-12-11","message":"fix(server): a thread added to a snoozed group is snoozed with it (#5140","district":"apps"},{"sha":"1020b3e05f","date":"2026-12-11","message":"fix(web): lay out right-to-left linked pull request titles right to left","district":"apps"},{"sha":"4cba472ed2","date":"2026-12-11","message":"fix(server): time out stalled Homebrew provider downloads (#53561)","district":"apps"},{"sha":"46e43d3fec","date":"2026-12-11","message":"fix(web): Settings defaults to this computer's service when Local is off","district":"apps"},{"sha":"52bd693577","date":"2026-12-11","message":"fix(server): Claude dictation cleanup no longer inserts literal JSON (#5","district":"apps"},{"sha":"e974ff50ba","date":"2026-12-11","message":"fix(client-runtime): thread groups list above ungrouped threads (#51400)","district":"apps"},{"sha":"5050fa229e","date":"2026-12-11","message":"fix(web): tooltips stop gliding between buttons when reduced motion is o","district":"apps"},{"sha":"1d7095f79a","date":"2026-12-11","message":"fix(web): folded pastes start at pasted-text.txt again after the chip is","district":"apps"},{"sha":"854b50d608","date":"2026-12-11","message":"fix(server): keep the machine awake while a pull request watch waits on ","district":"apps"},{"sha":"6672ab9806","date":"2026-12-11","message":"fix(web): a right-to-left side chat header keeps its opening words (#535","district":"apps"},{"sha":"e0147e09d7","date":"2026-12-11","message":"fix(web): EPUB previews keep data URL fonts and images labelled applicat","district":"apps"},{"sha":"c1ce18597c","date":"2026-12-11","message":"fix(web): grouped thread rows follow the sidebar row layout (#51379)","district":"apps"},{"sha":"a150860758","date":"2026-12-11","message":"fix(web): a right-to-left side chat tab keeps its opening words (#53583)","district":"apps"},{"sha":"54bf99c63c","date":"2026-12-11","message":"feat(web): thread group headings show how many threads have a pull reque","district":"apps"},{"sha":"ff4f95d0f4","date":"2026-12-11","message":"fix(server): terminals on systemd before 250 no longer look busy forever","district":"apps"},{"sha":"0a766f6b32","date":"2026-12-11","message":"fix(web): keep emphasis runs beside punctuation literal in the composer ","district":"apps"},{"sha":"3be79cbadd","date":"2026-12-11","message":"fix(client-runtime): a speed change while read aloud prepares keeps the ","district":"apps"},{"sha":"080eef3a5f","date":"2026-12-11","message":"fix(web): thread group headings show their menu button on hover (#53548)","district":"apps"},{"sha":"9449e1443b","date":"2026-12-11","message":"fix(web): snoozed and settled thread groups start collapsed (#51376)","district":"apps"},{"sha":"9e5f65ec7c","date":"2026-12-11","message":"fix(acp): retain sessions while prompt calls remain open (#50434)","district":"packages"},{"sha":"8394121945","date":"2026-12-11","message":"fix(web): drop backdrop saturation and normalize alpha on dropdown-glass","district":"apps"},{"sha":"4c770c40c9","date":"2026-12-11","message":"fix(web): Option+E, I, N and U shortcuts record without a keyboard layou","district":"apps"},{"sha":"35d6cb6146","date":"2026-12-11","message":"fix(shared): Find in Thread finds files cited in multi-paragraph footnot","district":"packages"},{"sha":"1bf12166c3","date":"2026-12-11","message":"fix(web): dragging a right-to-left thread keeps its opening words in the","district":"apps"},{"sha":"6d884423ee","date":"2026-12-11","message":"fix(web): a right-to-left saved view name keeps its opening words in the","district":"apps"},{"sha":"4872593493","date":"2026-12-11","message":"fix(server): a subagent no longer inherits its parent thread's move (#53","district":"apps"},{"sha":"ab2e87531d","date":"2026-12-11","message":"fix(web): a right-to-left commit subject in the Commits menu keeps its o","district":"apps"},{"sha":"67f96926f1","date":"2026-12-11","message":"chore(lint): Effect rules in Oxlint, one suppression syntax, and no warn","district":"oxlint-plugin-t3code"},{"sha":"12ef4bc393","date":"2026-12-11","message":"fix(claude): failed web searches keep the provider's error text (#53529)","district":"apps"}]};
+
+// --- src/layout.js ---
+function computeCityLayout(archData) {
+  const rawDistricts = Array.isArray(archData?.districts) ? archData.districts : [];
+  const rawBuildings = Array.isArray(archData?.buildings) ? archData.buildings : [];
+  const rawLinks = Array.isArray(archData?.links) ? archData.links : [];
+
+  const GAP = 16;
+  const PAD = 6;
+  const BGAP = 3;
+
+  const buildingsByDistrict = new Map();
+  for (const d of rawDistricts) {
+    buildingsByDistrict.set(d.id, Array.isArray(d.buildings) ? [...d.buildings] : []);
+  }
+  for (const b of rawBuildings) {
+    if (!buildingsByDistrict.has(b.district)) {
+      buildingsByDistrict.set(b.district, []);
+    }
+    buildingsByDistrict.get(b.district).push(b);
+  }
+
+  const districtWeight = (d) => {
+    const list = buildingsByDistrict.get(d.id) || [];
+    const bCount = Math.max(1, list.length, d.buildingCount || 1);
+    const sloc = Math.max(100, d.sloc || 100);
+    return bCount * 12 + Math.sqrt(sloc) * 0.15;
+  };
+
+  function squarify(items, x, z, w, d) {
+    if (items.length === 0) return [];
+    if (items.length === 1) {
+      return [{ item: items[0].item, x, z, w, d }];
+    }
+
+    const totalArea = items.reduce((s, it) => s + it.weight, 0) || 1;
+    const scale = (w * d) / totalArea;
+    const scaled = items.map((it) => ({ item: it.item, area: it.weight * scale }));
+
+    const results = [];
+    let rx = x;
+    let rz = z;
+    let rw = w;
+    let rd = d;
+    let remaining = scaled.slice();
+
+    const worstAspect = (row, side) => {
+      if (row.length === 0 || side <= 0) return Infinity;
+      const sum = row.reduce((s, r) => s + r.area, 0);
+      let maxA = 0;
+      let minA = Infinity;
+      for (const r of row) {
+        if (r.area > maxA) maxA = r.area;
+        if (r.area < minA) minA = r.area;
+      }
+      if (minA <= 0) return Infinity;
+      const s2 = side * side;
+      const sum2 = sum * sum;
+      return Math.max((s2 * maxA) / sum2, sum2 / (s2 * minA));
+    };
+
+    while (remaining.length > 0) {
+      const horizontal = rw >= rd;
+      const side = horizontal ? rd : rw;
+      const row = [remaining[0]];
+      let i = 1;
+
+      while (i < remaining.length) {
+        const nextRow = row.concat(remaining[i]);
+        if (worstAspect(nextRow, side) <= worstAspect(row, side)) {
+          row.push(remaining[i]);
+          i++;
+        } else {
+          break;
+        }
+      }
+
+      const rowSum = row.reduce((s, r) => s + r.area, 0);
+      const thickness = side > 0 ? rowSum / side : 0;
+
+      let offset = 0;
+      for (const r of row) {
+        const len = thickness > 0 ? r.area / thickness : 0;
+        if (horizontal) {
+          results.push({ item: r.item, x: rx, z: rz + offset, w: thickness, d: len });
+        } else {
+          results.push({ item: r.item, x: rx + offset, z: rz, w: len, d: thickness });
+        }
+        offset += len;
+      }
+
+      if (horizontal) {
+        rx += thickness;
+        rw = Math.max(0, rw - thickness);
+      } else {
+        rz += thickness;
+        rd = Math.max(0, rd - thickness);
+      }
+
+      remaining = remaining.slice(row.length);
+    }
+
+    return results;
+  }
+
+  const CORE_IDS = new Set(['packages', 'apps']);
+  const MID_IDS = new Set(['scripts', 'infra', 'native', 'oxlint-plugin-t3code', 'evals']);
+
+  const coreDistricts = [];
+  const midDistricts = [];
+  const frontDistricts = [];
+
+  for (const d of rawDistricts) {
+    if (CORE_IDS.has(d.id)) {
+      coreDistricts.push(d);
+    } else if (MID_IDS.has(d.id)) {
+      midDistricts.push(d);
+    } else {
+      frontDistricts.push(d);
+    }
+  }
+
+  const MASTER_W = 480;
+  const MASTER_D = 420;
+  const startX = -MASTER_W / 2;
+  const startZ = -MASTER_D / 2;
+
+  const districts = [];
+  const districtRectMap = new Map();
+
+  if (coreDistricts.length > 0) {
+    coreDistricts.sort((a, b) => (a.id === 'packages' ? -1 : b.id === 'packages' ? 1 : a.id.localeCompare(b.id)));
+    midDistricts.sort((a, b) => districtWeight(b) - districtWeight(a) || a.id.localeCompare(b.id));
+    frontDistricts.sort((a, b) => districtWeight(b) - districtWeight(a) || a.id.localeCompare(b.id));
+
+    const zones = [
+      { list: coreDistricts, depth: 190 },
+      { list: midDistricts, depth: 100 },
+      { list: frontDistricts, depth: 98 },
+    ].filter((z) => z.list.length > 0);
+
+    const totalZoneDepth = zones.reduce((acc, z) => acc + z.depth, 0) + Math.max(0, zones.length - 1) * GAP;
+    let cursorZ = startZ + (MASTER_D - totalZoneDepth) / 2;
+
+    for (const zone of zones) {
+      const count = zone.list.length;
+      const availW = MASTER_W - Math.max(0, count - 1) * GAP;
+      const weights = zone.list.map(districtWeight);
+      const totalW = weights.reduce((a, b) => a + b, 0) || 1;
+
+      let cursorX = startX;
+      for (let i = 0; i < count; i++) {
+        const d = zone.list[i];
+        const w = Math.max(24, (weights[i] / totalW) * availW);
+        const depth = zone.depth;
+        const cx = cursorX + w / 2;
+        const cz = cursorZ + depth / 2;
+
+        const distObj = {
+          id: d.id,
+          label: d.label || d.id.toUpperCase(),
+          category: d.category || 'SYS',
+          x: cx,
+          z: cz,
+          w,
+          d: depth,
+          labelPos: { x: cx, z: cz - depth / 2 + 4 },
+        };
+
+        districts.push(distObj);
+        districtRectMap.set(d.id, {
+          minX: cursorX + PAD,
+          minZ: cursorZ + PAD,
+          w: Math.max(4, w - PAD * 2),
+          d: Math.max(4, depth - PAD * 2),
+        });
+
+        cursorX += w + GAP;
+      }
+      cursorZ += zone.depth + GAP;
+    }
+  } else {
+    const sortedDistricts = rawDistricts
+      .slice()
+      .sort((a, b) => districtWeight(b) - districtWeight(a) || a.id.localeCompare(b.id));
+
+    const weightedDistricts = sortedDistricts.map((d) => ({
+      item: d,
+      weight: districtWeight(d),
+    }));
+
+    const cells = squarify(weightedDistricts, startX, startZ, MASTER_W, MASTER_D);
+
+    for (const cell of cells) {
+      const d = cell.item;
+      const w = Math.max(24, cell.w - GAP);
+      const depth = Math.max(24, cell.d - GAP);
+      const cx = cell.x + cell.w / 2;
+      const cz = cell.z + cell.d / 2;
+
+      const distObj = {
+        id: d.id,
+        label: d.label || d.id.toUpperCase(),
+        category: d.category || 'SYS',
+        x: cx,
+        z: cz,
+        w,
+        d: depth,
+        labelPos: { x: cx, z: cz - depth / 2 + 4 },
+      };
+
+      districts.push(distObj);
+      districtRectMap.set(d.id, {
+        minX: cx - w / 2 + PAD,
+        minZ: cz - depth / 2 + PAD,
+        w: Math.max(4, w - PAD * 2),
+        d: Math.max(4, depth - PAD * 2),
+      });
+    }
+  }
+
+  const buildings = [];
+  const buildingMap = new Map();
+
+  for (const d of districts) {
+    const rect = districtRectMap.get(d.id);
+    const list = (buildingsByDistrict.get(d.id) || []).slice();
+    list.sort((a, b) => (b.sloc || 0) - (a.sloc || 0) || a.id.localeCompare(b.id));
+
+    const weighted = list.map((b) => ({
+      item: b,
+      weight: Math.max(1, Math.sqrt(Math.max(1, b.files || 1)) * Math.log(Math.max(10, b.sloc || 10))),
+    }));
+
+    const cells = squarify(weighted, rect.minX, rect.minZ, rect.w, rect.d);
+
+    for (const cell of cells) {
+      const b = cell.item;
+      const bw = Math.max(2, cell.w - BGAP);
+      const bd = Math.max(2, cell.d - BGAP);
+      const bx = cell.x + cell.w / 2;
+      const bz = cell.z + cell.d / 2;
+
+      const logSloc = Math.log10(Math.max(10, b.sloc || 10));
+      const floors = Math.max(1, b.floors || 1);
+      const bh = Math.min(118, Math.max(12, floors * 14 + logSloc * 6));
+
+      const bObj = {
+        id: b.id,
+        name: b.name,
+        district: b.district,
+        category: b.category,
+        form: b.form,
+        files: b.files,
+        bytes: b.bytes,
+        sloc: b.sloc,
+        floors: b.floors,
+        introStep: b.introStep,
+        x: bx,
+        z: bz,
+        w: bw,
+        d: bd,
+        h: bh,
+      };
+
+      buildings.push(bObj);
+      buildingMap.set(bObj.id, bObj);
+    }
+  }
+
+  // Mark 1-2 central landmark hubs with hasBeacon
+  const infraBuildings = buildings.filter((b) => b.district === 'infra').sort((a, b) => (b.sloc || 0) - (a.sloc || 0));
+  if (infraBuildings.length > 0) {
+    infraBuildings[0].hasBeacon = true;
+  }
+
+  const sharedPackages = buildings
+    .filter((b) => b.id.startsWith('packages/shared'))
+    .sort((a, b) => (b.sloc || 0) - (a.sloc || 0));
+  if (sharedPackages.length > 0) {
+    sharedPackages[0].hasBeacon = true;
+  } else {
+    const pkgBuildings = buildings.filter((b) => b.district === 'packages').sort((a, b) => (b.sloc || 0) - (a.sloc || 0));
+    if (pkgBuildings.length > 0) {
+      pkgBuildings[0].hasBeacon = true;
+    }
+  }
+
+  const links = [];
+  for (const link of rawLinks) {
+    const fromB = buildingMap.get(link.from);
+    const toB = buildingMap.get(link.to);
+    if (!fromB || !toB) continue;
+
+    const resolved = {
+      from: link.from,
+      to: link.to,
+      kind: link.kind,
+      dep: link.dep,
+      fromB,
+      toB,
+    };
+
+    if (link.kind === 'conduit') {
+      const midZ = (fromB.z + toB.z) / 2;
+      resolved.conduitPath = [
+        { x: fromB.x, z: fromB.z },
+        { x: fromB.x, z: midZ },
+        { x: toB.x, z: midZ },
+        { x: toB.x, z: toB.z },
+      ];
+    }
+
+    links.push(resolved);
+  }
+
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minZ = Infinity;
+  let maxZ = -Infinity;
+  let maxH = 0;
+
+  for (const d of districts) {
+    minX = Math.min(minX, d.x - d.w / 2);
+    maxX = Math.max(maxX, d.x + d.w / 2);
+    minZ = Math.min(minZ, d.z - d.d / 2);
+    maxZ = Math.max(maxZ, d.z + d.d / 2);
+  }
+  for (const b of buildings) {
+    maxH = Math.max(maxH, b.h);
+  }
+
+  if (!Number.isFinite(minX)) {
+    minX = -240;
+    maxX = 240;
+    minZ = -210;
+    maxZ = 210;
+  }
+
+  return {
+    bounds: { minX, maxX, minZ, maxZ, maxH },
+    districts,
+    buildings,
+    buildingMap,
+    links,
+  };
+}
+
+// --- src/renderer.js ---
+const CATEGORY_PALETTE = {
+  SYS: {
+    base: '#5A738E',
+    rgb: [90, 115, 142],
+    top: [132, 165, 192],
+    left: [88, 122, 148],
+    right: [64, 92, 116],
+    stroke: '#1E2429'
+  },
+  UI: {
+    base: '#589390',
+    rgb: [88, 147, 144],
+    top: [130, 190, 186],
+    left: [86, 152, 148],
+    right: [62, 114, 112],
+    stroke: '#1B2524'
+  },
+  DAT: {
+    base: '#C6A664',
+    rgb: [198, 166, 100],
+    top: [224, 196, 134],
+    left: [196, 162, 96],
+    right: [158, 128, 72],
+    stroke: '#262119'
+  },
+  CFG: {
+    base: '#C07A57',
+    rgb: [192, 122, 87],
+    top: [222, 158, 124],
+    left: [192, 122, 87],
+    right: [152, 92, 64],
+    stroke: '#271D18'
+  },
+  INF: {
+    base: '#A85D6E',
+    rgb: [168, 93, 110],
+    top: [204, 134, 150],
+    left: [170, 95, 112],
+    right: [132, 70, 84],
+    stroke: '#261A1D'
+  }
+};
+
+function rgba(rgb, alpha) {
+  return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${Math.max(0, Math.min(1, alpha)).toFixed(3)})`;
+}
+
+function pointInPolygon(px, py, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i].sx, yi = poly[i].sy;
+    const xj = poly[j].sx, yj = poly[j].sy;
+    const intersect = ((yi > py) !== (yj > py)) &&
+      (px < (xj - xi) * (py - yi) / ((yj - yi) || 1e-6) + xi);
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function convexHull2D(points) {
+  if (points.length <= 3) return points.slice();
+  const pts = points.slice().sort((a, b) => a.sx === b.sx ? a.sy - b.sy : a.sx - b.sx);
+  const cross = (o, a, b) => (a.sx - o.sx) * (b.sy - o.sy) - (a.sy - o.sy) * (b.sx - o.sx);
+  const lower = [];
+  for (const p of pts) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) {
+      lower.pop();
+    }
+    lower.push(p);
+  }
+  const upper = [];
+  for (let i = pts.length - 1; i >= 0; i--) {
+    const p = pts[i];
+    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) {
+      upper.pop();
+    }
+    upper.push(p);
+  }
+  upper.pop();
+  lower.pop();
+  return lower.concat(upper);
+}
+class BlueprintRenderer {
+  constructor(canvas, layout = null) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.layout = layout;
+    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.width = 1200;
+    this.height = 800;
+
+    this.camera = {
+      yaw: Math.PI * 0.23,
+      pitch: 0.56,
+      zoom: 1.0,
+      panX: 0,
+      panY: 42
+    };
+
+    this.state = {
+      timelineRatio: 1.0,
+      activeDistrict: null,
+      activeCategory: null,
+      showLinks: true,
+      washMode: true,
+      hoveredId: null,
+      selectedId: null,
+      pulsePhase: 0,
+      livePlaying: false
+    };
+
+    this.projectedBuildings = [];
+    this.resize();
+  }
+
+  setLayout(layout) {
+    this.layout = layout;
+    this.fitToView();
+  }
+
+  resize() {
+    const rect = this.canvas.getBoundingClientRect();
+    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.width = Math.max(320, rect.width || window.innerWidth);
+    this.height = Math.max(240, rect.height || window.innerHeight);
+    this.canvas.width = Math.round(this.width * this.dpr);
+    this.canvas.height = Math.round(this.height * this.dpr);
+  }
+
+  setCamera(partial) {
+    Object.assign(this.camera, partial);
+    this.camera.pitch = Math.max(0.22, Math.min(1.18, this.camera.pitch));
+    this.camera.zoom = Math.max(0.38, Math.min(3.4, this.camera.zoom));
+  }
+
+  getCamera() {
+    return { ...this.camera };
+  }
+
+  fitToView() {
+    if (!this.layout || !this.layout.bounds) return;
+    const b = this.layout.bounds;
+    const span = Math.max((b.maxX - b.minX) || 520, (b.maxZ - b.minZ) || 460);
+    const minDim = Math.min(this.width, this.height);
+    const idealZoom = (minDim * 0.98) / (span * 1.02);
+    this.camera = {
+      yaw: Math.PI * 0.235,
+      pitch: 0.555,
+      zoom: Math.max(0.65, Math.min(2.2, idealZoom)),
+      panX: 0,
+      panY: Math.round(this.height * 0.08)
+    };
+  }
+
+  setState(partial) {
+    Object.assign(this.state, partial);
+  }
+
+  project(x, y, z) {
+    const { yaw, pitch, zoom, panX, panY } = this.camera;
+    const cosY = Math.cos(yaw);
+    const sinY = Math.sin(yaw);
+    const cosP = Math.cos(pitch);
+    const sinP = Math.sin(pitch);
+
+    const rx = x * cosY - z * sinY;
+    const rz = x * sinY + z * cosY;
+
+    const sx = this.width * 0.5 + panX + rx * zoom;
+    const sy = this.height * 0.52 + panY + (rz * sinP - y * cosP) * zoom;
+    const depth = rz * cosP + y * sinP;
+
+    return { sx, sy, depth };
+  }
+
+  boxVertices(cx, y0, cz, w, h, d) {
+    const hw = w * 0.5;
+    const hd = d * 0.5;
+    const y1 = y0 + h;
+    return [
+      this.project(cx - hw, y0, cz - hd), // 0: back-left-bottom
+      this.project(cx + hw, y0, cz - hd), // 1: back-right-bottom
+      this.project(cx + hw, y0, cz + hd), // 2: front-right-bottom
+      this.project(cx - hw, y0, cz + hd), // 3: front-left-bottom
+      this.project(cx - hw, y1, cz - hd), // 4: back-left-top
+      this.project(cx + hw, y1, cz - hd), // 5: back-right-top
+      this.project(cx + hw, y1, cz + hd), // 6: front-right-top
+      this.project(cx - hw, y1, cz + hd)  // 7: front-left-top
+    ];
+  }
+
+  drawPoly(ctx, pts, fillStyle, strokeStyle, lineWidth = 0.85) {
+    if (!pts || pts.length < 3) return;
+    ctx.beginPath();
+    ctx.moveTo(pts[0].sx, pts[0].sy);
+    for (let i = 1; i < pts.length; i++) {
+      ctx.lineTo(pts[i].sx, pts[i].sy);
+    }
+    ctx.closePath();
+    if (fillStyle) {
+      ctx.fillStyle = fillStyle;
+      ctx.fill();
+    }
+    if (strokeStyle && lineWidth > 0) {
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = lineWidth;
+      ctx.stroke();
+    }
+  }
+
+  drawLine(ctx, p0, p1, strokeStyle, lineWidth = 0.8) {
+    ctx.beginPath();
+    ctx.moveTo(p0.sx, p0.sy);
+    ctx.lineTo(p1.sx, p1.sy);
+    ctx.strokeStyle = strokeStyle;
+    ctx.lineWidth = lineWidth;
+    ctx.stroke();
+  }
+
+  drawPrism(ctx, cx, y0, cz, w, h, d, pal, alphaScale, washMode, isHighlighted) {
+    const v = this.boxVertices(cx, y0, cz, w, h, d);
+    const faces = [
+      { idx: [0, 1, 5, 4], tint: pal.left, alpha: 0.11 },  // North
+      { idx: [1, 2, 6, 5], tint: pal.right, alpha: 0.24 }, // East
+      { idx: [2, 3, 7, 6], tint: pal.left, alpha: 0.21 },  // South
+      { idx: [3, 0, 4, 7], tint: pal.right, alpha: 0.14 }, // West
+      { idx: [4, 5, 6, 7], tint: pal.top, alpha: 0.28 }    // Top
+    ];
+
+    for (const f of faces) {
+      f.pts = f.idx.map(i => v[i]);
+      f.depth = (f.pts[0].depth + f.pts[1].depth + f.pts[2].depth + f.pts[3].depth) * 0.25;
+    }
+    faces.sort((a, b) => a.depth - b.depth);
+
+    const strokeAlpha = (isHighlighted ? 0.92 : 0.68) * alphaScale;
+    const strokeColor = isHighlighted
+      ? `rgba(22, 24, 23, ${strokeAlpha.toFixed(3)})`
+      : `rgba(30, 32, 30, ${strokeAlpha.toFixed(3)})`;
+    const lw = isHighlighted ? 1.25 : 0.78;
+
+    // Back wireframe edges first
+    for (let i = 0; i < 3; i++) {
+      const f = faces[i];
+      const fill = washMode
+        ? rgba(f.tint, f.alpha * 0.68 * alphaScale)
+        : null;
+      this.drawPoly(ctx, f.pts, fill, `rgba(32, 34, 32, ${(0.32 * alphaScale).toFixed(3)})`, 0.55);
+    }
+
+    // Front faces with stronger architectural ink
+    for (let i = 3; i < faces.length; i++) {
+      const f = faces[i];
+      const fill = washMode
+        ? rgba(f.tint, (f.alpha + (isHighlighted ? 0.11 : 0)) * alphaScale)
+        : null;
+      this.drawPoly(ctx, f.pts, fill, strokeColor, lw);
+    }
+
+    return v;
+  }
+
+  drawFloorRings(ctx, cx, y0, cz, w, h, d, floors, alphaScale) {
+    const count = Math.min(8, Math.max(1, floors));
+    if (count <= 1 || h < 12) return;
+    const hw = w * 0.5;
+    const hd = d * 0.5;
+    ctx.strokeStyle = `rgba(28, 32, 34, ${(0.28 * alphaScale).toFixed(3)})`;
+    ctx.lineWidth = 0.5;
+
+    for (let f = 1; f < count; f++) {
+      const y = y0 + (h * f) / count;
+      const r0 = this.project(cx - hw, y, cz - hd);
+      const r1 = this.project(cx + hw, y, cz - hd);
+      const r2 = this.project(cx + hw, y, cz + hd);
+      const r3 = this.project(cx - hw, y, cz + hd);
+      ctx.beginPath();
+      ctx.moveTo(r0.sx, r0.sy);
+      ctx.lineTo(r1.sx, r1.sy);
+      ctx.lineTo(r2.sx, r2.sy);
+      ctx.lineTo(r3.sx, r3.sy);
+      ctx.closePath();
+      ctx.stroke();
+    }
+  }
+
+  drawVerticalMullions(ctx, cx, y0, cz, w, h, d, alphaScale) {
+    const hw = w * 0.5;
+    const hd = d * 0.5;
+    ctx.strokeStyle = `rgba(28, 32, 34, ${(0.23 * alphaScale).toFixed(3)})`;
+    ctx.lineWidth = 0.48;
+    const y1 = y0 + h;
+
+    // Center mullions on front-facing walls
+    const m1b = this.project(cx, y0, cz + hd);
+    const m1t = this.project(cx, y1, cz + hd);
+    const m2b = this.project(cx + hw, y0, cz);
+    const m2t = this.project(cx + hw, y1, cz);
+    ctx.beginPath();
+    ctx.moveTo(m1b.sx, m1b.sy);
+    ctx.lineTo(m1t.sx, m1t.sy);
+    ctx.moveTo(m2b.sx, m2b.sy);
+    ctx.lineTo(m2t.sx, m2t.sy);
+    ctx.stroke();
+  }
+
+  drawPyramidFrustum(ctx, cx, y0, cz, w0, d0, w1, d1, h, pal, alphaScale, washMode, isHighlighted, crossRibs = true) {
+    const hw0 = w0 * 0.5, hd0 = d0 * 0.5;
+    const hw1 = w1 * 0.5, hd1 = d1 * 0.5;
+    const y1 = y0 + h;
+
+    const b = [
+      this.project(cx - hw0, y0, cz - hd0),
+      this.project(cx + hw0, y0, cz - hd0),
+      this.project(cx + hw0, y0, cz + hd0),
+      this.project(cx - hw0, y0, cz + hd0)
+    ];
+    const t = [
+      this.project(cx - hw1, y1, cz - hd1),
+      this.project(cx + hw1, y1, cz - hd1),
+      this.project(cx + hw1, y1, cz + hd1),
+      this.project(cx - hw1, y1, cz + hd1)
+    ];
+
+    const sides = [
+      { pts: [b[0], b[1], t[1], t[0]], tint: pal.left, alpha: 0.14 },
+      { pts: [b[1], b[2], t[2], t[1]], tint: pal.right, alpha: 0.25 },
+      { pts: [b[2], b[3], t[3], t[2]], tint: pal.left, alpha: 0.22 },
+      { pts: [b[3], b[0], t[0], t[3]], tint: pal.right, alpha: 0.15 }
+    ];
+    if (w1 > 0.5 && d1 > 0.5) {
+      sides.push({ pts: [t[0], t[1], t[2], t[3]], tint: pal.top, alpha: 0.28 });
+    }
+
+    for (const s of sides) {
+      s.depth = s.pts.reduce((acc, p) => acc + p.depth, 0) / s.pts.length;
+    }
+    sides.sort((a, b2) => a.depth - b2.depth);
+
+    const strokeMain = `rgba(27, 29, 28, ${((isHighlighted ? 0.92 : 0.72) * alphaScale).toFixed(3)})`;
+    for (let i = 0; i < sides.length; i++) {
+      const s = sides[i];
+      const fill = washMode ? rgba(s.tint, s.alpha * alphaScale) : null;
+      this.drawPoly(ctx, s.pts, fill, strokeMain, isHighlighted ? 1.15 : 0.75);
+    }
+
+    if (crossRibs && h > 16) {
+      const tiers = Math.min(4, Math.max(2, Math.floor(h / 18)));
+      ctx.strokeStyle = `rgba(30, 32, 30, ${(0.34 * alphaScale).toFixed(3)})`;
+      ctx.lineWidth = 0.52;
+      for (let k = 1; k < tiers; k++) {
+        const u = k / tiers;
+        const wk = (w0 * (1 - u) + w1 * u) * 0.5;
+        const dk = (d0 * (1 - u) + d1 * u) * 0.5;
+        const yk = y0 + h * u;
+        const r0 = this.project(cx - wk, yk, cz - dk);
+        const r1 = this.project(cx + wk, yk, cz - dk);
+        const r2 = this.project(cx + wk, yk, cz + dk);
+        const r3 = this.project(cx - wk, yk, cz + dk);
+        ctx.beginPath();
+        ctx.moveTo(r0.sx, r0.sy);
+        ctx.lineTo(r1.sx, r1.sy);
+        ctx.lineTo(r2.sx, r2.sy);
+        ctx.lineTo(r3.sx, r3.sy);
+        ctx.closePath();
+        ctx.stroke();
+      }
+    }
+
+    return [...b, ...t];
+  }
+
+  drawGeodesicBeacon(ctx, cx, baseTopY, cz, radius, alphaScale, phase = 0) {
+    const mastH = radius * 3.1;
+    const centerY = baseTopY + mastH + radius * 0.85;
+
+    // Slender lattice mast
+    const mw = radius * 0.24;
+    this.drawPyramidFrustum(
+      ctx,
+      cx,
+      baseTopY,
+      cz,
+      mw * 1.4,
+      mw * 1.4,
+      mw * 0.65,
+      mw * 0.65,
+      mastH,
+      CATEGORY_PALETTE.DAT,
+      alphaScale,
+      this.state.washMode,
+      false,
+      true
+    );
+
+    // Collar platform ring under the geodesic globe
+    const collarY = baseTopY + mastH * 0.62;
+    const collarR = radius * 1.15;
+    const collarPts = [];
+    for (let i = 0; i < 6; i++) {
+      const ang = (i * Math.PI) / 3 + phase * 0.15;
+      collarPts.push(this.project(cx + Math.cos(ang) * collarR, collarY, cz + Math.sin(ang) * collarR));
+    }
+    this.drawPoly(
+      ctx,
+      collarPts,
+      this.state.washMode ? `rgba(198, 166, 100, ${(0.18 * alphaScale).toFixed(3)})` : null,
+      `rgba(140, 82, 54, ${(0.75 * alphaScale).toFixed(3)})`,
+      0.8
+    );
+
+    // Geodesic icosahedron / polyhedron wireframe globe
+    const rings = [
+      { yOff: -radius * 0.88, r: radius * 0.35, n: 6, rot: 0 },
+      { yOff: -radius * 0.38, r: radius * 0.92, n: 6, rot: Math.PI / 6 },
+      { yOff: radius * 0.38, r: radius * 0.92, n: 6, rot: 0 },
+      { yOff: radius * 0.88, r: radius * 0.35, n: 6, rot: Math.PI / 6 }
+    ];
+
+    const ringProjected = rings.map(rg => {
+      const arr = [];
+      for (let i = 0; i < rg.n; i++) {
+        const a = (i * Math.PI * 2) / rg.n + rg.rot + phase * 0.2;
+        arr.push(this.project(cx + Math.cos(a) * rg.r, centerY + rg.yOff, cz + Math.sin(a) * rg.r));
+      }
+      return arr;
+    });
+
+    const bottomPole = this.project(cx, centerY - radius * 1.05, cz);
+    const topPole = this.project(cx, centerY + radius * 1.05, cz);
+
+    // Translucent warm golden inner glow
+    const center2D = this.project(cx, centerY, cz);
+    const screenR = radius * this.camera.zoom * 0.95;
+    if (this.state.washMode && screenR > 3) {
+      ctx.beginPath();
+      ctx.arc(center2D.sx, center2D.sy, screenR, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(214, 184, 114, ${(0.24 * alphaScale).toFixed(3)})`;
+      ctx.fill();
+    }
+
+    const wireStroke = `rgba(38, 34, 24, ${(0.82 * alphaScale).toFixed(3)})`;
+    ctx.strokeStyle = wireStroke;
+    ctx.lineWidth = 0.75;
+
+    // Draw horizontal rings & triangulated struts
+    for (let r = 0; r < ringProjected.length; r++) {
+      const curr = ringProjected[r];
+      this.drawPoly(ctx, curr, null, wireStroke, 0.72);
+      if (r < ringProjected.length - 1) {
+        const next = ringProjected[r + 1];
+        for (let i = 0; i < curr.length; i++) {
+          this.drawLine(ctx, curr[i], next[i], wireStroke, 0.65);
+          this.drawLine(ctx, curr[i], next[(i + 1) % next.length], wireStroke, 0.55);
+        }
+      }
+    }
+
+    for (const p of ringProjected[0]) this.drawLine(ctx, bottomPole, p, wireStroke, 0.65);
+    for (const p of ringProjected[ringProjected.length - 1]) this.drawLine(ctx, topPole, p, wireStroke, 0.65);
+
+    return [bottomPole, topPole, ...ringProjected[1], ...ringProjected[2]];
+  }
+
+  drawBuilding(ctx, b, alphaScale, isHighlighted) {
+    const pal = CATEGORY_PALETTE[b.category] || CATEGORY_PALETTE.SYS;
+    const wash = this.state.washMode;
+    const cx = b.x;
+    const cz = b.z;
+    const w = b.w;
+    const d = b.d;
+    const formHScale = b.form === 'pavilion' ? 0.48 : (b.form === 'spire' ? 0.68 : 1.0);
+    const h = b.h * formHScale * b._animScale;
+    const hullPts = [];
+
+    if (b.form === 'tower') {
+      // Multi-tiered stepped architectural glass tower
+      const h1 = h * 0.62;
+      const h2 = h * 0.25;
+      const h3 = h * 0.13;
+      const v1 = this.drawPrism(ctx, cx, 0, cz, w, h1, d, pal, alphaScale, wash, isHighlighted);
+      this.drawFloorRings(ctx, cx, 0, cz, w, h1, d, Math.max(2, b.floors - 2), alphaScale);
+      this.drawVerticalMullions(ctx, cx, 0, cz, w, h1, d, alphaScale);
+
+      const v2 = this.drawPrism(ctx, cx, h1, cz, w * 0.74, h2, d * 0.74, pal, alphaScale, wash, isHighlighted);
+      this.drawFloorRings(ctx, cx, h1, cz, w * 0.74, h2, d * 0.74, 2, alphaScale);
+
+      const v3 = this.drawPrism(ctx, cx, h1 + h2, cz, w * 0.46, h3, d * 0.46, pal, alphaScale, wash, isHighlighted);
+      hullPts.push(...v1, ...v2, ...v3);
+
+      // Spire antenna
+      const antBase = this.project(cx, h, cz);
+      const antTop = this.project(cx, h + Math.min(26, h * 0.18), cz);
+      this.drawLine(ctx, antBase, antTop, `rgba(165, 58, 48, ${(0.78 * alphaScale).toFixed(3)})`, 0.85);
+      hullPts.push(antTop);
+    } else if (b.form === 'spire') {
+      // Podium + tall faceted pyramid spire with horizontal structural bracing
+      const podiumH = h * 0.26;
+      const spireH = h * 0.74;
+      const v1 = this.drawPrism(ctx, cx, 0, cz, w, podiumH, d, pal, alphaScale, wash, isHighlighted);
+      this.drawFloorRings(ctx, cx, 0, cz, w, podiumH, d, 2, alphaScale);
+      const v2 = this.drawPyramidFrustum(
+        ctx,
+        cx,
+        podiumH,
+        cz,
+        w * 0.88,
+        d * 0.88,
+        w * 0.08,
+        d * 0.08,
+        spireH,
+        pal,
+        alphaScale,
+        wash,
+        isHighlighted,
+        true
+      );
+      hullPts.push(...v1, ...v2);
+    } else if (b.form === 'monolith') {
+      // Tapered / chamfered pyramid-topped glass prism (characteristic of ZED crates & core modules)
+      const bodyH = h * 0.56;
+      const capH = h * 0.44;
+      const v1 = this.drawPrism(ctx, cx, 0, cz, w, bodyH, d, pal, alphaScale, wash, isHighlighted);
+      this.drawFloorRings(ctx, cx, 0, cz, w, bodyH, d, Math.max(2, Math.floor(b.floors * 0.6)), alphaScale);
+      this.drawVerticalMullions(ctx, cx, 0, cz, w, bodyH, d, alphaScale);
+      const v2 = this.drawPyramidFrustum(
+        ctx,
+        cx,
+        bodyH,
+        cz,
+        w,
+        d,
+        w * 0.34,
+        d * 0.34,
+        capH,
+        pal,
+        alphaScale,
+        wash,
+        isHighlighted,
+        true
+      );
+      hullPts.push(...v1, ...v2);
+    } else if (b.form === 'pavilion') {
+      // Low courtyard / temple-roof pavilion for config/docs/assets/evals
+      const baseH = h * 0.54;
+      const roofH = h * 0.46;
+      const v1 = this.drawPrism(ctx, cx, 0, cz, w, baseH, d, pal, alphaScale, wash, isHighlighted);
+      // Overhanging hipped roof
+      const v2 = this.drawPyramidFrustum(
+        ctx,
+        cx,
+        baseH,
+        cz,
+        w * 1.12,
+        d * 1.12,
+        w * 0.42,
+        d * 0.22,
+        roofH,
+        CATEGORY_PALETTE[b.category === 'UI' ? 'UI' : 'CFG'],
+        alphaScale,
+        wash,
+        isHighlighted,
+        false
+      );
+      hullPts.push(...v1, ...v2);
+    } else {
+      // Crisp architectural glass block with internal floor slabs and vertical mullions
+      const v1 = this.drawPrism(ctx, cx, 0, cz, w, h, d, pal, alphaScale, wash, isHighlighted);
+      this.drawFloorRings(ctx, cx, 0, cz, w, h, d, b.floors || 3, alphaScale);
+      this.drawVerticalMullions(ctx, cx, 0, cz, w, h, d, alphaScale);
+      hullPts.push(...v1);
+    }
+
+    if (b.hasBeacon) {
+      const beaconPts = this.drawGeodesicBeacon(
+        ctx,
+        cx,
+        h,
+        cz,
+        Math.max(12, Math.min(22, Math.max(w, d) * 0.62)),
+        alphaScale,
+        this.state.pulsePhase
+      );
+      hullPts.push(...beaconPts);
+    }
+
+    return convexHull2D(hullPts);
+  }
+
+  drawGroundAndDistricts(ctx) {
+    if (!this.layout) return;
+    const { districts, bounds } = this.layout;
+    const pad = 26;
+    const minX = bounds.minX - pad;
+    const maxX = bounds.maxX + pad;
+    const minZ = bounds.minZ - pad;
+    const maxZ = bounds.maxZ + pad;
+
+    // Master outer plinth slab
+    const outerTop = [
+      this.project(minX, 0, minZ),
+      this.project(maxX, 0, minZ),
+      this.project(maxX, 0, maxZ),
+      this.project(minX, 0, maxZ)
+    ];
+    const slabThickness = 6;
+    const outerBot = [
+      this.project(minX, -slabThickness, minZ),
+      this.project(maxX, -slabThickness, minZ),
+      this.project(maxX, -slabThickness, maxZ),
+      this.project(minX, -slabThickness, maxZ)
+    ];
+
+    // Draw plinth skirt edges
+    this.drawPoly(
+      ctx,
+      [outerTop[1], outerTop[2], outerBot[2], outerBot[1]],
+      'rgba(210, 204, 192, 0.65)',
+      'rgba(60, 58, 52, 0.45)',
+      0.8
+    );
+    this.drawPoly(
+      ctx,
+      [outerTop[2], outerTop[3], outerBot[3], outerBot[2]],
+      'rgba(196, 190, 178, 0.65)',
+      'rgba(60, 58, 52, 0.45)',
+      0.8
+    );
+    this.drawPoly(
+ctx,
+      [outerTop[3], outerTop[0], outerBot[0], outerBot[3]],
+      'rgba(196, 190, 178, 0.65)',
+      'rgba(60, 58, 52, 0.45)',
+      0.8
+    );
+    this.drawPoly(
+      ctx,
+      [outerTop[0], outerTop[1], outerBot[1], outerBot[0]],
+      'rgba(210, 204, 192, 0.65)',
+      'rgba(60, 58, 52, 0.45)',
+      0.8
+    );
+
+    // Master plinth top face
+    this.drawPoly(
+      ctx,
+      outerTop,
+      'rgba(235, 231, 222, 0.72)',
+      'rgba(55, 53, 48, 0.55)',
+      1.1
+    );
+
+    // Subtle architectural street grid lines on master plinth
+const gridStep = 40;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(130, 126, 118, 0.16)';
+    ctx.lineWidth = 0.6;
+    ctx.beginPath();
+    for (let x = Math.ceil(minX / gridStep) * gridStep; x <= maxX; x += gridStep) {
+      const p0 = this.project(x, 0, minZ);
+      const p1 = this.project(x, 0, maxZ);
+      ctx.moveTo(p0.sx, p0.sy);
+      ctx.lineTo(p1.sx, p1.sy);
+    }
+    for (let z = Math.ceil(minZ / gridStep) * gridStep; z <= maxZ; z += gridStep) {
+      const p0 = this.project(minX, 0, z);
+      const p1 = this.project(maxX, 0, z);
+      ctx.moveTo(p0.sx, p0.sy);
+      ctx.lineTo(p1.sx, p1.sy);
+    }
+    ctx.stroke();
+
+    // Subtle border ticks along outer plinth perimeter
+    const tickStep = 80;
+    const tickLen = 5;
+    ctx.strokeStyle = 'rgba(70, 68, 62, 0.42)';
+    ctx.lineWidth = 0.75;
+    ctx.beginPath();
+    for (let x = Math.ceil(minX / tickStep) * tickStep; x <= maxX; x += tickStep) {
+      const a0 = this.project(x, 0, minZ);
+      const a1 = this.project(x, 0, minZ - tickLen);
+      ctx.moveTo(a0.sx, a0.sy);
+      ctx.lineTo(a1.sx, a1.sy);
+
+      const b0 = this.project(x, 0, maxZ);
+      const b1 = this.project(x, 0, maxZ + tickLen);
+      ctx.moveTo(b0.sx, b0.sy);
+      ctx.lineTo(b1.sx, b1.sy);
+    }
+    for (let z = Math.ceil(minZ / tickStep) * tickStep; z <= maxZ; z += tickStep) {
+      const a0 = this.project(minX, 0, z);
+      const a1 = this.project(minX - tickLen, 0, z);
+      ctx.moveTo(a0.sx, a0.sy);
+      ctx.lineTo(a1.sx, a1.sy);
+
+      const b0 = this.project(maxX, 0, z);
+      const b1 = this.project(maxX + tickLen, 0, z);
+      ctx.moveTo(b0.sx, b0.sy);
+      ctx.lineTo(b1.sx, b1.sy);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // Draw individual district plinths centered at (d.x, d.z)
+    const activeDistrict = this.state.activeDistrict;
+    const activeCat = this.state.activeCategory;
+    for (const d of districts) {
+      const isCatDimmed = activeCat && activeCat !== 'ALL' && d.category !== activeCat;
+      const isDistrictHighlighted = activeDistrict && activeDistrict !== 'ALL' && d.id === activeDistrict;
+      const alpha = isCatDimmed ? 0.25 : 0.88;
+      const pal = CATEGORY_PALETTE[d.category] || CATEGORY_PALETTE.SYS;
+
+      const hw = d.w * 0.5;
+      const hd = d.d * 0.5;
+      const x0 = d.x - hw;
+      const x1 = d.x + hw;
+      const z0 = d.z - hd;
+      const z1 = d.z + hd;
+
+      const d0 = this.project(x0, 1.5, z0);
+      const d1 = this.project(x1, 1.5, z0);
+      const d2 = this.project(x1, 1.5, z1);
+      const d3 = this.project(x0, 1.5, z1);
+
+      const fillCol = this.state.washMode
+        ? rgba(pal.top, (isDistrictHighlighted ? 0.22 : 0.11) * alpha)
+        : `rgba(242, 239, 232, ${(0.55 * alpha).toFixed(3)})`;
+      const strokeCol = isCatDimmed
+        ? 'rgba(90, 88, 82, 0.22)'
+        : isDistrictHighlighted
+          ? rgba(pal.rgb, 0.88)
+          : rgba(pal.rgb, 0.52);
+
+      this.drawPoly(
+        ctx,
+        [d0, d1, d2, d3],
+        fillCol,
+        strokeCol,
+        isCatDimmed ? 0.7 : isDistrictHighlighted ? 1.65 : 1.15
+      );
+
+      // Inner architectural inset hairline
+      const inset = 4;
+      if (d.w > inset * 2 && d.d > inset * 2) {
+        const i0 = this.project(x0 + inset, 1.5, z0 + inset);
+        const i1 = this.project(x1 - inset, 1.5, z0 + inset);
+        const i2 = this.project(x1 - inset, 1.5, z1 - inset);
+        const i3 = this.project(x0 + inset, 1.5, z1 - inset);
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        this.drawPoly(
+          ctx,
+          [i0, i1, i2, i3],
+          null,
+          `rgba(70, 68, 62, ${(0.24 * alpha).toFixed(3)})`,
+          0.6
+        );
+        ctx.restore();
+      }
+
+      // District corner registration crosshairs
+      const cSize = 3.5;
+      ctx.save();
+      ctx.strokeStyle = `rgba(45, 44, 40, ${(0.48 * alpha).toFixed(3)})`;
+      ctx.lineWidth = 0.8;
+      for (const pt of [d0, d1, d2, d3]) {
+        ctx.beginPath();
+        ctx.moveTo(pt.sx - cSize, pt.sy);
+        ctx.lineTo(pt.sx + cSize, pt.sy);
+        ctx.moveTo(pt.sx, pt.sy - cSize);
+        ctx.lineTo(pt.sx, pt.sy + cSize);
+        ctx.stroke();
+      }
+
+      // Uppercase district label along front-most edge
+      const lx = x0 + 4;
+      const lz = z1 + 4.5;
+      const labelAnchor = this.project(lx, 2.0, lz);
+      ctx.font = `600 ${Math.max(9, Math.round(10 * Math.sqrt(this.camera.zoom)))}px "JetBrains Mono", monospace`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      const labelText = (d.label || d.id || '').toUpperCase();
+      ctx.strokeStyle = `rgba(245, 242, 235, ${(0.92 * alpha).toFixed(3)})`;
+      ctx.lineWidth = 3.2;
+      ctx.lineJoin = 'round';
+      ctx.strokeText(labelText, labelAnchor.sx, labelAnchor.sy);
+      ctx.fillStyle = `rgba(38, 36, 33, ${(0.88 * alpha).toFixed(3)})`;
+      ctx.fillText(labelText, labelAnchor.sx, labelAnchor.sy);
+      ctx.restore();
+    }
+  }
+
+  getBuildingScale(b) {
+    const ratio = this.state.timelineRatio ?? 1;
+    const intro = b.introStep ?? 0;
+    if (ratio < intro) return 0;
+    if (ratio >= 1) return 1;
+    const span = Math.max(0.08, 1 - intro);
+    const t = Math.max(0, Math.min(1, (ratio - intro) / span));
+    return 0.25 + 0.75 * (1 - Math.pow(1 - t, 3));
+  }
+
+  drawConduits(ctx) {
+    if (!this.layout || !this.state.showLinks) return;
+    const { links, buildingMap } = this.layout;
+    if (!links || !links.length) return;
+
+    const focusId = this.state.selectedId || this.state.hoveredId;
+    const activeCat = this.state.activeCategory;
+
+    ctx.save();
+    for (const link of links) {
+      if (link.kind && link.kind !== 'conduit') continue;
+      const fromB = link.fromB || (buildingMap && buildingMap.get(link.from));
+      const toB = link.toB || (buildingMap && buildingMap.get(link.to));
+      if (!fromB || !toB) continue;
+
+      if (this.getBuildingScale(fromB) <= 0.01 || this.getBuildingScale(toB) <= 0.01) {
+        continue;
+      }
+
+      const isConnected = focusId && (link.from === focusId || link.to === focusId);
+      const isCatDimmed =
+        activeCat &&
+        activeCat !== 'ALL' &&
+        fromB.category !== activeCat &&
+        toB.category !== activeCat;
+      const isDimmed = (focusId && !isConnected) || isCatDimmed;
+      const crossDistrict = fromB.district !== toB.district;
+
+      const path =
+        link.conduitPath && link.conduitPath.length >= 2
+          ? link.conduitPath
+          : [
+              { x: fromB.x, z: fromB.z },
+              { x: toB.x, z: fromB.z },
+              { x: toB.x, z: toB.z }
+            ];
+
+      const projPts = path.map(pt => this.project(pt.x, 1.6, pt.z));
+
+      ctx.beginPath();
+      ctx.moveTo(projPts[0].sx, projPts[0].sy);
+      for (let i = 1; i < projPts.length; i++) {
+        ctx.lineTo(projPts[i].sx, projPts[i].sy);
+      }
+
+      if (isConnected) {
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = crossDistrict
+          ? 'rgba(184, 74, 57, 0.72)'
+          : 'rgba(59, 110, 140, 0.72)';
+        ctx.lineWidth = 1.4;
+      } else {
+        ctx.setLineDash([2, 4]);
+        ctx.strokeStyle = isDimmed
+          ? 'rgba(90, 88, 82, 0.10)'
+          : 'rgba(90, 88, 82, 0.30)';
+        ctx.lineWidth = 0.85;
+      }
+      ctx.stroke();
+
+      // Draw junction dots at bends
+      if (!isDimmed) {
+        ctx.fillStyle = isConnected
+          ? crossDistrict
+            ? 'rgba(184, 74, 57, 0.85)'
+            : 'rgba(59, 110, 140, 0.85)'
+          : 'rgba(80, 78, 72, 0.35)';
+        for (let i = 1; i < projPts.length - 1; i++) {
+          ctx.beginPath();
+          ctx.arc(projPts[i].sx, projPts[i].sy, isConnected ? 2.1 : 1.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+    ctx.restore();
+  }
+
+  drawViaducts(ctx) {
+    if (!this.layout || !this.state.showLinks) return;
+    const { links, buildingMap } = this.layout;
+    if (!links || !links.length) return;
+
+    const focusId = this.state.selectedId || this.state.hoveredId;
+    const activeCategory = this.state.activeCategory;
+    const ratio = this.state.timelineRatio;
+
+    ctx.save();
+    for (let idx = 0; idx < links.length; idx++) {
+      const link = links[idx];
+      if (link.kind && link.kind !== 'viaduct') continue;
+      const fromB = link.fromB || (buildingMap && buildingMap.get(link.from));
+      const toB = link.toB || (buildingMap && buildingMap.get(link.to));
+      if (!fromB || !toB) continue;
+
+      const fScale = this.getBuildingScale(fromB);
+      const tScale = this.getBuildingScale(toB);
+      if (fScale <= 0.05 || tScale <= 0.05) continue;
+
+      const isConnected = focusId && (link.from === focusId || link.to === focusId);
+
+      let filterDimmed = false;
+      if (activeCategory && activeCategory !== 'ALL') {
+        if (fromB.category !== activeCategory && toB.category !== activeCategory) {
+          filterDimmed = true;
+        }
+      }
+
+      const isDimmed = (focusId && !isConnected) || filterDimmed;
+      const crossDistrict = fromB.district !== toB.district;
+
+      const h1 = fromB.h * fScale;
+      const h2 = toB.h * tScale;
+
+      const dx = toB.x - fromB.x;
+      const dz = toB.z - fromB.z;
+      const dist = Math.hypot(dx, dz);
+      const arcLift = Math.max(26, Math.min(115, dist * 0.28));
+      const midX = (fromB.x + toB.x) * 0.5;
+      const midZ = (fromB.z + toB.z) * 0.5;
+      const midY = Math.max(h1, h2) + arcLift;
+
+      const pStart = this.project(fromB.x, h1, fromB.z);
+      const pCtrl = this.project(midX, midY, midZ);
+      const pEnd = this.project(toB.x, h2, toB.z);
+
+      const baseRGB = crossDistrict ? [184, 74, 57] : [59, 110, 140];
+      const alpha = isConnected ? 0.92 : isDimmed ? 0.11 : 0.48;
+
+      // Subtle vertical drop-line at midpoint when highlighted
+      if (isConnected) {
+        const pMidGround = this.project(midX, 0, midZ);
+        const pApex = {
+          sx: 0.25 * pStart.sx + 0.5 * pCtrl.sx + 0.25 * pEnd.sx,
+          sy: 0.25 * pStart.sy + 0.5 * pCtrl.sy + 0.25 * pEnd.sy
+        };
+        ctx.save();
+        ctx.setLineDash([2, 3]);
+        ctx.strokeStyle = rgba(baseRGB, 0.35);
+        ctx.lineWidth = 0.75;
+        ctx.beginPath();
+        ctx.moveTo(pApex.sx, pApex.sy);
+        ctx.lineTo(pMidGround.sx, pMidGround.sy);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Parabolic Bezier Viaduct Arc
+      ctx.beginPath();
+      ctx.moveTo(pStart.sx, pStart.sy);
+      ctx.quadraticCurveTo(pCtrl.sx, pCtrl.sy, pEnd.sx, pEnd.sy);
+      ctx.strokeStyle = rgba(baseRGB, alpha);
+      ctx.lineWidth = isConnected ? 1.85 : isDimmed ? 0.7 : 1.15;
+      ctx.stroke();
+
+      // Anchor rings on roofs
+      if (!isDimmed) {
+        ctx.fillStyle = rgba(baseRGB, isConnected ? 0.95 : 0.65);
+        for (const pt of [pStart, pEnd]) {
+          ctx.beginPath();
+          ctx.arc(pt.sx, pt.sy, isConnected ? 2.6 : 1.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Animated directional pulse dot along quadratic Bezier curve
+      if (!isDimmed && ratio > 0) {
+        const t = (this.state.pulsePhase * 0.65 + idx * 0.17) % 1;
+        const invT = 1 - t;
+        const px = invT * invT * pStart.sx + 2 * invT * t * pCtrl.sx + t * t * pEnd.sx;
+        const py = invT * invT * pStart.sy + 2 * invT * t * pCtrl.sy + t * t * pEnd.sy;
+
+        ctx.beginPath();
+        ctx.arc(px, py, isConnected ? 3.1 : 2.1, 0, Math.PI * 2);
+        ctx.fillStyle = isConnected ? '#FAF6EE' : rgba(baseRGB, 0.9);
+        ctx.fill();
+        if (isConnected) {
+          ctx.lineWidth = 1.2;
+          ctx.strokeStyle = rgba(baseRGB, 0.98);
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.restore();
+  }
+
+  render() {
+    const ctx = this.ctx;
+    if (!ctx) return;
+
+    ctx.save();
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.clearRect(0, 0, this.width, this.height);
+
+    if (!this.layout) {
+      ctx.restore();
+      return;
+    }
+
+    // 1. Ground plinth & district plates
+    this.drawGroundAndDistricts(ctx);
+
+    // 2. Ground-level utility conduits
+    this.drawConduits(ctx);
+
+    // Build connected set if a building is selected
+    const selectedId = this.state.selectedId;
+    const hoveredId = this.state.hoveredId;
+    const activeCat = this.state.activeCategory;
+    const connectedIds = new Set();
+    if (selectedId && this.layout.links) {
+      connectedIds.add(selectedId);
+      for (const link of this.layout.links) {
+        if (link.from === selectedId) connectedIds.add(link.to);
+        if (link.to === selectedId) connectedIds.add(link.from);
+      }
+    }
+
+    // 3. Depth-sort buildings back-to-front by projected centroid
+    const buildings = this.layout.buildings || [];
+    const sorted = buildings
+      .map(b => {
+        const scale = this.getBuildingScale(b);
+        b._animScale = scale;
+        const center = this.project(b.x, (b.h * scale) * 0.5, b.z);
+        return { b, depth: center.depth, scale };
+      })
+      .sort((a, b) => a.depth - b.depth);
+
+    const hitHulls = [];
+    for (const item of sorted) {
+      if (item.scale <= 0.01) continue;
+      const b = item.b;
+      const isHighlighted = b.id === selectedId || b.id === hoveredId;
+
+      let alphaScale = 1.0;
+      if (activeCat && activeCat !== 'ALL' && b.category !== activeCat) {
+        alphaScale = 0.16;
+      } else if (selectedId && !connectedIds.has(b.id)) {
+        alphaScale = 0.25;
+      }
+
+      const hull = this.drawBuilding(ctx, b, alphaScale, isHighlighted);
+      if (hull && hull.length >= 3) {
+        hitHulls.push({ building: b, hull });
+      }
+    }
+
+    // Store front-to-back order for accurate picking
+    this._hitHulls = hitHulls.reverse();
+
+    // 4. Elevated dependency viaduct arcs on top
+    this.drawViaducts(ctx);
+
+    ctx.restore();
+  }
+
+  hitTest(clientX, clientY) {
+    if (!this._hitHulls || !this._hitHulls.length) return null;
+    const rect = this.canvas.getBoundingClientRect();
+    const px = clientX - rect.left;
+    const py = clientY - rect.top;
+
+    for (let i = 0; i < this._hitHulls.length; i++) {
+      const { building, hull } = this._hitHulls[i];
+      if (pointInPolygon(px, py, hull)) {
+        return building;
+      }
+    }
+    return null;
+  }
+}
+
+
+// --- src/exportA1.js ---
+const CATEGORY_COLORS = {
+  SYS: '#5A738E',
+  UI: '#589390',
+  DAT: '#C6A664',
+  CFG: '#C07A57',
+  INF: '#A85D6E',
+};
+
+const CATEGORY_LIST = ['SYS', 'UI', 'DAT', 'CFG', 'INF'];
+
+function esc(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function getStats(renderer, archData) {
+  const layout = renderer?.layout || {};
+  const districts = layout.districts || archData?.districts || [];
+  const buildings = layout.buildings || archData?.buildings || [];
+  const links = layout.links || archData?.links || [];
+  const viaducts = links.filter((l) => l.kind === 'viaduct').length;
+  const conduits = links.filter((l) => l.kind === 'conduit').length;
+  const totalSloc =
+    archData?.meta?.totalSloc ??
+    archData?.totalSloc ??
+    buildings.reduce((sum, b) => sum + (b.sloc || b.loc || 0), 0);
+  const maxFloors = buildings.reduce((m, b) => Math.max(m, b.floors || 1), 1);
+  const languages = archData?.meta?.languages ?? null;
+
+  return {
+    districts: districts.length,
+    buildings: buildings.length,
+    viaducts,
+    conduits,
+    totalSloc,
+    maxFloors,
+    languages,
+  };
+}
+
+function formatCommit(commitInfo) {
+  if (!commitInfo) return 'HEAD · WORKING TREE';
+  if (typeof commitInfo === 'string') return commitInfo;
+  const hash = commitInfo.hash ? String(commitInfo.hash).slice(0, 7) : 'HEAD';
+  const date = commitInfo.date ? ` · ${commitInfo.date}` : '';
+  const msg = commitInfo.message ? ` · ${String(commitInfo.message).slice(0, 42)}` : '';
+  return `${hash}${date}${msg}`;
+}
+function exportA1Sheet({ format = 'png', renderer, archData, commitInfo }) {
+  if (!renderer) throw new Error('exportA1Sheet requires a renderer instance');
+  if (format === 'svg') {
+    return exportSVG({ renderer, archData, commitInfo });
+  }
+  return exportPNG({ renderer, archData, commitInfo });
+}
+
+function exportPNG({ renderer, archData, commitInfo }) {
+  const W = 3508;
+  const H = 2480;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  const stats = getStats(renderer, archData);
+  const commitText = formatCommit(commitInfo);
+
+  // Archival Rag paper background
+  ctx.fillStyle = '#F2EFE9';
+  ctx.fillRect(0, 0, W, H);
+
+  // Outer & inner drafting border rules
+  const margin = 56;
+  ctx.strokeStyle = '#CEC9BD';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(margin, margin, W - margin * 2, H - margin * 2);
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(margin + 12, margin + 12, W - (margin + 12) * 2, H - (margin + 12) * 2);
+
+  // Layout geometry
+  const innerX = margin + 12;
+  const innerY = margin + 12;
+  const innerW = W - (margin + 12) * 2;
+  const headerH = 156;
+  const footerH = 210;
+
+  // Top Architectural Header Bar
+  ctx.strokeStyle = '#CEC9BD';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(innerX, innerY + headerH);
+  ctx.lineTo(innerX + innerW, innerY + headerH);
+  ctx.stroke();
+
+  ctx.fillStyle = '#24221E';
+  ctx.font = '700 44px "IBM Plex Mono", "Courier New", monospace';
+  ctx.fillText('T3CODE · ARCHITECTURAL PLAN', innerX + 36, innerY + 66);
+
+  ctx.fillStyle = '#6E685C';
+  ctx.font = '500 22px "IBM Plex Mono", "Courier New", monospace';
+  ctx.fillText(
+    `${stats.districts} DISTRICTS · ${stats.buildings} STRUCTURES · ${stats.totalSloc.toLocaleString()} SLOC · AXONOMETRIC PROJECTION`,
+    innerX + 36,
+    innerY + 112
+  );
+
+  // Right side of header: DWG code + category swatches + Compass Rose
+  const rightHeaderX = innerX + innerW - 760;
+  ctx.fillStyle = '#24221E';
+  ctx.font = '600 24px "IBM Plex Mono", "Courier New", monospace';
+  ctx.fillText('DWG VM-T3C0DE · AXONOMETRIC', rightHeaderX, innerY + 56);
+
+  let swX = rightHeaderX;
+  const swY = innerY + 86;
+  for (const cat of CATEGORY_LIST) {
+    ctx.fillStyle = CATEGORY_COLORS[cat];
+    ctx.fillRect(swX, swY, 22, 22);
+    ctx.strokeStyle = '#24221E';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(swX, swY, 22, 22);
+    ctx.fillStyle = '#4A463E';
+    ctx.font = '600 20px "IBM Plex Mono", "Courier New", monospace';
+    ctx.fillText(cat, swX + 30, swY + 18);
+    swX += 108;
+  }
+
+  // Compass Rose N
+  const compX = innerX + innerW - 76;
+  const compY = innerY + headerH / 2;
+  ctx.strokeStyle = '#24221E';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(compX, compY, 34, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(compX, compY - 42);
+  ctx.lineTo(compX, compY + 42);
+  ctx.moveTo(compX - 28, compY);
+  ctx.lineTo(compX + 28, compY);
+  ctx.stroke();
+  ctx.fillStyle = '#24221E';
+  ctx.beginPath();
+  ctx.moveTo(compX, compY - 34);
+  ctx.lineTo(compX - 9, compY - 10);
+  ctx.lineTo(compX + 9, compY - 10);
+  ctx.closePath();
+  ctx.fill();
+  ctx.font = '700 20px "IBM Plex Mono", "Courier New", monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('N', compX, compY - 48);
+  ctx.textAlign = 'left';
+
+  // Main Viewport Box
+  const vpX = innerX + 96;
+  const vpY = innerY + headerH + 36;
+  const vpW = innerW - 132;
+  const vpH = H - margin - 12 - footerH - vpY - 36;
+
+  // Render high-res city view using BlueprintRenderer
+  const offCanvas = document.createElement('canvas');
+  offCanvas.width = vpW;
+  offCanvas.height = vpH;
+
+  const RendererClass = renderer.constructor;
+  const offscreenRenderer = new RendererClass(offCanvas);
+  offscreenRenderer.setLayout(renderer.layout);
+  const scaleRatio = vpW / Math.max(1, renderer.width || vpW);
+  offscreenRenderer.camera = {
+    ...renderer.camera,
+    zoom: (renderer.camera?.zoom ?? 1) * scaleRatio,
+    panX: (renderer.camera?.panX ?? 0) * scaleRatio,
+    panY: (renderer.camera?.panY ?? 0) * scaleRatio,
+  };
+  offscreenRenderer.setState({ ...renderer.state });
+  if (typeof offscreenRenderer.render === 'function') {
+    offscreenRenderer.render();
+  }
+
+  ctx.drawImage(offCanvas, vpX, vpY, vpW, vpH);
+
+  // Viewport subtle frame
+  ctx.strokeStyle = '#CEC9BD';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(vpX, vpY, vpW, vpH);
+
+  // 4 Corner Crop Marks around viewport
+  const cm = 24;
+  ctx.strokeStyle = '#24221E';
+  ctx.lineWidth = 2.5;
+  const corners = [
+    [vpX, vpY, 1, 1],
+    [vpX + vpW, vpY, -1, 1],
+    [vpX, vpY + vpH, 1, -1],
+    [vpX + vpW, vpY + vpH, -1, -1],
+  ];
+  for (const [cx, cy, dx, dy] of corners) {
+    ctx.beginPath();
+    ctx.moveTo(cx - dx * cm, cy);
+    ctx.lineTo(cx + dx * cm, cy);
+    ctx.moveTo(cx, cy - dy * cm);
+    ctx.lineTo(cx, cy + dy * cm);
+    ctx.stroke();
+  }
+
+  // Left F6..F1 Elevation Ruler
+  const rulerX = innerX + 48;
+  ctx.strokeStyle = '#9E9789';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(rulerX, vpY + 24);
+  ctx.lineTo(rulerX, vpY + vpH - 24);
+  ctx.stroke();
+
+  const floors = ['F6', 'F5', 'F4', 'F3', 'F2', 'F1'];
+  ctx.fillStyle = '#6E685C';
+  ctx.font = '600 20px "IBM Plex Mono", "Courier New", monospace';
+  floors.forEach((label, idx) => {
+    const ry = vpY + 48 + (idx * (vpH - 96)) / (floors.length - 1);
+    ctx.beginPath();
+    ctx.moveTo(rulerX - 10, ry);
+    ctx.lineTo(rulerX + 10, ry);
+    ctx.stroke();
+    ctx.fillText(label, rulerX - 40, ry + 7);
+  });
+
+  // Bottom Engineering Title Block
+  const footY = H - margin - 12 - footerH;
+  ctx.strokeStyle = '#CEC9BD';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(innerX, footY);
+  ctx.lineTo(innerX + innerW, footY);
+  ctx.stroke();
+
+  // Vertical dividers in footer
+  const col1W = innerW * 0.42;
+  const col2W = innerW * 0.28;
+  ctx.beginPath();
+  ctx.moveTo(innerX + col1W, footY);
+  ctx.lineTo(innerX + col1W, footY + footerH);
+  ctx.moveTo(innerX + col1W + col2W, footY);
+  ctx.lineTo(innerX + col1W + col2W, footY + footerH);
+  ctx.stroke();
+
+  // 4x2 Metrics Grid (col1)
+  const langValue = Array.isArray(stats.languages)
+    ? stats.languages.join(' · ')
+    : stats.languages || 'AXONOMETRIC';
+  const metrics = [
+    ['DISTRICTS', String(stats.districts)],
+    ['STRUCTURES', String(stats.buildings)],
+    ['VIADUCTS', String(stats.viaducts)],
+    ['CONDUITS', String(stats.conduits)],
+    ['TOTAL SLOC', stats.totalSloc.toLocaleString()],
+    ['MAX FLOORS', `F${stats.maxFloors}`],
+    [stats.languages ? 'LANGUAGES' : 'PROJECTION', String(langValue)],
+    ['MEDIUM', 'ARCHIVAL RAG'],
+  ];
+  const cellW = col1W / 4;
+  const cellH = footerH / 2;
+  metrics.forEach(([k, v], i) => {
+    const gx = innerX + (i % 4) * cellW;
+    const gy = footY + Math.floor(i / 4) * cellH;
+    ctx.strokeStyle = '#E0DBD1';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(gx, gy, cellW, cellH);
+    ctx.fillStyle = '#7A7467';
+    ctx.font = '600 17px "IBM Plex Mono", "Courier New", monospace';
+    ctx.fillText(k, gx + 18, gy + 36);
+    ctx.fillStyle = '#24221E';
+    ctx.font = '700 26px "IBM Plex Mono", "Courier New", monospace';
+    ctx.fillText(v, gx + 18, gy + 74);
+  });
+
+  // Col 2: PROJECT #7401 + scale bar + 1:100 · ARCHIVAL RAG
+  const c2X = innerX + col1W + 32;
+  ctx.fillStyle = '#24221E';
+  ctx.font = '700 30px "IBM Plex Mono", "Courier New", monospace';
+  ctx.fillText('PROJECT #7401', c2X, footY + 56);
+
+  // Scale bar
+  const sbY = footY + 104;
+  const sbW = 320;
+  ctx.strokeStyle = '#24221E';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(c2X, sbY, sbW, 14);
+  for (let s = 0; s < 4; s++) {
+    if (s % 2 === 0) {
+      ctx.fillStyle = '#24221E';
+      ctx.fillRect(c2X + (s * sbW) / 4, sbY, sbW / 4, 14);
+    }
+  }
+  ctx.fillStyle = '#6E685C';
+  ctx.font = '600 20px "IBM Plex Mono", "Courier New", monospace';
+  ctx.fillText('1:100 · ARCHIVAL RAG', c2X, footY + 162);
+
+  // Col 3: Summary + Commit Stamp
+  const c3X = innerX + col1W + col2W + 32;
+  ctx.fillStyle = '#24221E';
+  ctx.font = '600 22px "IBM Plex Mono", "Courier New", monospace';
+  ctx.fillText(
+    `DIST ${stats.districts} · BLDG ${stats.buildings} · VIAD ${stats.viaducts} · COND ${stats.conduits} · SLOC ${stats.totalSloc.toLocaleString()}`,
+    c3X,
+    footY + 64
+  );
+  ctx.fillStyle = '#6E685C';
+  ctx.font = '500 20px "IBM Plex Mono", "Courier New", monospace';
+  ctx.fillText(`COMMIT · ${commitText}`, c3X, footY + 116);
+  ctx.fillText(`EXPORTED · ${new Date().toISOString().slice(0, 19).replace('T', ' ')} UTC`, c3X, footY + 158);
+
+  canvas.toBlob((blob) => {
+    if (blob) downloadBlob(blob, 't3code-architectural-plan-a1.png');
+  }, 'image/png');
+}
+
+function exportSVG({ renderer, archData, commitInfo }) {
+  const W = 1682;
+  const H = 1188;
+  const margin = 28;
+  const innerX = margin + 6;
+  const innerY = margin + 6;
+  const innerW = W - innerX * 2;
+  const headerH = 78;
+  const footerH = 104;
+
+  const vpX = innerX + 48;
+  const vpY = innerY + headerH + 18;
+  const vpW = innerW - 66;
+  const vpH = H - innerY - footerH - vpY - 18;
+
+  const stats = getStats(renderer, archData);
+  const commitText = formatCommit(commitInfo);
+
+  // Map renderer.project(wx, wy_up, wz) into SVG viewport
+  const srcW = Math.max(1, renderer.width || vpW);
+  const srcH = Math.max(1, renderer.height || vpH);
+  const scale = Math.min(vpW / srcW, vpH / srcH);
+  const offX = vpX + (vpW - srcW * scale) / 2;
+  const offY = vpY + (vpH - srcH * scale) / 2;
+
+  const proj = (wx, wy_up, wz) => {
+    const p = renderer.project(wx, wy_up, wz);
+    return {
+      x: offX + p.sx * scale,
+      y: offY + p.sy * scale,
+      depth: p.depth,
+    };
+  };
+
+  const parts = [];
+  parts.push(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`
+  );
+  parts.push(`<defs><clipPath id="vpClip"><rect x="${vpX}" y="${vpY}" width="${vpW}" height="${vpH}"/></clipPath></defs>`);
+
+  // Paper & border
+  parts.push(`<rect width="${W}" height="${H}" fill="#F2EFE9"/>`);
+  parts.push(`<rect x="${margin}" y="${margin}" width="${W - margin * 2}" height="${H - margin * 2}" fill="none" stroke="#CEC9BD" stroke-width="1.5"/>`);
+  parts.push(`<rect x="${innerX}" y="${innerY}" width="${innerW}" height="${H - innerY * 2}" fill="none" stroke="#CEC9BD" stroke-width="0.8"/>`);
+
+  // Header
+  parts.push(`<line x1="${innerX}" y1="${innerY + headerH}" x2="${innerX + innerW}" y2="${innerY + headerH}" stroke="#CEC9BD" stroke-width="1"/>`);
+  parts.push(`<text x="${innerX + 18}" y="${innerY + 34}" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="700" fill="#24221E">T3CODE · ARCHITECTURAL PLAN</text>`);
+  parts.push(`<text x="${innerX + 18}" y="${innerY + 56}" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6E685C">${stats.districts} DISTRICTS · ${stats.buildings} STRUCTURES · ${stats.totalSloc.toLocaleString()} SLOC · AXONOMETRIC PROJECTION</text>`);
+
+  const rhX = innerX + innerW - 380;
+  parts.push(`<text x="${rhX}" y="${innerY + 28}" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#24221E">DWG VM-T3C0DE · AXONOMETRIC</text>`);
+  CATEGORY_LIST.forEach((cat, i) => {
+    const sx = rhX + i * 54;
+    const sy = innerY + 42;
+    parts.push(`<rect x="${sx}" y="${sy}" width="11" height="11" fill="${CATEGORY_COLORS[cat]}" stroke="#24221E" stroke-width="0.6"/>`);
+    parts.push(`<text x="${sx + 15}" y="${sy + 9}" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#4A463E">${cat}</text>`);
+  });
+
+  // Compass
+  const compX = innerX + innerW - 38;
+  const compY = innerY + headerH / 2;
+  parts.push(`<circle cx="${compX}" cy="${compY}" r="17" fill="none" stroke="#24221E" stroke-width="1"/>`);
+  parts.push(`<line x1="${compX}" y1="${compY - 21}" x2="${compX}" y2="${compY + 21}" stroke="#24221E" stroke-width="1"/>`);
+  parts.push(`<line x1="${compX - 14}" y1="${compY}" x2="${compX + 14}" y2="${compY}" stroke="#24221E" stroke-width="1"/>`);
+  parts.push(`<polygon points="${compX},${compY - 17} ${compX - 4.5},${compY - 5} ${compX + 4.5},${compY - 5}" fill="#24221E"/>`);
+  parts.push(`<text x="${compX}" y="${compY - 24}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#24221E">N</text>`);
+
+  // Viewport content
+  parts.push(`<g clip-path="url(#vpClip)">`);
+
+  const layout = renderer.layout || {};
+  const districts = layout.districts || [];
+  const buildings = layout.buildings || [];
+  const buildingMap = layout.buildingMap || new Map(buildings.map((b) => [b.id, b]));
+  const links = layout.links || [];
+
+  // District plinths (centered at d.x, d.z with width d.w and depth d.d)
+  for (const d of districts) {
+    const cx = d.x ?? 0;
+    const cz = d.z ?? 0;
+    const hw = (d.w ?? d.width ?? 60) / 2;
+    const hd = (d.d ?? d.depth ?? 60) / 2;
+    const p1 = proj(cx - hw, 0, cz - hd);
+    const p2 = proj(cx + hw, 0, cz - hd);
+    const p3 = proj(cx + hw, 0, cz + hd);
+    const p4 = proj(cx - hw, 0, cz + hd);
+    const pts = `${p1.x.toFixed(1)},${p1.y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)} ${p3.x.toFixed(1)},${p3.y.toFixed(1)} ${p4.x.toFixed(1)},${p4.y.toFixed(1)}`;
+    parts.push(`<polygon points="${pts}" fill="#E6E1D6" fill-opacity="0.55" stroke="#B8B2A6" stroke-width="0.9"/>`);
+  }
+
+  // Ground conduits
+  if (renderer.state?.showLinks !== false) {
+    for (const l of links) {
+      if (l.kind !== 'conduit') continue;
+      const fromB = buildingMap.get(l.from);
+      const toB = buildingMap.get(l.to);
+      if (!fromB || !toB) continue;
+      const pa = proj(fromB.x, 0, fromB.z);
+      const pb = proj(toB.x, 0, toB.z);
+      parts.push(`<line x1="${pa.x.toFixed(1)}" y1="${pa.y.toFixed(1)}" x2="${pb.x.toFixed(1)}" y2="${pb.y.toFixed(1)}" stroke="#8A8375" stroke-width="0.7" stroke-dasharray="3 2" opacity="0.7"/>`);
+    }
+  }
+
+  // Back-to-front sorted buildings
+  const sortedBuildings = [...buildings]
+    .map((b) => ({ b, p: proj(b.x, 0, b.z) }))
+    .sort((a, c) => a.p.depth - c.p.depth);
+
+  for (const { b } of sortedBuildings) {
+    const bw = (b.w ?? b.width ?? 16) / 2;
+    const bd = (b.d ?? b.depth ?? 16) / 2;
+    const bh = b.h ?? b.height ?? (b.floors ? b.floors * 10 : 24);
+    const color = CATEGORY_COLORS[b.category] || '#5A738E';
+
+    const b1 = proj(b.x - bw, 0, b.z - bd);
+    const b2 = proj(b.x + bw, 0, b.z - bd);
+    const b3 = proj(b.x + bw, 0, b.z + bd);
+    const b4 = proj(b.x - bw, 0, b.z + bd);
+
+    const t1 = proj(b.x - bw, bh, b.z - bd);
+    const t2 = proj(b.x + bw, bh, b.z - bd);
+    const t3 = proj(b.x + bw, bh, b.z + bd);
+    const t4 = proj(b.x - bw, bh, b.z + bd);
+
+    const f1 = `${b2.x.toFixed(1)},${b2.y.toFixed(1)} ${b3.x.toFixed(1)},${b3.y.toFixed(1)} ${t3.x.toFixed(1)},${t3.y.toFixed(1)} ${t2.x.toFixed(1)},${t2.y.toFixed(1)}`;
+    const f2 = `${b3.x.toFixed(1)},${b3.y.toFixed(1)} ${b4.x.toFixed(1)},${b4.y.toFixed(1)} ${t4.x.toFixed(1)},${t4.y.toFixed(1)} ${t3.x.toFixed(1)},${t3.y.toFixed(1)}`;
+    const top = `${t1.x.toFixed(1)},${t1.y.toFixed(1)} ${t2.x.toFixed(1)},${t2.y.toFixed(1)} ${t3.x.toFixed(1)},${t3.y.toFixed(1)} ${t4.x.toFixed(1)},${t4.y.toFixed(1)}`;
+
+    parts.push(`<polygon points="${f1}" fill="${color}" fill-opacity="0.32" stroke="${color}" stroke-width="0.7"/>`);
+    parts.push(`<polygon points="${f2}" fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="0.7"/>`);
+    parts.push(`<polygon points="${top}" fill="${color}" fill-opacity="0.48" stroke="${color}" stroke-width="0.8"/>`);
+
+    if (b.beacon || b.isEntry) {
+      const tip = proj(b.x, bh + 12, b.z);
+      parts.push(`<line x1="${((t1.x + t3.x) / 2).toFixed(1)}" y1="${((t1.y + t3.y) / 2).toFixed(1)}" x2="${tip.x.toFixed(1)}" y2="${tip.y.toFixed(1)}" stroke="${color}" stroke-width="0.9"/>`);
+      parts.push(`<circle cx="${tip.x.toFixed(1)}" cy="${tip.y.toFixed(1)}" r="2" fill="${color}"/>`);
+    }
+  }
+
+  // Parabolic viaduct arcs
+  if (renderer.state?.showLinks !== false) {
+    for (const l of links) {
+      if (l.kind !== 'viaduct') continue;
+      const fromB = buildingMap.get(l.from);
+      const toB = buildingMap.get(l.to);
+      if (!fromB || !toB) continue;
+      const ha = fromB.h ?? fromB.height ?? 20;
+      const hb = toB.h ?? toB.height ?? 20;
+      const pa = proj(fromB.x, ha, fromB.z);
+      const pb = proj(toB.x, hb, toB.z);
+      const pm = proj((fromB.x + toB.x) / 2, Math.max(ha, hb) + 28, (fromB.z + toB.z) / 2);
+      parts.push(`<path d="M ${pa.x.toFixed(1)} ${pa.y.toFixed(1)} Q ${pm.x.toFixed(1)} ${pm.y.toFixed(1)} ${pb.x.toFixed(1)} ${pb.y.toFixed(1)}" fill="none" stroke="#9E4733" stroke-width="0.9" opacity="0.75"/>`);
+    }
+  }
+
+  parts.push(`</g>`);
+  parts.push(`<rect x="${vpX}" y="${vpY}" width="${vpW}" height="${vpH}" fill="none" stroke="#CEC9BD" stroke-width="0.8"/>`);
+
+  // Crop marks
+  const cm = 12;
+  [
+    [vpX, vpY, 1, 1],
+    [vpX + vpW, vpY, -1, 1],
+    [vpX, vpY + vpH, 1, -1],
+    [vpX + vpW, vpY + vpH, -1, -1],
+  ].forEach(([cx, cy, dx, dy]) => {
+    parts.push(`<line x1="${cx - dx * cm}" y1="${cy}" x2="${cx + dx * cm}" y2="${cy}" stroke="#24221E" stroke-width="1.2"/>`);
+    parts.push(`<line x1="${cx}" y1="${cy - dy * cm}" x2="${cx}" y2="${cy + dy * cm}" stroke="#24221E" stroke-width="1.2"/>`);
+  });
+
+  // Left F6..F1 elevation ruler
+  const rulerX = innerX + 24;
+  parts.push(`<line x1="${rulerX}" y1="${vpY + 12}" x2="${rulerX}" y2="${vpY + vpH - 12}" stroke="#9E9789" stroke-width="0.8"/>`);
+  ['F6', 'F5', 'F4', 'F3', 'F2', 'F1'].forEach((label, idx) => {
+    const ry = vpY + 24 + (idx * (vpH - 48)) / 5;
+    parts.push(`<line x1="${rulerX - 5}" y1="${ry}" x2="${rulerX + 5}" y2="${ry}" stroke="#9E9789" stroke-width="0.8"/>`);
+    parts.push(`<text x="${rulerX - 20}" y="${ry + 3.5}" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#6E685C">${label}</text>`);
+  });
+
+  // Footer
+  const footY = H - innerY - footerH;
+  const col1W = innerW * 0.42;
+  const col2W = innerW * 0.28;
+  parts.push(`<line x1="${innerX}" y1="${footY}" x2="${innerX + innerW}" y2="${footY}" stroke="#CEC9BD" stroke-width="1"/>`);
+  parts.push(`<line x1="${innerX + col1W}" y1="${footY}" x2="${innerX + col1W}" y2="${footY + footerH}" stroke="#CEC9BD" stroke-width="1"/>`);
+  parts.push(`<line x1="${innerX + col1W + col2W}" y1="${footY}" x2="${innerX + col1W + col2W}" y2="${footY + footerH}" stroke="#CEC9BD" stroke-width="1"/>`);
+
+  const langValue = Array.isArray(stats.languages)
+    ? stats.languages.join(' · ')
+    : stats.languages || 'AXONOMETRIC';
+  const metrics = [
+    ['DISTRICTS', String(stats.districts)],
+    ['STRUCTURES', String(stats.buildings)],
+    ['VIADUCTS', String(stats.viaducts)],
+    ['CONDUITS', String(stats.conduits)],
+    ['TOTAL SLOC', stats.totalSloc.toLocaleString()],
+    ['MAX FLOORS', `F${stats.maxFloors}`],
+    [stats.languages ? 'LANGUAGES' : 'PROJECTION', String(langValue)],
+    ['MEDIUM', 'ARCHIVAL RAG'],
+  ];
+  const cellW = col1W / 4;
+  const cellH = footerH / 2;
+  metrics.forEach(([k, v], i) => {
+    const gx = innerX + (i % 4) * cellW;
+    const gy = footY + Math.floor(i / 4) * cellH;
+    parts.push(`<rect x="${gx}" y="${gy}" width="${cellW}" height="${cellH}" fill="none" stroke="#E0DBD1" stroke-width="0.6"/>`);
+    parts.push(`<text x="${gx + 9}" y="${gy + 18}" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#7A7467">${esc(k)}</text>`);
+    parts.push(`<text x="${gx + 9}" y="${gy + 37}" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#24221E">${esc(v)}</text>`);
+  });
+
+  const c2X = innerX + col1W + 16;
+  parts.push(`<text x="${c2X}" y="${footY + 28}" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#24221E">PROJECT #7401</text>`);
+  parts.push(`<rect x="${c2X}" y="${footY + 52}" width="160" height="7" fill="none" stroke="#24221E" stroke-width="1"/>`);
+  parts.push(`<rect x="${c2X}" y="${footY + 52}" width="40" height="7" fill="#24221E"/>`);
+  parts.push(`<rect x="${c2X + 80}" y="${footY + 52}" width="40" height="7" fill="#24221E"/>`);
+  parts.push(`<text x="${c2X}" y="${footY + 81}" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#6E685C">1:100 · ARCHIVAL RAG</text>`);
+
+  const c3X = innerX + col1W + col2W + 16;
+  parts.push(`<text x="${c3X}" y="${footY + 32}" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#24221E">DIST ${stats.districts} · BLDG ${stats.buildings} · VIAD ${stats.viaducts} · COND ${stats.conduits} · SLOC ${stats.totalSloc.toLocaleString()}</text>`);
+  parts.push(`<text x="${c3X}" y="${footY + 58}" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6E685C">COMMIT · ${esc(commitText)}</text>`);
+  parts.push(`<text x="${c3X}" y="${footY + 79}" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6E685C">EXPORTED · ${new Date().toISOString().slice(0, 19).replace('T', ' ')} UTC</text>`);
+
+  parts.push(`</svg>`);
+  const blob = new Blob([parts.join('\n')], { type: 'image/svg+xml;charset=utf-8' });
+  downloadBlob(blob, 't3code-architectural-plan-a1.svg');
+}
+
+
+// --- src/app.js ---
+
+
+
+const PLAY_ICON = `<svg viewBox="0 0 20 20" width="15" height="15"><polygon points="5,3.5 16,10 5,16.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+const PAUSE_ICON = `<svg viewBox="0 0 20 20" width="15" height="15"><line x1="6.5" y1="4" x2="6.5" y2="16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="13.5" y1="4" x2="13.5" y2="16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+
+async function loadInitialArchData() {
+  if (window.__T3CODE_ARCH_DATA__) {
+    return window.__T3CODE_ARCH_DATA__;
+  }
+  try {
+    const apiRes = await Promise.resolve({ ok: true, json: async () => window.__T3CODE_ARCH_DATA__ });
+    if (apiRes.ok) {
+      return await apiRes.json();
+    }
+  } catch (_) {}
+  const response = await Promise.resolve({ ok: true, json: async () => window.__T3CODE_ARCH_DATA__ });
+  return await response.json();
+}
+
+async function initApp() {
+  let archData = await loadInitialArchData();
+  let layout = computeCityLayout(archData);
+
+  const canvas = document.getElementById('blueprint-canvas');
+  const container = document.getElementById('canvas-container');
+  const renderer = new BlueprintRenderer(canvas, layout);
+
+  // Precomputed link degree and neighbor maps per building / district
+  const linkCounts = new Map();
+  const depNeighbors = new Map();
+  let buildingMap = new Map();
+
+  // Application State
+  let commits = archData.commits || [];
+  let currentCommitIdx = Math.max(0, commits.length - 1);
+  let isPlaying = false;
+  let livePlaying = true;
+  let autoOrbit = false;
+  let washMode = true;
+  let showLinks = true;
+  let activeCategory = null;
+  let hoveredBuilding = null;
+  let selectedBuilding = null;
+  let pulsePhase = 0;
+  let needsRender = true;
+  let lastFrameTime = performance.now();
+  let playAccumulator = 0;
+
+  // DOM References
+  const compassReset = document.getElementById('compass-reset');
+  const compassArrow = document.getElementById('compass-arrow');
+  const btnPlayTop = document.getElementById('btn-play-top');
+  const btnPlayTimeline = document.getElementById('btn-play-timeline');
+  const btnExportA1 = document.getElementById('btn-export-a1');
+  const exportMenu = document.getElementById('export-menu');
+  const btnExportSvg = document.getElementById('btn-export-svg');
+  const btnExportPng = document.getElementById('btn-export-png');
+  const btnPalette = document.getElementById('btn-palette');
+  const btnLinks = document.getElementById('btn-links');
+  const btnFit = document.getElementById('btn-fit');
+  const btnResetView = document.getElementById('btn-reset-view');
+  const timelineSlider = document.getElementById('timeline-slider');
+  const btnLive = document.getElementById('btn-live');
+  const commitCountEl = document.getElementById('commit-count');
+  const commitDateEl = document.getElementById('commit-date');
+  const commitShaEl = document.getElementById('commit-sha');
+  const commitMsgEl = document.getElementById('commit-msg');
+  const inspector = document.getElementById('inspector');
+  const inspCat = document.getElementById('insp-cat');
+  const inspDistrict = document.getElementById('insp-district');
+  const inspName = document.getElementById('insp-name');
+  const inspSloc = document.getElementById('insp-sloc');
+  const inspFloors = document.getElementById('insp-floors');
+  const inspViaducts = document.getElementById('insp-viaducts');
+  const inspLang = document.getElementById('insp-lang');
+  const inspDeps = document.getElementById('insp-deps');
+  const legendButtons = Array.from(document.querySelectorAll('#category-legend .legend-item'));
+
+  // Search & Scan DOM References
+  const moduleSearch = document.getElementById('module-search');
+  const searchResults = document.getElementById('search-results');
+  const btnScan = document.getElementById('btn-scan');
+  const scanPopover = document.getElementById('scan-popover');
+  const scanPathInput = document.getElementById('scan-path-input');
+  const btnScanRun = document.getElementById('btn-scan-run');
+  const fileLoadJson = document.getElementById('file-load-json');
+  const scanStatus = document.getElementById('scan-status');
+
+  function rebuildGraphLookups() {
+    linkCounts.clear();
+    depNeighbors.clear();
+    buildingMap.clear();
+
+    for (const b of layout.buildings || []) {
+      buildingMap.set(b.id, b);
+    }
+
+    const addNeighbor = (a, b) => {
+      if (!a || !b || a === b) return;
+      if (!depNeighbors.has(a)) depNeighbors.set(a, new Set());
+      if (!depNeighbors.has(b)) depNeighbors.set(b, new Set());
+      depNeighbors.get(a).add(b);
+      depNeighbors.get(b).add(a);
+    };
+
+    for (const link of layout.links || []) {
+      const from = link.from || link.fromId;
+      const to = link.to || link.toId;
+      if (from) linkCounts.set(from, (linkCounts.get(from) || 0) + 1);
+      if (to) linkCounts.set(to, (linkCounts.get(to) || 0) + 1);
+      addNeighbor(from, to);
+    }
+    for (const rawLink of archData.links || []) {
+      const from = rawLink.from || rawLink.fromId;
+      const to = rawLink.to || rawLink.toId;
+      if (from) linkCounts.set(from, (linkCounts.get(from) || 0) + 1);
+      if (to) linkCounts.set(to, (linkCounts.get(to) || 0) + 1);
+      addNeighbor(from, to);
+    }
+  }
+
+  function syncCompass() {
+    if (!compassArrow) return;
+    const cam = renderer.getCamera();
+    const deg = (cam.yaw * 180) / Math.PI - 90;
+    compassArrow.style.transform = `rotate(${deg.toFixed(1)}deg)`;
+  }
+
+  function syncTimelineUI() {
+    if (!commits.length) {
+      if (timelineSlider) {
+        timelineSlider.min = '0';
+        timelineSlider.max = '0';
+        timelineSlider.value = '0';
+      }
+      if (commitCountEl) commitCountEl.textContent = 'STATIC SNAPSHOT';
+      if (commitDateEl) commitDateEl.textContent = archData.meta?.date || '';
+      if (commitShaEl) commitShaEl.textContent = 'HEAD';
+      if (commitMsgEl) commitMsgEl.textContent = archData.meta?.title || 'Static architectural snapshot';
+      if (btnLive) btnLive.classList.toggle('active', livePlaying);
+      renderer.setState({
+        timelineRatio: 1.0,
+        activeDistrict: null,
+        livePlaying: livePlaying,
+      });
+      needsRender = true;
+      return;
+    }
+
+    const c = commits[currentCommitIdx] || commits[commits.length - 1];
+    const isAtHead = currentCommitIdx === commits.length - 1;
+    const ratio = (currentCommitIdx + 1) / commits.length;
+
+    if (timelineSlider) {
+      timelineSlider.value = String(currentCommitIdx);
+    }
+
+    const totalHistorical = archData.meta?.totalCommitsApprox || commits.length;
+    if (commitCountEl) {
+      if (isAtHead) {
+        commitCountEl.textContent = `${totalHistorical.toLocaleString()} commits`;
+      } else {
+        const scaledCount = Math.max(1, Math.round(ratio * totalHistorical));
+        commitCountEl.textContent = `${scaledCount.toLocaleString()} / ${totalHistorical.toLocaleString()}`;
+      }
+    }
+    if (commitDateEl) commitDateEl.textContent = c.date || '';
+    if (commitShaEl) commitShaEl.textContent = c.sha || '';
+    if (commitMsgEl) commitMsgEl.textContent = c.message || '';
+
+    if (btnLive) {
+      btnLive.classList.toggle('active', isAtHead && livePlaying);
+    }
+
+    renderer.setState({
+      timelineRatio: ratio,
+      activeDistrict: isPlaying || !isAtHead ? c.district : null,
+      livePlaying: livePlaying || isPlaying,
+    });
+    needsRender = true;
+  }
+
+  function setPlayState(playing) {
+    isPlaying = playing;
+    if (isPlaying && currentCommitIdx >= commits.length - 1) {
+      currentCommitIdx = 0;
+    }
+    const icon = isPlaying ? PAUSE_ICON : PLAY_ICON;
+    if (btnPlayTop) {
+      btnPlayTop.innerHTML = icon;
+      btnPlayTop.classList.toggle('active', isPlaying);
+    }
+    if (btnPlayTimeline) {
+      btnPlayTimeline.innerHTML = icon;
+      btnPlayTimeline.classList.toggle('active', isPlaying);
+    }
+    syncTimelineUI();
+  }
+
+  function applyArchData(newData) {
+    if (!newData || typeof newData !== 'object') return;
+    archData = newData;
+    layout = computeCityLayout(archData);
+    rebuildGraphLookups();
+
+    const meta = archData.meta || {};
+    const projectName = (meta.project || meta.name || 'T3 CODE').toUpperCase();
+    const dwgId = (meta.drawingCode || meta.dwgCode || 'DWG A1-01').toUpperCase();
+
+    document.title = `${projectName} · Architectural Plan`;
+    const planTitleEl = document.getElementById('plan-title');
+    if (planTitleEl) {
+      planTitleEl.textContent = `${projectName} · ARCHITECTURAL PLAN`;
+    }
+    const dwgCodeEl = document.getElementById('dwg-code');
+    if (dwgCodeEl) {
+      dwgCodeEl.textContent = `${dwgId} · AXONOMETRIC`;
+    }
+
+    populateStats(archData, layout);
+
+    commits = archData.commits || [];
+    currentCommitIdx = Math.max(0, commits.length - 1);
+    if (isPlaying) {
+      setPlayState(false);
+    }
+    if (timelineSlider) {
+      timelineSlider.min = '0';
+      timelineSlider.max = String(Math.max(0, commits.length - 1));
+      timelineSlider.value = String(currentCommitIdx);
+    }
+
+    hoveredBuilding = null;
+    selectedBuilding = null;
+    if (inspector) inspector.classList.add('hidden');
+
+    if (typeof renderer.setLayout === 'function') {
+      renderer.setLayout(layout);
+    } else {
+      renderer.layout = layout;
+    }
+    renderer.setState({ hoveredId: null, selectedId: null });
+    renderer.resize();
+    renderer.fitToView();
+    syncCompass();
+    syncTimelineUI();
+    needsRender = true;
+  }
+
+  function resolveBuildingLang(b) {
+    if (typeof b.tsxFiles === 'number' && typeof b.tsFiles === 'number') {
+      if (b.tsxFiles > b.tsFiles) return 'TSX';
+      if (b.tsFiles > 0) return 'TS';
+    }
+    const label = (b.name || b.label || b.id || '').toLowerCase();
+    if (label.endsWith('.tsx')) return 'TSX';
+    if (label.endsWith('.sql')) return 'SQL';
+    if (label.endsWith('.json')) return 'JSON';
+    if (label.endsWith('.css')) return 'CSS';
+    if (b.category === 'DAT') return 'SQL';
+    if (b.category === 'CFG') return 'JSON';
+    if (b.category === 'UI') return 'TSX';
+    return 'TS';
+  }
+
+  function selectBuildingAndInspect(b) {
+    if (!b) return;
+    selectedBuilding = b;
+    renderer.setState({ selectedId: b.id, hoveredId: b.id });
+    if (container) {
+      const rect = container.getBoundingClientRect();
+      updateInspector(b, rect.right - 260, rect.top + 80);
+    } else {
+      updateInspector(b);
+    }
+    needsRender = true;
+  }
+
+  function updateInspector(targetBuilding, clientX, clientY) {
+    const active = targetBuilding || selectedBuilding;
+    if (!active || !inspector) {
+      if (inspector) inspector.classList.add('hidden');
+      return;
+    }
+
+    const activeDistId = active.district || active.districtId;
+
+    inspector.classList.remove('hidden');
+    if (inspCat) {
+      inspCat.textContent = active.category || 'SYS';
+      inspCat.className = `insp-badge cat-${(active.category || 'sys').toLowerCase()}`;
+    }
+    if (inspDistrict) {
+      inspDistrict.textContent = (active.districtLabel || active.district || active.districtId || '').toUpperCase();
+    }
+    if (inspName) {
+      inspName.textContent = active.name || active.label || active.id;
+    }
+    if (inspSloc) {
+      inspSloc.textContent = (active.sloc || 0).toLocaleString();
+    }
+    if (inspFloors) {
+      inspFloors.textContent = `F${active.floors || 1}`;
+    }
+    if (inspViaducts) {
+      const deg =
+        linkCounts.get(active.id) ||
+        linkCounts.get(activeDistId) ||
+        Math.max(1, Math.round((active.files || 1) / 2));
+      inspViaducts.textContent = String(deg);
+    }
+    if (inspLang) {
+      inspLang.textContent = resolveBuildingLang(active);
+    }
+
+    if (inspDeps) {
+      inspDeps.innerHTML = '';
+      const neighborIds = new Set([
+        ...(depNeighbors.get(active.id) || []),
+        ...(depNeighbors.get(activeDistId) || []),
+      ]);
+      neighborIds.delete(active.id);
+
+      const resolvedNeighbors = [];
+      for (const nId of neighborIds) {
+        let nb = buildingMap.get(nId);
+        if (!nb) {
+          nb = (layout.buildings || []).find(
+            (cand) => (cand.district === nId || cand.districtId === nId) && cand.id !== active.id
+          );
+        }
+        if (nb && !resolvedNeighbors.some((r) => r.id === nb.id)) {
+          resolvedNeighbors.push(nb);
+        }
+        if (resolvedNeighbors.length >= 6) break;
+      }
+
+      if (resolvedNeighbors.length > 0) {
+        inspDeps.classList.remove('hidden');
+        for (const nb of resolvedNeighbors) {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'dep-chip';
+          chip.textContent = nb.name || nb.label || nb.id;
+          chip.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectBuildingAndInspect(nb);
+          });
+          inspDeps.appendChild(chip);
+        }
+      } else {
+        inspDeps.classList.add('hidden');
+      }
+    }
+
+    if (typeof clientX === 'number' && typeof clientY === 'number' && container) {
+      const rect = container.getBoundingClientRect();
+      const cardW = inspector.offsetWidth || 230;
+      const cardH = inspector.offsetHeight || 128;
+      let left = clientX - rect.left + 18;
+      let top = clientY - rect.top + 18;
+
+      if (left + cardW > rect.width - 16) {
+        left = clientX - rect.left - cardW - 16;
+      }
+      if (top + cardH > rect.height - 76) {
+        top = clientY - rect.top - cardH - 16;
+      }
+      left = Math.max(14, left);
+      top = Math.max(14, top);
+
+      inspector.style.left = `${left}px`;
+      inspector.style.top = `${top}px`;
+      inspector.style.right = 'auto';
+      inspector.style.bottom = 'auto';
+    }
+  }
+
+  // Apply initial architectural dataset
+  applyArchData(archData);
+
+  // Prefill scan target directory from server status if available
+  fetch('/api/status')
+    .then((res) => (res.ok ? res.json() : null))
+    .then((status) => {
+      if (status && status.targetDir && scanPathInput && !scanPathInput.value) {
+        scanPathInput.value = status.targetDir;
+      }
+    })
+    .catch(() => {});
+
+  // Module Search Logic
+  function renderSearchResults(query) {
+    if (!searchResults) return;
+    const q = (query || '').trim().toLowerCase();
+    if (!q) {
+      searchResults.innerHTML = '';
+      searchResults.classList.add('hidden');
+      return;
+    }
+
+    const matches = (layout.buildings || [])
+      .filter((b) => {
+        const id = (b.id || '').toLowerCase();
+        const name = (b.name || '').toLowerCase();
+        const label = (b.label || '').toLowerCase();
+        const dist = (b.district || b.districtId || '').toLowerCase();
+        const distLabel = (b.districtLabel || '').toLowerCase();
+        return id.includes(q) || name.includes(q) || label.includes(q) || dist.includes(q) || distLabel.includes(q);
+      })
+      .slice(0, 8);
+
+    if (!matches.length) {
+      searchResults.innerHTML = `<div class="search-empty">No matching modules</div>`;
+      searchResults.classList.remove('hidden');
+      return;
+    }
+
+    searchResults.innerHTML = '';
+    for (const b of matches) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'search-result-item';
+      const distName = (b.districtLabel || b.district || b.districtId || 'SYS').toUpperCase();
+      const displayName = b.name || b.label || b.id;
+      item.innerHTML = `<span class="sr-name">${displayName}</span><span class="sr-meta">${distName} · ${(b.sloc || 0).toLocaleString()} SLOC</span>`;
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        searchResults.classList.add('hidden');
+        if (moduleSearch) moduleSearch.value = displayName;
+        selectBuildingAndInspect(b);
+      });
+      searchResults.appendChild(item);
+    }
+    searchResults.classList.remove('hidden');
+  }
+
+  if (moduleSearch) {
+    moduleSearch.addEventListener('input', (e) => {
+      renderSearchResults(e.target.value);
+    });
+    moduleSearch.addEventListener('focus', (e) => {
+      if (e.target.value.trim()) {
+        renderSearchResults(e.target.value);
+      }
+    });
+    moduleSearch.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (searchResults) searchResults.classList.add('hidden');
+        moduleSearch.blur();
+      } else if (e.key === 'Enter') {
+        const firstBtn = searchResults?.querySelector('.search-result-item');
+        if (firstBtn) firstBtn.click();
+      }
+    });
+  }
+
+  window.addEventListener('keydown', (e) => {
+    const tag = (document.activeElement?.tagName || '').toLowerCase();
+    const isInput = tag === 'input' || tag === 'textarea' || document.activeElement?.isContentEditable;
+    if (e.key === '/' && !isInput && moduleSearch) {
+      e.preventDefault();
+      moduleSearch.focus();
+      moduleSearch.select();
+    }
+  });
+
+  // Scan / Open Popover & File Loading Logic
+  function setScanMessage(msg, isError = false) {
+    if (scanStatus) {
+      scanStatus.textContent = msg;
+      scanStatus.classList.toggle('error', isError);
+    } else if (btnScanRun) {
+      btnScanRun.textContent = msg;
+    }
+  }
+
+  if (btnScan && scanPopover) {
+    btnScan.addEventListener('click', (e) => {
+      e.stopPropagation();
+      scanPopover.classList.toggle('hidden');
+      if (!scanPopover.classList.contains('hidden') && scanPathInput) {
+        scanPathInput.focus();
+      }
+    });
+  }
+
+  async function runRepoScan() {
+    if (!scanPathInput) return;
+    const targetPath = scanPathInput.value.trim();
+    const origBtnText = btnScanRun ? btnScanRun.textContent : 'SCAN';
+    if (btnScanRun) btnScanRun.disabled = true;
+    setScanMessage('Scanning repository...');
+
+    try {
+      const res = await fetch('/api/scan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path: targetPath }),
+      });
+
+      if (res.status === 404 || res.status === 405) {
+        setScanMessage('Static mode: use Load JSON or run archplan serve', true);
+        return;
+      }
+
+      const payload = await res.json().catch(() => null);
+      if (!res.ok) {
+        setScanMessage(payload?.error || `Scan failed (${res.status})`, true);
+        return;
+      }
+
+      const newArch = payload?.archData || payload?.data || payload;
+      applyArchData(newArch);
+      setScanMessage('Scan complete');
+      if (scanPopover) scanPopover.classList.add('hidden');
+    } catch (_) {
+      setScanMessage('Static mode: use Load JSON or run archplan serve', true);
+    } finally {
+      if (btnScanRun) {
+        btnScanRun.disabled = false;
+        if (scanStatus) btnScanRun.textContent = origBtnText;
+      }
+    }
+  }
+
+  if (btnScanRun) {
+    btnScanRun.addEventListener('click', () => runRepoScan());
+  }
+  if (scanPathInput) {
+    scanPathInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        runRepoScan();
+      }
+    });
+  }
+
+  async function handleJsonFile(file) {
+    if (!file) return;
+    try {
+      const text =
+        typeof file.text === 'function'
+          ? await file.text()
+          : await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(String(reader.result || ''));
+              reader.onerror = () => reject(reader.error);
+              reader.readAsText(file);
+            });
+      const parsed = JSON.parse(text);
+      applyArchData(parsed);
+      if (scanPopover) scanPopover.classList.add('hidden');
+      setScanMessage(`Loaded ${file.name}`);
+    } catch (err) {
+      setScanMessage(`Invalid JSON file: ${err.message || 'parse error'}`, true);
+    }
+  }
+
+  if (fileLoadJson) {
+    fileLoadJson.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (file) handleJsonFile(file);
+      e.target.value = '';
+    });
+  }
+
+  if (container) {
+    container.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      container.classList.add('drag-over');
+    });
+    container.addEventListener('dragleave', () => {
+      container.classList.remove('drag-over');
+    });
+    container.addEventListener('drop', (e) => {
+      e.preventDefault();
+      container.classList.remove('drag-over');
+      const file = e.dataTransfer?.files?.[0];
+      if (file && file.name.toLowerCase().endsWith('.json')) {
+        handleJsonFile(file);
+      }
+    });
+  }
+
+  // Pointer & Camera Controls on Canvas
+  let isDragging = false;
+  let dragMode = 'orbit'; // 'orbit' | 'pan'
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let lastPointerX = 0;
+  let lastPointerY = 0;
+  let pointerMovedDist = 0;
+
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  canvas.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    pointerMovedDist = 0;
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    lastPointerX = e.clientX;
+    lastPointerY = e.clientY;
+
+    if (e.button === 2 || e.button === 1 || e.shiftKey) {
+      dragMode = 'pan';
+    } else {
+      dragMode = 'orbit';
+    }
+
+    // Close popovers if open
+    if (exportMenu && !exportMenu.classList.contains('hidden')) {
+      exportMenu.classList.add('hidden');
+    }
+    if (scanPopover && !scanPopover.classList.contains('hidden')) {
+      scanPopover.classList.add('hidden');
+    }
+    if (searchResults && !searchResults.classList.contains('hidden')) {
+      searchResults.classList.add('hidden');
+    }
+
+    canvas.setPointerCapture(e.pointerId);
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (isDragging) {
+      const dx = e.clientX - lastPointerX;
+      const dy = e.clientY - lastPointerY;
+      lastPointerX = e.clientX;
+      lastPointerY = e.clientY;
+      pointerMovedDist = Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY);
+
+      const cam = renderer.getCamera();
+      if (dragMode === 'pan') {
+        renderer.setCamera({
+          panX: cam.panX + dx,
+          panY: cam.panY + dy,
+        });
+      } else {
+        // Manual orbit pauses autoOrbit if user drags noticeably
+        if (pointerMovedDist > 5 && autoOrbit) {
+          autoOrbit = false;
+          if (btnResetView) btnResetView.classList.remove('active');
+        }
+        renderer.setCamera({
+          yaw: cam.yaw + dx * 0.0065,
+          pitch: Math.max(0.25, Math.min(1.22, cam.pitch + dy * 0.0055)),
+        });
+        syncCompass();
+      }
+      needsRender = true;
+      return;
+    }
+
+    // Hover Hit-Test
+    const hit = renderer.hitTest(e.clientX, e.clientY);
+    const prevId = hoveredBuilding ? hoveredBuilding.id : null;
+    const nextId = hit ? hit.id : null;
+
+    if (prevId !== nextId) {
+      hoveredBuilding = hit;
+      renderer.setState({ hoveredId: nextId });
+      canvas.style.cursor = hit ? 'pointer' : 'grab';
+      needsRender = true;
+    }
+
+    if (hit) {
+      updateInspector(hit, e.clientX, e.clientY);
+    } else if (selectedBuilding) {
+      updateInspector(selectedBuilding);
+    } else if (inspector) {
+      inspector.classList.add('hidden');
+    }
+  });
+
+  canvas.addEventListener('pointerup', (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    try {
+      canvas.releasePointerCapture(e.pointerId);
+    } catch (_) {}
+
+    if (pointerMovedDist < 4 && e.button === 0) {
+      const hit = renderer.hitTest(e.clientX, e.clientY);
+      if (hit && (!selectedBuilding || selectedBuilding.id !== hit.id)) {
+        selectedBuilding = hit;
+        renderer.setState({ selectedId: hit.id });
+        updateInspector(hit, e.clientX, e.clientY);
+      } else {
+        selectedBuilding = null;
+        renderer.setState({ selectedId: null });
+        if (!hoveredBuilding && inspector) {
+          inspector.classList.add('hidden');
+        }
+      }
+      needsRender = true;
+    }
+  });
+
+  canvas.addEventListener('pointerleave', () => {
+    if (!isDragging && hoveredBuilding) {
+      hoveredBuilding = null;
+      renderer.setState({ hoveredId: null });
+      if (!selectedBuilding && inspector) {
+        inspector.classList.add('hidden');
+      }
+      needsRender = true;
+    }
+  });
+
+  canvas.addEventListener(
+    'wheel',
+    (e) => {
+      e.preventDefault();
+      const cam = renderer.getCamera();
+      const rect = canvas.getBoundingClientRect();
+      const cx = e.clientX - rect.left - rect.width * 0.5;
+      const cy = e.clientY - rect.top - rect.height * 0.52;
+
+      const zoomFactor = Math.exp(-e.deltaY * 0.0012);
+      const nextZoom = Math.max(0.38, Math.min(3.4, cam.zoom * zoomFactor));
+      const actualRatio = nextZoom / cam.zoom;
+
+      renderer.setCamera({
+        zoom: nextZoom,
+        panX: cx - (cx - cam.panX) * actualRatio,
+        panY: cy - (cy - cam.panY) * actualRatio,
+      });
+      needsRender = true;
+    },
+    { passive: false }
+  );
+
+  // Category Filter Legend
+  legendButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-cat');
+      if (activeCategory === cat) {
+        activeCategory = null;
+      } else {
+        activeCategory = cat;
+      }
+
+      legendButtons.forEach((b) => {
+        const bCat = b.getAttribute('data-cat');
+        b.classList.toggle('active', activeCategory === bCat);
+        b.classList.toggle('dimmed', activeCategory !== null && activeCategory !== bCat);
+      });
+
+      renderer.setState({ activeCategory });
+      needsRender = true;
+    });
+  });
+
+  // Compass & Fit Controls
+  function resetAndFitView() {
+    autoOrbit = false;
+    if (btnResetView) btnResetView.classList.remove('active');
+    renderer.fitToView();
+    syncCompass();
+    needsRender = true;
+  }
+
+  if (compassReset) compassReset.addEventListener('click', resetAndFitView);
+  if (btnFit) btnFit.addEventListener('click', resetAndFitView);
+
+  // Toolbar & Timeline Controls
+  if (btnPlayTop) {
+    btnPlayTop.addEventListener('click', () => setPlayState(!isPlaying));
+  }
+  if (btnPlayTimeline) {
+    btnPlayTimeline.addEventListener('click', () => setPlayState(!isPlaying));
+  }
+
+  if (timelineSlider) {
+    timelineSlider.addEventListener('input', () => {
+      if (isPlaying) {
+        setPlayState(false);
+      }
+      currentCommitIdx = Number(timelineSlider.value);
+      livePlaying = currentCommitIdx >= commits.length - 1;
+      syncTimelineUI();
+    });
+  }
+
+  if (btnLive) {
+    btnLive.addEventListener('click', () => {
+      currentCommitIdx = Math.max(0, commits.length - 1);
+      livePlaying = true;
+      setPlayState(false);
+      syncTimelineUI();
+    });
+  }
+
+  if (btnPalette) {
+    btnPalette.addEventListener('click', () => {
+      washMode = !washMode;
+      btnPalette.classList.toggle('active', washMode);
+      renderer.setState({ washMode });
+      needsRender = true;
+    });
+  }
+
+  if (btnLinks) {
+    btnLinks.addEventListener('click', () => {
+      showLinks = !showLinks;
+      btnLinks.classList.toggle('active', showLinks);
+      renderer.setState({ showLinks });
+      needsRender = true;
+    });
+  }
+
+  if (btnResetView) {
+    btnResetView.addEventListener('click', () => {
+      autoOrbit = !autoOrbit;
+      btnResetView.classList.toggle('active', autoOrbit);
+      needsRender = true;
+    });
+  }
+
+  // Export A1 Popover & Handlers
+  if (btnExportA1 && exportMenu) {
+    btnExportA1.addEventListener('click', (e) => {
+      e.stopPropagation();
+      exportMenu.classList.toggle('hidden');
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (exportMenu && !exportMenu.classList.contains('hidden')) {
+      if (!exportMenu.contains(e.target) && e.target !== btnExportA1) {
+        exportMenu.classList.add('hidden');
+      }
+    }
+    if (scanPopover && !scanPopover.classList.contains('hidden')) {
+      if (!scanPopover.contains(e.target) && e.target !== btnScan) {
+        scanPopover.classList.add('hidden');
+      }
+    }
+    if (searchResults && !searchResults.classList.contains('hidden')) {
+      if (!searchResults.contains(e.target) && e.target !== moduleSearch) {
+        searchResults.classList.add('hidden');
+      }
+    }
+  });
+
+  if (btnExportSvg) {
+    btnExportSvg.addEventListener('click', () => {
+      if (exportMenu) exportMenu.classList.add('hidden');
+      exportA1Sheet({
+        format: 'svg',
+        renderer,
+        archData,
+        commitInfo: commits[currentCommitIdx] || commits[commits.length - 1] || null,
+      });
+    });
+  }
+
+  if (btnExportPng) {
+    btnExportPng.addEventListener('click', () => {
+      if (exportMenu) exportMenu.classList.add('hidden');
+      exportA1Sheet({
+        format: 'png',
+        renderer,
+        archData,
+        commitInfo: commits[currentCommitIdx] || commits[commits.length - 1] || null,
+      });
+    });
+  }
+
+  // Window Resize
+  window.addEventListener('resize', () => {
+    renderer.resize();
+    renderer.fitToView();
+    syncCompass();
+    needsRender = true;
+  });
+
+  // Animation Loop
+  let lastPulseRender = 0;
+  function animate(now) {
+    const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+    lastFrameTime = now;
+    pulsePhase += dt * 2.6;
+
+    if (autoOrbit && !hoveredBuilding && !selectedBuilding) {
+      const cam = renderer.getCamera();
+      renderer.setCamera({ yaw: cam.yaw + dt * 0.14 });
+      syncCompass();
+      needsRender = true;
+    }
+
+    if (isPlaying && commits.length > 0) {
+      playAccumulator += dt;
+      if (playAccumulator >= 0.35) {
+        playAccumulator = 0;
+        if (currentCommitIdx >= commits.length - 1) {
+          setPlayState(false);
+        } else {
+          currentCommitIdx++;
+          syncTimelineUI();
+        }
+      }
+    }
+
+    renderer.setState({ pulsePhase });
+    const pulseTick = (livePlaying || isPlaying || hoveredBuilding || selectedBuilding) && (now - lastPulseRender >= 90);
+    if (needsRender || autoOrbit || pulseTick) {
+      renderer.render();
+      needsRender = false;
+      lastPulseRender = now;
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+}
+
+/**
+ * Populate top/bottom architectural telemetry and summary counters
+ */
+function populateStats(archData, layout) {
+  const districts = (layout.districts || []).length;
+  const buildings = (layout.buildings || []).length;
+  const links = layout.links || [];
+  const viaducts = links.filter((l) => l.kind === 'viaduct').length;
+  const conduits = links.filter((l) => l.kind === 'conduit').length;
+  const totalSloc =
+    archData.meta?.totalSloc ??
+    (layout.buildings || []).reduce((acc, b) => acc + (b.sloc || b.loc || 0), 0);
+
+  const statSummary = document.getElementById('stat-summary');
+  if (statSummary) {
+    statSummary.textContent = `${districts} DISTRICTS · ${buildings} BUILDINGS · ${viaducts} VIADUCTS · ${conduits} CONDUITS`;
+  }
+
+  const projectCode = document.getElementById('project-code');
+  if (projectCode) {
+    projectCode.textContent = archData.meta?.projectNumber || archData.meta?.code || 'PROJECT #7401';
+  }
+
+  const setElText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = String(val);
+  };
+
+  setElText('sum-dist', districts);
+  setElText('sum-bldg', buildings);
+  setElText('sum-viad', viaducts);
+  setElText('sum-cond', conduits);
+  setElText('sum-sloc', totalSloc >= 1000 ? (totalSloc / 1000).toFixed(1) + 'K' : String(totalSloc));
+
+  const footerMetrics = document.getElementById('footer-metrics');
+  if (footerMetrics) {
+    const classes = ['m-sys', 'm-ui', 'm-cfg', 'm-dat'];
+    const items = [
+      { label: 'DISTRICTS', val: districts.toLocaleString(), cls: 'm-sys' },
+      { label: 'BUILDINGS', val: buildings.toLocaleString(), cls: 'm-ui' },
+      { label: 'VIADUCTS', val: viaducts.toLocaleString(), cls: 'm-cfg' },
+      { label: 'CONDUITS', val: conduits.toLocaleString(), cls: 'm-dat' },
+    ];
+
+    const rawLangs = archData.meta?.languages;
+    const topLangs = Array.isArray(rawLangs)
+      ? rawLangs
+          .map((item) => [item?.name || item?.lang || 'LANG', Number(item?.count ?? item?.sloc ?? 0)])
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 4)
+      : Object.entries(rawLangs || {})
+          .map(([k, v]) => [k, Number(v || 0)])
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 4);
+
+    for (let i = 0; i < 4; i++) {
+      if (topLangs[i]) {
+        const [lang, count] = topLangs[i];
+        items.push({
+          label: lang.toUpperCase(),
+          val: Number(count || 0).toLocaleString(),
+          cls: classes[i % classes.length],
+        });
+      } else {
+        items.push({
+          label: 'SLOC',
+          val: totalSloc.toLocaleString(),
+          cls: classes[i % classes.length],
+        });
+      }
+    }
+
+    footerMetrics.innerHTML = items
+      .map(
+        (m) =>
+          `<div class="metric-item"><span class="m-box ${m.cls}"></span><span>${m.label} ${m.val}</span></div>`
+      )
+      .join('');
+  }
+}
+
+initApp();
+})();
+</script>
+</body>
+</html>

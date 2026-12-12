@@ -1,0 +1,25 @@
+{
+  "name": "archplan",
+  "version": "1.0.0",
+  "description": "3D Axonometric Software Architecture Blueprint CLI & Interactive Web Visualizer",
+  "type": "module",
+  "bin": {
+    "archplan": "./bin/archplan.mjs"
+  },
+  "scripts": {
+    "start": "node ./bin/archplan.mjs serve ./data/t3code-arch.json --port 4173",
+    "scan": "node ./bin/archplan.mjs scan",
+    "export:svg": "node ./bin/archplan.mjs export ./data/t3code-arch.json --format svg"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "architecture",
+    "visualization",
+    "axonometric",
+    "blueprint",
+    "codebase",
+    "cli"
+  ]
+}

@@ -1,0 +1,3116 @@
+{
+  "meta": {
+    "project": "T3CODE",
+    "subtitle": "ARCHITECTURAL PLAN",
+    "dwgId": "DWG VM-T3C0DE",
+    "projection": "AXONOMETRIC",
+    "projectNumber": "PROJECT #7401",
+    "scale": "1:100 · ARCHIVAL RAG",
+    "repo": "pingdotgg/t3code",
+    "totalCommitsApprox": 18500,
+    "totalSloc": 7508489,
+    "districtsCount": 13,
+    "buildingsCount": 143,
+    "viaductsCount": 116,
+    "conduitsCount": 9,
+    "languages": [
+      {
+        "name": "TYPESCRIPT",
+        "count": 6936
+      },
+      {
+        "name": "TSX",
+        "count": 1770
+      },
+      {
+        "name": "IMAGE",
+        "count": 505
+      },
+      {
+        "name": "JSON",
+        "count": 228
+      }
+    ]
+  },
+  "districts": [
+    {
+      "id": "packages",
+      "label": "PACKAGES",
+      "files": 1620,
+      "sloc": 828580,
+      "category": "SYS",
+      "buildings": [
+        {
+          "id": "packages/client-runtime/state",
+          "name": "client-runtime/state",
+          "district": "packages",
+          "category": "UI",
+          "form": "block",
+          "files": 216,
+          "bytes": 3176063,
+          "sloc": 99252,
+          "floors": 6,
+          "introStep": 0
+        },
+        {
+          "id": "packages/effect-codex-app-server/_generated",
+          "name": "effect-codex-app-server/_generated",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 3,
+          "bytes": 2415854,
+          "sloc": 75495,
+          "floors": 6,
+          "introStep": 0.08
+        },
+        {
+          "id": "packages/issue-tracker-linear",
+          "name": "issue-tracker-linear",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 5,
+          "bytes": 1710673,
+          "sloc": 53459,
+          "floors": 6,
+          "introStep": 0.16
+        },
+        {
+          "id": "packages/source-control-github",
+          "name": "source-control-github",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 6,
+          "bytes": 1633136,
+          "sloc": 51036,
+          "floors": 6,
+          "introStep": 0.24
+        },
+        {
+          "id": "packages/source-control-github/server",
+          "name": "source-control-github/server",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 62,
+          "bytes": 1201953,
+          "sloc": 37561,
+          "floors": 6,
+          "introStep": 0.32
+        },
+        {
+          "id": "packages/provider-opencode/server",
+          "name": "provider-opencode/server",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 38,
+          "bytes": 1087792,
+          "sloc": 33994,
+          "floors": 6,
+          "introStep": 0.4
+        },
+        {
+          "id": "packages/provider-acp/server",
+          "name": "provider-acp/server",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 19,
+          "bytes": 1010814,
+          "sloc": 31588,
+          "floors": 6,
+          "introStep": 0.48
+        },
+        {
+          "id": "packages/effect-acp/_generated",
+          "name": "effect-acp/_generated",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 3,
+          "bytes": 1006657,
+          "sloc": 31458,
+          "floors": 6,
+          "introStep": 0.56
+        },
+        {
+          "id": "packages/provider-cursor/server",
+          "name": "provider-cursor/server",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 39,
+          "bytes": 719950,
+          "sloc": 22498,
+          "floors": 6,
+          "introStep": 0.64
+        },
+        {
+          "id": "packages/provider-pi/server",
+          "name": "provider-pi/server",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 19,
+          "bytes": 677117,
+          "sloc": 21160,
+          "floors": 6,
+          "introStep": 0.72
+        },
+        {
+          "id": "packages/provider-core/server",
+          "name": "provider-core/server",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 68,
+          "bytes": 604457,
+          "sloc": 18889,
+          "floors": 6,
+          "introStep": 0
+        },
+        {
+          "id": "packages/client-runtime/connection",
+          "name": "client-runtime/connection",
+          "district": "packages",
+          "category": "UI",
+          "form": "block",
+          "files": 33,
+          "bytes": 590626,
+          "sloc": 18457,
+          "floors": 6,
+          "introStep": 0.08
+        },
+        {
+          "id": "packages/source-control-gitlab/server",
+          "name": "source-control-gitlab/server",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 21,
+          "bytes": 522497,
+          "sloc": 16328,
+          "floors": 6,
+          "introStep": 0.16
+        },
+        {
+          "id": "packages/client-runtime/work-log",
+          "name": "client-runtime/work-log",
+          "district": "packages",
+          "category": "UI",
+          "form": "block",
+          "files": 15,
+          "bytes": 511150,
+          "sloc": 15973,
+          "floors": 6,
+          "introStep": 0.24
+        },
+        {
+          "id": "packages/provider-acp-registry/server",
+          "name": "provider-acp-registry/server",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 30,
+          "bytes": 436531,
+          "sloc": 13642,
+          "floors": 6,
+          "introStep": 0.32
+        },
+        {
+          "id": "packages/source-control-azure-devops/server",
+          "name": "source-control-azure-devops/server",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 22,
+          "bytes": 322446,
+          "sloc": 10076,
+          "floors": 6,
+          "introStep": 0.4
+        },
+        {
+          "id": "packages/provider-muse/server",
+          "name": "provider-muse/server",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 23,
+          "bytes": 299672,
+          "sloc": 9365,
+          "floors": 6,
+          "introStep": 0.48
+        },
+        {
+          "id": "packages/source-control-forgejo/server",
+          "name": "source-control-forgejo/server",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 16,
+          "bytes": 266557,
+          "sloc": 8330,
+          "floors": 6,
+          "introStep": 0.56
+        },
+        {
+          "id": "packages/client-runtime/rpc",
+          "name": "client-runtime/rpc",
+          "district": "packages",
+          "category": "UI",
+          "form": "block",
+          "files": 12,
+          "bytes": 245112,
+          "sloc": 7660,
+          "floors": 6,
+          "introStep": 0.64
+        },
+        {
+          "id": "packages/contracts/orchestrationV2.ts",
+          "name": "contracts/orchestrationV2.ts",
+          "district": "packages",
+          "category": "DAT",
+          "form": "monolith",
+          "files": 1,
+          "bytes": 217264,
+          "sloc": 6790,
+          "floors": 6,
+          "introStep": 0.72
+        },
+        {
+          "id": "packages/source-control-gitcafe/server",
+          "name": "source-control-gitcafe/server",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 13,
+          "bytes": 205216,
+          "sloc": 6413,
+          "floors": 6,
+          "introStep": 0
+        },
+        {
+          "id": "packages/client-runtime/device",
+          "name": "client-runtime/device",
+          "district": "packages",
+          "category": "UI",
+          "form": "block",
+          "files": 28,
+          "bytes": 200307,
+          "sloc": 6260,
+          "floors": 6,
+          "introStep": 0.08
+        },
+        {
+          "id": "packages/source-control-bitbucket/server",
+          "name": "source-control-bitbucket/server",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 12,
+          "bytes": 193093,
+          "sloc": 6034,
+          "floors": 6,
+          "introStep": 0.16
+        },
+        {
+          "id": "packages/source-control-tanstack-source/server",
+          "name": "source-control-tanstack-source/server",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 22,
+          "bytes": 183686,
+          "sloc": 5740,
+          "floors": 6,
+          "introStep": 0.24
+        },
+        {
+          "id": "packages/client-runtime/relay",
+          "name": "client-runtime/relay",
+          "district": "packages",
+          "category": "UI",
+          "form": "block",
+          "files": 12,
+          "bytes": 156592,
+          "sloc": 4894,
+          "floors": 6,
+          "introStep": 0.32
+        },
+        {
+          "id": "packages/client-runtime/operations",
+          "name": "client-runtime/operations",
+          "district": "packages",
+          "category": "UI",
+          "form": "block",
+          "files": 7,
+          "bytes": 134837,
+          "sloc": 4214,
+          "floors": 6,
+          "introStep": 0.4
+        },
+        {
+          "id": "packages/client-runtime/authorization",
+          "name": "client-runtime/authorization",
+          "district": "packages",
+          "category": "UI",
+          "form": "block",
+          "files": 6,
+          "bytes": 114416,
+          "sloc": 3576,
+          "floors": 6,
+          "introStep": 0.48
+        },
+        {
+          "id": "packages/source-control-core/server",
+          "name": "source-control-core/server",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 17,
+          "bytes": 113787,
+          "sloc": 3556,
+          "floors": 6,
+          "introStep": 0.56
+        },
+        {
+          "id": "packages/contracts/settings.ts",
+          "name": "contracts/settings.ts",
+          "district": "packages",
+          "category": "DAT",
+          "form": "monolith",
+          "files": 1,
+          "bytes": 113293,
+          "sloc": 3540,
+          "floors": 6,
+          "introStep": 0.64
+        },
+        {
+          "id": "packages/issue-tracker-linear/server",
+          "name": "issue-tracker-linear/server",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 6,
+          "bytes": 108756,
+          "sloc": 3399,
+          "floors": 6,
+          "introStep": 0.72
+        },
+        {
+          "id": "packages/provider-fx/server",
+          "name": "provider-fx/server",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 11,
+          "bytes": 107805,
+          "sloc": 3369,
+          "floors": 6,
+          "introStep": 0
+        },
+        {
+          "id": "packages/contracts/rpc.ts",
+          "name": "contracts/rpc.ts",
+          "district": "packages",
+          "category": "DAT",
+          "form": "monolith",
+          "files": 1,
+          "bytes": 107257,
+          "sloc": 3352,
+          "floors": 6,
+          "introStep": 0.08
+        },
+        {
+          "id": "packages/source-control-cursor-origin/server",
+          "name": "source-control-cursor-origin/server",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 7,
+          "bytes": 94430,
+          "sloc": 2951,
+          "floors": 6,
+          "introStep": 0.16
+        },
+        {
+          "id": "packages/ssh/tunnel.ts",
+          "name": "ssh/tunnel.ts",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 1,
+          "bytes": 94048,
+          "sloc": 2939,
+          "floors": 6,
+          "introStep": 0.24
+        },
+        {
+          "id": "packages/shared/markdownChunks.ts",
+          "name": "shared/markdownChunks.ts",
+          "district": "packages",
+          "category": "DAT",
+          "form": "monolith",
+          "files": 1,
+          "bytes": 82084,
+          "sloc": 2565,
+          "floors": 6,
+          "introStep": 0.32
+        },
+        {
+          "id": "packages/client-runtime/voice-input",
+          "name": "client-runtime/voice-input",
+          "district": "packages",
+          "category": "UI",
+          "form": "block",
+          "files": 8,
+          "bytes": 82006,
+          "sloc": 2563,
+          "floors": 6,
+          "introStep": 0.4
+        },
+        {
+          "id": "packages/shared/paletteSearch.ts",
+          "name": "shared/paletteSearch.ts",
+          "district": "packages",
+          "category": "DAT",
+          "form": "monolith",
+          "files": 1,
+          "bytes": 80138,
+          "sloc": 2504,
+          "floors": 6,
+          "introStep": 0.48
+        },
+        {
+          "id": "packages/issue-tracker-jira/server",
+          "name": "issue-tracker-jira/server",
+          "district": "packages",
+          "category": "SYS",
+          "form": "block",
+          "files": 6,
+          "bytes": 79513,
+          "sloc": 2485,
+          "floors": 6,
+          "introStep": 0.56
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "label": "APPS",
+      "files": 7741,
+      "sloc": 5140194,
+      "category": "CFG",
+      "buildings": [
+        {
+          "id": "apps/mobile",
+          "name": "mobile",
+          "district": "apps",
+          "category": "UI",
+          "form": "block",
+          "files": 489,
+          "bytes": 50312441,
+          "sloc": 1572264,
+          "floors": 6,
+          "introStep": 0
+        },
+        {
+          "id": "apps/web/components",
+          "name": "web/components",
+          "district": "apps",
+          "category": "UI",
+          "form": "block",
+          "files": 1506,
+          "bytes": 27167589,
+          "sloc": 848987,
+          "floors": 6,
+          "introStep": 0.08
+        },
+        {
+          "id": "apps/server/orchestration-v2",
+          "name": "server/orchestration-v2",
+          "district": "apps",
+          "category": "SYS",
+          "form": "tower",
+          "files": 643,
+          "bytes": 17179374,
+          "sloc": 536855,
+          "floors": 6,
+          "introStep": 0.16
+        },
+        {
+          "id": "apps/web/i18n",
+          "name": "web/i18n",
+          "district": "apps",
+          "category": "UI",
+          "form": "block",
+          "files": 17,
+          "bytes": 10570893,
+          "sloc": 330340,
+          "floors": 6,
+          "introStep": 0.24
+        },
+        {
+          "id": "apps/mobile/i18n",
+          "name": "mobile/i18n",
+          "district": "apps",
+          "category": "UI",
+          "form": "block",
+          "files": 17,
+          "bytes": 6119881,
+          "sloc": 191246,
+          "floors": 6,
+          "introStep": 0.32
+        },
+        {
+          "id": "apps/mobile/features",
+          "name": "mobile/features",
+          "district": "apps",
+          "category": "UI",
+          "form": "block",
+          "files": 864,
+          "bytes": 6089624,
+          "sloc": 190301,
+          "floors": 6,
+          "introStep": 0.4
+        },
+        {
+          "id": "apps/mobile-nitro/features",
+          "name": "mobile-nitro/features",
+          "district": "apps",
+          "category": "UI",
+          "form": "block",
+          "files": 384,
+          "bytes": 3374007,
+          "sloc": 105438,
+          "floors": 6,
+          "introStep": 0.48
+        },
+        {
+          "id": "apps/server/provider",
+          "name": "server/provider",
+          "district": "apps",
+          "category": "SYS",
+          "form": "tower",
+          "files": 170,
+          "bytes": 2881940,
+          "sloc": 90061,
+          "floors": 6,
+          "introStep": 0.56
+        },
+        {
+          "id": "apps/mobile-nitro/assets",
+          "name": "mobile-nitro/assets",
+          "district": "apps",
+          "category": "UI",
+          "form": "block",
+          "files": 5,
+          "bytes": 2764362,
+          "sloc": 86386,
+          "floors": 6,
+          "introStep": 0.64
+        },
+        {
+          "id": "apps/web/terminal",
+          "name": "web/terminal",
+          "district": "apps",
+          "category": "UI",
+          "form": "block",
+          "files": 15,
+          "bytes": 2182525,
+          "sloc": 68204,
+          "floors": 6,
+          "introStep": 0.72
+        },
+        {
+          "id": "apps/mobile-nitro",
+          "name": "mobile-nitro",
+          "district": "apps",
+          "category": "UI",
+          "form": "block",
+          "files": 293,
+          "bytes": 1852192,
+          "sloc": 57881,
+          "floors": 6,
+          "introStep": 0
+        },
+        {
+          "id": "apps/server/mcp",
+          "name": "server/mcp",
+          "district": "apps",
+          "category": "SYS",
+          "form": "tower",
+          "files": 105,
+          "bytes": 1796844,
+          "sloc": 56151,
+          "floors": 6,
+          "introStep": 0.08
+        },
+        {
+          "id": "apps/marketing",
+          "name": "marketing",
+          "district": "apps",
+          "category": "UI",
+          "form": "block",
+          "files": 65,
+          "bytes": 1767822,
+          "sloc": 55244,
+          "floors": 6,
+          "introStep": 0.16
+        },
+        {
+          "id": "apps/web",
+          "name": "web",
+          "district": "apps",
+          "category": "UI",
+          "form": "block",
+          "files": 26,
+          "bytes": 1616154,
+          "sloc": 50505,
+          "floors": 6,
+          "introStep": 0.24
+        },
+        {
+          "id": "apps/server/vcs",
+          "name": "server/vcs",
+          "district": "apps",
+          "category": "SYS",
+          "form": "tower",
+          "files": 28,
+          "bytes": 1412620,
+          "sloc": 44144,
+          "floors": 6,
+          "introStep": 0.32
+        },
+        {
+          "id": "apps/server",
+          "name": "server",
+          "district": "apps",
+          "category": "SYS",
+          "form": "tower",
+          "files": 52,
+          "bytes": 1388087,
+          "sloc": 43378,
+          "floors": 6,
+          "introStep": 0.4
+        },
+        {
+          "id": "apps/desktop/preview",
+          "name": "desktop/preview",
+          "district": "apps",
+          "category": "UI",
+          "form": "block",
+          "files": 65,
+          "bytes": 930218,
+          "sloc": 29069,
+          "floors": 6,
+          "introStep": 0.48
+        },
+        {
+          "id": "apps/mobile/state",
+          "name": "mobile/state",
+          "district": "apps",
+          "category": "UI",
+          "form": "block",
+          "files": 138,
+          "bytes": 901242,
+          "sloc": 28164,
+          "floors": 6,
+          "introStep": 0.56
+        },
+        {
+          "id": "apps/server/cloud",
+          "name": "server/cloud",
+          "district": "apps",
+          "category": "SYS",
+          "form": "tower",
+          "files": 54,
+          "bytes": 780724,
+          "sloc": 24398,
+          "floors": 6,
+          "introStep": 0.64
+        },
+        {
+          "id": "apps/server/peer",
+          "name": "server/peer",
+          "district": "apps",
+          "category": "SYS",
+          "form": "tower",
+          "files": 29,
+          "bytes": 778415,
+          "sloc": 24325,
+          "floors": 6,
+          "introStep": 0.72
+        },
+        {
+          "id": "apps/server/preview",
+          "name": "server/preview",
+          "district": "apps",
+          "category": "SYS",
+          "form": "tower",
+          "files": 26,
+          "bytes": 728750,
+          "sloc": 22773,
+          "floors": 6,
+          "introStep": 0
+        },
+        {
+          "id": "apps/server/cli",
+          "name": "server/cli",
+          "district": "apps",
+          "category": "SYS",
+          "form": "tower",
+          "files": 61,
+          "bytes": 722740,
+          "sloc": 22586,
+          "floors": 6,
+          "introStep": 0.08
+        },
+        {
+          "id": "apps/web/lib",
+          "name": "web/lib",
+          "district": "apps",
+          "category": "UI",
+          "form": "block",
+          "files": 141,
+          "bytes": 666094,
+          "sloc": 20815,
+          "floors": 6,
+          "introStep": 0.16
+        },
+        {
+          "id": "apps/mobile/lib",
+          "name": "mobile/lib",
+          "district": "apps",
+          "category": "UI",
+          "form": "block",
+          "files": 187,
+          "bytes": 661476,
+          "sloc": 20671,
+          "floors": 6,
+          "introStep": 0.24
+        },
+        {
+          "id": "apps/server/workflows",
+          "name": "server/workflows",
+          "district": "apps",
+          "category": "SYS",
+          "form": "tower",
+          "files": 21,
+          "bytes": 656142,
+          "sloc": 20504,
+          "floors": 6,
+          "introStep": 0.32
+        },
+        {
+          "id": "apps/server/project",
+          "name": "server/project",
+          "district": "apps",
+          "category": "SYS",
+          "form": "tower",
+          "files": 31,
+          "bytes": 638340,
+          "sloc": 19948,
+          "floors": 6,
+          "introStep": 0.4
+        },
+        {
+          "id": "apps/server/device",
+          "name": "server/device",
+          "district": "apps",
+          "category": "SYS",
+          "form": "tower",
+          "files": 38,
+          "bytes": 630277,
+          "sloc": 19696,
+          "floors": 6,
+          "introStep": 0.48
+        },
+        {
+          "id": "apps/desktop",
+          "name": "desktop",
+          "district": "apps",
+          "category": "UI",
+          "form": "block",
+          "files": 30,
+          "bytes": 588386,
+          "sloc": 18387,
+          "floors": 6,
+          "introStep": 0.56
+        },
+        {
+          "id": "apps/server/speech",
+          "name": "server/speech",
+          "district": "apps",
+          "category": "SYS",
+          "form": "tower",
+          "files": 41,
+          "bytes": 570948,
+          "sloc": 17842,
+          "floors": 6,
+          "introStep": 0.64
+        },
+        {
+          "id": "apps/mobile/components",
+          "name": "mobile/components",
+          "district": "apps",
+          "category": "UI",
+          "form": "block",
+          "files": 186,
+          "bytes": 540394,
+          "sloc": 16887,
+          "floors": 6,
+          "introStep": 0.72
+        },
+        {
+          "id": "apps/server/persistence",
+          "name": "server/persistence",
+          "district": "apps",
+          "category": "SYS",
+          "form": "tower",
+          "files": 192,
+          "bytes": 526387,
+          "sloc": 16450,
+          "floors": 6,
+          "introStep": 0
+        },
+        {
+          "id": "apps/server/workspace",
+          "name": "server/workspace",
+          "district": "apps",
+          "category": "SYS",
+          "form": "tower",
+          "files": 23,
+          "bytes": 506153,
+          "sloc": 15817,
+          "floors": 6,
+          "introStep": 0.08
+        },
+        {
+          "id": "apps/server/git",
+          "name": "server/git",
+          "district": "apps",
+          "category": "SYS",
+          "form": "tower",
+          "files": 11,
+          "bytes": 492522,
+          "sloc": 15391,
+          "floors": 6,
+          "introStep": 0.16
+        },
+        {
+          "id": "apps/server/pullRequest",
+          "name": "server/pullRequest",
+          "district": "apps",
+          "category": "SYS",
+          "form": "tower",
+          "files": 23,
+          "bytes": 491390,
+          "sloc": 15356,
+          "floors": 6,
+          "introStep": 0.24
+        },
+        {
+          "id": "apps/server/auth",
+          "name": "server/auth",
+          "district": "apps",
+          "category": "SYS",
+          "form": "tower",
+          "files": 28,
+          "bytes": 462545,
+          "sloc": 14455,
+          "floors": 6,
+          "introStep": 0.32
+        },
+        {
+          "id": "apps/server/usage",
+          "name": "server/usage",
+          "district": "apps",
+          "category": "SYS",
+          "form": "tower",
+          "files": 19,
+          "bytes": 442503,
+          "sloc": 13828,
+          "floors": 6,
+          "introStep": 0.4
+        }
+      ]
+    },
+    {
+      "id": "scripts",
+      "label": "SCRIPTS",
+      "files": 551,
+      "sloc": 119581,
+      "category": "INF",
+      "buildings": [
+        {
+          "id": "scripts/scenarios",
+          "name": "scenarios",
+          "district": "scripts",
+          "category": "INF",
+          "form": "spire",
+          "files": 400,
+          "bytes": 1184772,
+          "sloc": 37024,
+          "floors": 6,
+          "introStep": 0
+        },
+        {
+          "id": "scripts/fixtures",
+          "name": "fixtures",
+          "district": "scripts",
+          "category": "INF",
+          "form": "spire",
+          "files": 3,
+          "bytes": 868102,
+          "sloc": 27128,
+          "floors": 6,
+          "introStep": 0.08
+        },
+        {
+          "id": "scripts/metrics",
+          "name": "metrics",
+          "district": "scripts",
+          "category": "INF",
+          "form": "spire",
+          "files": 19,
+          "bytes": 455848,
+          "sloc": 14245,
+          "floors": 6,
+          "introStep": 0.16
+        },
+        {
+          "id": "scripts/build-desktop-artifact",
+          "name": "build-desktop-artifact",
+          "district": "scripts",
+          "category": "INF",
+          "form": "spire",
+          "files": 1,
+          "bytes": 163574,
+          "sloc": 5112,
+          "floors": 6,
+          "introStep": 0.24
+        },
+        {
+          "id": "scripts/lib",
+          "name": "lib",
+          "district": "scripts",
+          "category": "INF",
+          "form": "spire",
+          "files": 35,
+          "bytes": 160393,
+          "sloc": 5012,
+          "floors": 6,
+          "introStep": 0.32
+        },
+        {
+          "id": "scripts/mobile-behavior",
+          "name": "mobile-behavior",
+          "district": "scripts",
+          "category": "INF",
+          "form": "spire",
+          "files": 13,
+          "bytes": 126435,
+          "sloc": 3951,
+          "floors": 6,
+          "introStep": 0.4
+        },
+        {
+          "id": "scripts/mobile-native-client",
+          "name": "mobile-native-client",
+          "district": "scripts",
+          "category": "INF",
+          "form": "spire",
+          "files": 1,
+          "bytes": 65111,
+          "sloc": 2035,
+          "floors": 5,
+          "introStep": 0.48
+        },
+        {
+          "id": "scripts/mobile-e2e",
+          "name": "mobile-e2e",
+          "district": "scripts",
+          "category": "INF",
+          "form": "spire",
+          "files": 9,
+          "bytes": 58660,
+          "sloc": 1833,
+          "floors": 5,
+          "introStep": 0.56
+        },
+        {
+          "id": "scripts/mobile-showcase",
+          "name": "mobile-showcase",
+          "district": "scripts",
+          "category": "INF",
+          "form": "spire",
+          "files": 1,
+          "bytes": 57100,
+          "sloc": 1784,
+          "floors": 5,
+          "introStep": 0.64
+        },
+        {
+          "id": "scripts/build-desktop-artifact.test",
+          "name": "build-desktop-artifact.test",
+          "district": "scripts",
+          "category": "INF",
+          "form": "spire",
+          "files": 1,
+          "bytes": 43111,
+          "sloc": 1347,
+          "floors": 5,
+          "introStep": 0.72
+        },
+        {
+          "id": "scripts/mobile-audit",
+          "name": "mobile-audit",
+          "district": "scripts",
+          "category": "INF",
+          "form": "spire",
+          "files": 3,
+          "bytes": 40730,
+          "sloc": 1273,
+          "floors": 5,
+          "introStep": 0
+        },
+        {
+          "id": "scripts/dev-runner",
+          "name": "dev-runner",
+          "district": "scripts",
+          "category": "INF",
+          "form": "spire",
+          "files": 1,
+          "bytes": 40540,
+          "sloc": 1267,
+          "floors": 5,
+          "introStep": 0.08
+        }
+      ]
+    },
+    {
+      "id": "infra",
+      "label": "INFRA",
+      "files": 217,
+      "sloc": 47851,
+      "category": "INF",
+      "buildings": [
+        {
+          "id": "infra/relay",
+          "name": "relay",
+          "district": "infra",
+          "category": "INF",
+          "form": "spire",
+          "files": 154,
+          "bytes": 1307354,
+          "sloc": 40855,
+          "floors": 6,
+          "introStep": 0
+        },
+        {
+          "id": "infra/task-cache",
+          "name": "task-cache",
+          "district": "infra",
+          "category": "INF",
+          "form": "spire",
+          "files": 63,
+          "bytes": 223870,
+          "sloc": 6996,
+          "floors": 6,
+          "introStep": 0.08
+        }
+      ]
+    },
+    {
+      "id": "docs",
+      "label": "DOCS",
+      "files": 93,
+      "sloc": 35586,
+      "category": "UI",
+      "buildings": [
+        {
+          "id": "docs/internals",
+          "name": "internals",
+          "district": "docs",
+          "category": "UI",
+          "form": "pavilion",
+          "files": 21,
+          "bytes": 589036,
+          "sloc": 18407,
+          "floors": 6,
+          "introStep": 0
+        },
+        {
+          "id": "docs/user",
+          "name": "user",
+          "district": "docs",
+          "category": "UI",
+          "form": "pavilion",
+          "files": 65,
+          "bytes": 512297,
+          "sloc": 16009,
+          "floors": 6,
+          "introStep": 0.08
+        },
+        {
+          "id": "docs/operations",
+          "name": "operations",
+          "district": "docs",
+          "category": "UI",
+          "form": "pavilion",
+          "files": 6,
+          "bytes": 32530,
+          "sloc": 1017,
+          "floors": 4,
+          "introStep": 0.16
+        },
+        {
+          "id": "docs/README",
+          "name": "README",
+          "district": "docs",
+          "category": "UI",
+          "form": "pavilion",
+          "files": 1,
+          "bytes": 4893,
+          "sloc": 153,
+          "floors": 2,
+          "introStep": 0.24
+        }
+      ]
+    },
+    {
+      "id": "oxlint-plugin-t3code",
+      "label": "OXLINT-PLUGIN-T3CODE",
+      "files": 83,
+      "sloc": 9275,
+      "category": "SYS",
+      "buildings": [
+        {
+          "id": "oxlint-plugin-t3code/rules",
+          "name": "rules",
+          "district": "oxlint-plugin-t3code",
+          "category": "SYS",
+          "form": "spire",
+          "files": 76,
+          "bytes": 241453,
+          "sloc": 7545,
+          "floors": 6,
+          "introStep": 0
+        },
+        {
+          "id": "oxlint-plugin-t3code/legacy-mock-soup-allowlist",
+          "name": "legacy-mock-soup-allowlist",
+          "district": "oxlint-plugin-t3code",
+          "category": "SYS",
+          "form": "spire",
+          "files": 1,
+          "bytes": 38189,
+          "sloc": 1193,
+          "floors": 4,
+          "introStep": 0.08
+        },
+        {
+          "id": "oxlint-plugin-t3code/test",
+          "name": "test",
+          "district": "oxlint-plugin-t3code",
+          "category": "SYS",
+          "form": "spire",
+          "files": 1,
+          "bytes": 6096,
+          "sloc": 191,
+          "floors": 2,
+          "introStep": 0.16
+        },
+        {
+          "id": "oxlint-plugin-t3code/index",
+          "name": "index",
+          "district": "oxlint-plugin-t3code",
+          "category": "SYS",
+          "form": "spire",
+          "files": 1,
+          "bytes": 5267,
+          "sloc": 165,
+          "floors": 2,
+          "introStep": 0.24
+        },
+        {
+          "id": "oxlint-plugin-t3code/effectImports",
+          "name": "effectImports",
+          "district": "oxlint-plugin-t3code",
+          "category": "SYS",
+          "form": "spire",
+          "files": 1,
+          "bytes": 3307,
+          "sloc": 103,
+          "floors": 2,
+          "introStep": 0.32
+        },
+        {
+          "id": "oxlint-plugin-t3code/utils",
+          "name": "utils",
+          "district": "oxlint-plugin-t3code",
+          "category": "SYS",
+          "form": "spire",
+          "files": 1,
+          "bytes": 1912,
+          "sloc": 60,
+          "floors": 1,
+          "introStep": 0.4
+        },
+        {
+          "id": "oxlint-plugin-t3code/package",
+          "name": "package",
+          "district": "oxlint-plugin-t3code",
+          "category": "SYS",
+          "form": "spire",
+          "files": 1,
+          "bytes": 381,
+          "sloc": 40,
+          "floors": 1,
+          "introStep": 0.48
+        },
+        {
+          "id": "oxlint-plugin-t3code/tsconfig",
+          "name": "tsconfig",
+          "district": "oxlint-plugin-t3code",
+          "category": "SYS",
+          "form": "spire",
+          "files": 1,
+          "bytes": 184,
+          "sloc": 40,
+          "floors": 1,
+          "introStep": 0.56
+        }
+      ]
+    },
+    {
+      "id": "native",
+      "label": "NATIVE",
+      "files": 70,
+      "sloc": 25575,
+      "category": "SYS",
+      "buildings": [
+        {
+          "id": "native/libghostty-vt",
+          "name": "libghostty-vt",
+          "district": "native",
+          "category": "SYS",
+          "form": "block",
+          "files": 38,
+          "bytes": 553337,
+          "sloc": 17292,
+          "floors": 6,
+          "introStep": 0
+        },
+        {
+          "id": "native/hyprland-snap-shot",
+          "name": "hyprland-snap-shot",
+          "district": "native",
+          "category": "SYS",
+          "form": "block",
+          "files": 10,
+          "bytes": 100265,
+          "sloc": 3133,
+          "floors": 6,
+          "introStep": 0.08
+        },
+        {
+          "id": "native/kde-snap-shot",
+          "name": "kde-snap-shot",
+          "district": "native",
+          "category": "SYS",
+          "form": "block",
+          "files": 13,
+          "bytes": 78150,
+          "sloc": 2442,
+          "floors": 5,
+          "introStep": 0.16
+        },
+        {
+          "id": "native/resource-monitor",
+          "name": "resource-monitor",
+          "district": "native",
+          "category": "SYS",
+          "form": "block",
+          "files": 5,
+          "bytes": 76825,
+          "sloc": 2401,
+          "floors": 5,
+          "introStep": 0.24
+        },
+        {
+          "id": "native/apple-speech",
+          "name": "apple-speech",
+          "district": "native",
+          "category": "SYS",
+          "form": "block",
+          "files": 2,
+          "bytes": 5181,
+          "sloc": 162,
+          "floors": 2,
+          "introStep": 0.32
+        },
+        {
+          "id": "native/browser-secret",
+          "name": "browser-secret",
+          "district": "native",
+          "category": "SYS",
+          "form": "block",
+          "files": 2,
+          "bytes": 4657,
+          "sloc": 146,
+          "floors": 2,
+          "introStep": 0.4
+        }
+      ]
+    },
+    {
+      "id": "evals",
+      "label": "EVALS",
+      "files": 65,
+      "sloc": 57593,
+      "category": "DAT",
+      "buildings": [
+        {
+          "id": "evals/mcp-tool-use",
+          "name": "mcp-tool-use",
+          "district": "evals",
+          "category": "DAT",
+          "form": "spire",
+          "files": 33,
+          "bytes": 1721105,
+          "sloc": 53785,
+          "floors": 6,
+          "introStep": 0
+        },
+        {
+          "id": "evals/workflow-authoring",
+          "name": "workflow-authoring",
+          "district": "evals",
+          "category": "DAT",
+          "form": "spire",
+          "files": 11,
+          "bytes": 34944,
+          "sloc": 1092,
+          "floors": 4,
+          "introStep": 0.08
+        },
+        {
+          "id": "evals/test-signal",
+          "name": "test-signal",
+          "district": "evals",
+          "category": "DAT",
+          "form": "spire",
+          "files": 5,
+          "bytes": 29530,
+          "sloc": 923,
+          "floors": 4,
+          "introStep": 0.16
+        },
+        {
+          "id": "evals/thread-titles",
+          "name": "thread-titles",
+          "district": "evals",
+          "category": "DAT",
+          "form": "spire",
+          "files": 3,
+          "bytes": 20827,
+          "sloc": 651,
+          "floors": 4,
+          "introStep": 0.24
+        },
+        {
+          "id": "evals/pr-content",
+          "name": "pr-content",
+          "district": "evals",
+          "category": "DAT",
+          "form": "spire",
+          "files": 4,
+          "bytes": 17325,
+          "sloc": 541,
+          "floors": 3,
+          "introStep": 0.32
+        },
+        {
+          "id": "evals/voice-cleanup",
+          "name": "voice-cleanup",
+          "district": "evals",
+          "category": "DAT",
+          "form": "spire",
+          "files": 4,
+          "bytes": 10435,
+          "sloc": 326,
+          "floors": 3,
+          "introStep": 0.4
+        },
+        {
+          "id": "evals/README",
+          "name": "README",
+          "district": "evals",
+          "category": "DAT",
+          "form": "spire",
+          "files": 1,
+          "bytes": 4526,
+          "sloc": 141,
+          "floors": 2,
+          "introStep": 0.48
+        },
+        {
+          "id": "evals/shared",
+          "name": "shared",
+          "district": "evals",
+          "category": "DAT",
+          "form": "spire",
+          "files": 1,
+          "bytes": 2950,
+          "sloc": 92,
+          "floors": 2,
+          "introStep": 0.56
+        }
+      ]
+    },
+    {
+      "id": "patches",
+      "label": "PATCHES",
+      "files": 47,
+      "sloc": 586583,
+      "category": "CFG",
+      "buildings": [
+        {
+          "id": "patches/@cursor__sdk@1.5.5.pat",
+          "name": "@cursor__sdk@1.5.5.pat",
+          "district": "patches",
+          "category": "CFG",
+          "form": "pavilion",
+          "files": 1,
+          "bytes": 17976752,
+          "sloc": 561774,
+          "floors": 6,
+          "introStep": 0
+        },
+        {
+          "id": "patches/effect@4.2.0.patch",
+          "name": "effect@4.2.0.patch",
+          "district": "patches",
+          "category": "CFG",
+          "form": "pavilion",
+          "files": 1,
+          "bytes": 165354,
+          "sloc": 5167,
+          "floors": 6,
+          "introStep": 0.08
+        },
+        {
+          "id": "patches/nitro-ui-renderer@0.4.",
+          "name": "nitro-ui-renderer@0.4.",
+          "district": "patches",
+          "category": "CFG",
+          "form": "pavilion",
+          "files": 1,
+          "bytes": 129457,
+          "sloc": 4046,
+          "floors": 6,
+          "introStep": 0.16
+        },
+        {
+          "id": "patches/nitro-ui-navigation@0.",
+          "name": "nitro-ui-navigation@0.",
+          "district": "patches",
+          "category": "CFG",
+          "form": "pavilion",
+          "files": 1,
+          "bytes": 116889,
+          "sloc": 3653,
+          "floors": 6,
+          "introStep": 0.24
+        },
+        {
+          "id": "patches/react-native-keyboard-",
+          "name": "react-native-keyboard-",
+          "district": "patches",
+          "category": "CFG",
+          "form": "pavilion",
+          "files": 1,
+          "bytes": 62473,
+          "sloc": 1952,
+          "floors": 5,
+          "introStep": 0.32
+        },
+        {
+          "id": "patches/@react-native-menu__me",
+          "name": "@react-native-menu__me",
+          "district": "patches",
+          "category": "CFG",
+          "form": "pavilion",
+          "files": 1,
+          "bytes": 28304,
+          "sloc": 885,
+          "floors": 4,
+          "introStep": 0.4
+        },
+        {
+          "id": "patches/react-native-image-vie",
+          "name": "react-native-image-vie",
+          "district": "patches",
+          "category": "CFG",
+          "form": "pavilion",
+          "files": 1,
+          "bytes": 25652,
+          "sloc": 802,
+          "floors": 4,
+          "introStep": 0.48
+        },
+        {
+          "id": "patches/@ff-labs__fff-node@0.1",
+          "name": "@ff-labs__fff-node@0.1",
+          "district": "patches",
+          "category": "CFG",
+          "form": "pavilion",
+          "files": 1,
+          "bytes": 24590,
+          "sloc": 768,
+          "floors": 4,
+          "introStep": 0.56
+        }
+      ]
+    },
+    {
+      "id": "assets",
+      "label": "ASSETS",
+      "files": 43,
+      "sloc": 580145,
+      "category": "UI",
+      "buildings": [
+        {
+          "id": "assets/dev",
+          "name": "dev",
+          "district": "assets",
+          "category": "UI",
+          "form": "pavilion",
+          "files": 14,
+          "bytes": 9692637,
+          "sloc": 302895,
+          "floors": 6,
+          "introStep": 0
+        },
+        {
+          "id": "assets/nightly",
+          "name": "nightly",
+          "district": "assets",
+          "category": "UI",
+          "form": "pavilion",
+          "files": 15,
+          "bytes": 6728499,
+          "sloc": 210266,
+          "floors": 6,
+          "introStep": 0.08
+        },
+        {
+          "id": "assets/prod",
+          "name": "prod",
+          "district": "assets",
+          "category": "UI",
+          "form": "pavilion",
+          "files": 13,
+          "bytes": 2139788,
+          "sloc": 66868,
+          "floors": 6,
+          "introStep": 0.16
+        },
+        {
+          "id": "assets/README",
+          "name": "README",
+          "district": "assets",
+          "category": "UI",
+          "form": "pavilion",
+          "files": 1,
+          "bytes": 3702,
+          "sloc": 116,
+          "floors": 2,
+          "introStep": 0.24
+        }
+      ]
+    },
+    {
+      "id": "packaging",
+      "label": "PACKAGING",
+      "files": 5,
+      "sloc": 363,
+      "category": "INF",
+      "buildings": [
+        {
+          "id": "packaging/aur",
+          "name": "aur",
+          "district": "packaging",
+          "category": "INF",
+          "form": "spire",
+          "files": 5,
+          "bytes": 11613,
+          "sloc": 363,
+          "floors": 3,
+          "introStep": 0
+        }
+      ]
+    },
+    {
+      "id": ".github",
+      "label": ".GITHUB",
+      "files": 65,
+      "sloc": 23563,
+      "category": "INF",
+      "buildings": [
+        {
+          "id": ".github/workflows",
+          "name": "workflows",
+          "district": ".github",
+          "category": "INF",
+          "form": "spire",
+          "files": 30,
+          "bytes": 389376,
+          "sloc": 12168,
+          "floors": 6,
+          "introStep": 0
+        },
+        {
+          "id": ".github/scripts",
+          "name": "scripts",
+          "district": ".github",
+          "category": "INF",
+          "form": "spire",
+          "files": 20,
+          "bytes": 175370,
+          "sloc": 5480,
+          "floors": 6,
+          "introStep": 0.08
+        },
+        {
+          "id": ".github/readme",
+          "name": "readme",
+          "district": ".github",
+          "category": "INF",
+          "form": "spire",
+          "files": 1,
+          "bytes": 145746,
+          "sloc": 4555,
+          "floors": 6,
+          "introStep": 0.16
+        },
+        {
+          "id": ".github/actions",
+          "name": "actions",
+          "district": ".github",
+          "category": "INF",
+          "form": "spire",
+          "files": 6,
+          "bytes": 24518,
+          "sloc": 766,
+          "floors": 4,
+          "introStep": 0.24
+        },
+        {
+          "id": ".github/triage",
+          "name": "triage",
+          "district": ".github",
+          "category": "INF",
+          "form": "spire",
+          "files": 1,
+          "bytes": 8722,
+          "sloc": 273,
+          "floors": 3,
+          "introStep": 0.32
+        },
+        {
+          "id": ".github/ISSUE_TEMPLATE",
+          "name": "ISSUE_TEMPLATE",
+          "district": ".github",
+          "category": "INF",
+          "form": "spire",
+          "files": 3,
+          "bytes": 5808,
+          "sloc": 182,
+          "floors": 2,
+          "introStep": 0.4
+        },
+        {
+          "id": ".github/VOUCHED",
+          "name": "VOUCHED",
+          "district": ".github",
+          "category": "INF",
+          "form": "spire",
+          "files": 1,
+          "bytes": 2113,
+          "sloc": 66,
+          "floors": 1,
+          "introStep": 0.48
+        },
+        {
+          "id": ".github/pull_request_template",
+          "name": "pull_request_template",
+          "district": ".github",
+          "category": "INF",
+          "form": "spire",
+          "files": 1,
+          "bytes": 1626,
+          "sloc": 51,
+          "floors": 1,
+          "introStep": 0.56
+        }
+      ]
+    },
+    {
+      "id": "root",
+      "label": "ROOT",
+      "files": 80,
+      "sloc": 53601,
+      "category": "CFG",
+      "buildings": [
+        {
+          "id": "root/pnpm-lock.yaml",
+          "name": "pnpm-lock.yaml",
+          "district": "root",
+          "category": "CFG",
+          "form": "pavilion",
+          "files": 1,
+          "bytes": 1085989,
+          "sloc": 33937,
+          "floors": 6,
+          "introStep": 0
+        },
+        {
+          "id": "root/story.html",
+          "name": "story.html",
+          "district": "root",
+          "category": "CFG",
+          "form": "pavilion",
+          "files": 3,
+          "bytes": 95409,
+          "sloc": 2982,
+          "floors": 6,
+          "introStep": 0.08
+        },
+        {
+          "id": "root/SKILL.md",
+          "name": "SKILL.md",
+          "district": "root",
+          "category": "CFG",
+          "form": "pavilion",
+          "files": 6,
+          "bytes": 93908,
+          "sloc": 2935,
+          "floors": 6,
+          "introStep": 0.16
+        },
+        {
+          "id": "root/inter.woff2",
+          "name": "inter.woff2",
+          "district": "root",
+          "category": "CFG",
+          "form": "pavilion",
+          "files": 1,
+          "bytes": 48256,
+          "sloc": 1508,
+          "floors": 5,
+          "introStep": 0.24
+        },
+        {
+          "id": "root/jbmono.woff2",
+          "name": "jbmono.woff2",
+          "district": "root",
+          "category": "CFG",
+          "form": "pavilion",
+          "files": 1,
+          "bytes": 40404,
+          "sloc": 1263,
+          "floors": 5,
+          "introStep": 0.32
+        },
+        {
+          "id": "root/vite.config.ts",
+          "name": "vite.config.ts",
+          "district": "root",
+          "category": "CFG",
+          "form": "pavilion",
+          "files": 1,
+          "bytes": 37205,
+          "sloc": 1163,
+          "floors": 4,
+          "introStep": 0.4
+        },
+        {
+          "id": "root/serve.mjs",
+          "name": "serve.mjs",
+          "district": "root",
+          "category": "CFG",
+          "form": "pavilion",
+          "files": 2,
+          "bytes": 28402,
+          "sloc": 888,
+          "floors": 4,
+          "introStep": 0.48
+        },
+        {
+          "id": "root/third-party-licenses.c",
+          "name": "third-party-licenses.c",
+          "district": "root",
+          "category": "CFG",
+          "form": "pavilion",
+          "files": 1,
+          "bytes": 24157,
+          "sloc": 755,
+          "floors": 4,
+          "introStep": 0.56
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "apps/desktop/preview",
+      "to": "packages/client-runtime/state",
+      "kind": "viaduct",
+      "dep": "@t3tools/client-runtime"
+    },
+    {
+      "from": "apps/desktop/preview",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "apps/desktop/preview",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "apps/desktop/preview",
+      "to": "packages/ssh/tunnel.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/ssh"
+    },
+    {
+      "from": "apps/mobile-nitro/features",
+      "to": "packages/client-runtime/state",
+      "kind": "viaduct",
+      "dep": "@t3tools/client-runtime"
+    },
+    {
+      "from": "apps/mobile-nitro/features",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "apps/mobile-nitro/features",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/issue-tracker-jira/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/issue-tracker-jira"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/issue-tracker-linear",
+      "kind": "viaduct",
+      "dep": "@t3tools/issue-tracker-linear"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/provider-acp/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-acp"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/provider-acp-registry/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-acp-registry"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/provider-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-core"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/provider-cursor/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-cursor"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/provider-fx/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-fx"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/provider-muse/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-muse"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/provider-opencode/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-opencode"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/provider-pi/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-pi"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/source-control-azure-devops/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/source-control-azure-devops"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/source-control-bitbucket/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/source-control-bitbucket"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/source-control-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/source-control-core"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/source-control-cursor-origin/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/source-control-cursor-origin"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/source-control-forgejo/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/source-control-forgejo"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/source-control-gitcafe/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/source-control-gitcafe"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/source-control-github",
+      "kind": "viaduct",
+      "dep": "@t3tools/source-control-github"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/source-control-gitlab/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/source-control-gitlab"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/source-control-tanstack-source/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/source-control-tanstack-source"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "conduit",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "conduit",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/ssh/tunnel.ts",
+      "kind": "conduit",
+      "dep": "@t3tools/ssh"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "apps/web/components",
+      "kind": "conduit",
+      "dep": "@t3tools/web"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/effect-acp/_generated",
+      "kind": "conduit",
+      "dep": "effect-acp"
+    },
+    {
+      "from": "apps/server/orchestration-v2",
+      "to": "packages/effect-codex-app-server/_generated",
+      "kind": "conduit",
+      "dep": "effect-codex-app-server"
+    },
+    {
+      "from": "apps/web/components",
+      "to": "packages/client-runtime/state",
+      "kind": "viaduct",
+      "dep": "@t3tools/client-runtime"
+    },
+    {
+      "from": "apps/web/components",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "apps/web/components",
+      "to": "packages/provider-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-core"
+    },
+    {
+      "from": "apps/web/components",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "apps/marketing",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "apps/mobile",
+      "to": "packages/client-runtime/state",
+      "kind": "viaduct",
+      "dep": "@t3tools/client-runtime"
+    },
+    {
+      "from": "apps/mobile",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "apps/mobile",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "evals/mcp-tool-use",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "evals/mcp-tool-use",
+      "to": "packages/provider-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-core"
+    },
+    {
+      "from": "evals/mcp-tool-use",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "infra/relay",
+      "to": "packages/client-runtime/state",
+      "kind": "viaduct",
+      "dep": "@t3tools/client-runtime"
+    },
+    {
+      "from": "infra/relay",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "infra/relay",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "packages/client-runtime/state",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/client-runtime/state",
+      "to": "packages/issue-tracker-linear",
+      "kind": "viaduct",
+      "dep": "@t3tools/issue-tracker-linear"
+    },
+    {
+      "from": "packages/client-runtime/state",
+      "to": "packages/provider-acp-registry/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-acp-registry"
+    },
+    {
+      "from": "packages/client-runtime/state",
+      "to": "packages/provider-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-core"
+    },
+    {
+      "from": "packages/client-runtime/state",
+      "to": "packages/provider-cursor/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-cursor"
+    },
+    {
+      "from": "packages/client-runtime/state",
+      "to": "packages/provider-fx/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-fx"
+    },
+    {
+      "from": "packages/client-runtime/state",
+      "to": "packages/provider-muse/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-muse"
+    },
+    {
+      "from": "packages/client-runtime/state",
+      "to": "packages/provider-opencode/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-opencode"
+    },
+    {
+      "from": "packages/client-runtime/state",
+      "to": "packages/provider-pi/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-pi"
+    },
+    {
+      "from": "packages/client-runtime/state",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "packages/client-runtime/state",
+      "to": "packages/source-control-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/source-control-core"
+    },
+    {
+      "from": "packages/issue-tracker-jira/server",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/issue-tracker-jira/server",
+      "to": "packages/source-control-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/source-control-core"
+    },
+    {
+      "from": "packages/provider-cursor/server",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/provider-cursor/server",
+      "to": "packages/provider-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-core"
+    },
+    {
+      "from": "packages/provider-cursor/server",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "packages/provider-acp-registry/server",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/provider-acp-registry/server",
+      "to": "packages/provider-acp/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-acp"
+    },
+    {
+      "from": "packages/provider-acp-registry/server",
+      "to": "packages/provider-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-core"
+    },
+    {
+      "from": "packages/provider-acp-registry/server",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "packages/provider-acp-registry/server",
+      "to": "packages/effect-acp/_generated",
+      "kind": "conduit",
+      "dep": "effect-acp"
+    },
+    {
+      "from": "packages/provider-acp/server",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/provider-acp/server",
+      "to": "packages/provider-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-core"
+    },
+    {
+      "from": "packages/provider-acp/server",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "packages/provider-acp/server",
+      "to": "packages/effect-acp/_generated",
+      "kind": "conduit",
+      "dep": "effect-acp"
+    },
+    {
+      "from": "packages/provider-core/server",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/provider-core/server",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "packages/issue-tracker-linear",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/issue-tracker-linear",
+      "to": "packages/source-control-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/source-control-core"
+    },
+    {
+      "from": "packages/provider-fx/server",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/provider-fx/server",
+      "to": "packages/provider-acp/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-acp"
+    },
+    {
+      "from": "packages/provider-fx/server",
+      "to": "packages/provider-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-core"
+    },
+    {
+      "from": "packages/provider-fx/server",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "packages/provider-fx/server",
+      "to": "packages/effect-acp/_generated",
+      "kind": "conduit",
+      "dep": "effect-acp"
+    },
+    {
+      "from": "packages/provider-muse/server",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/provider-muse/server",
+      "to": "packages/provider-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-core"
+    },
+    {
+      "from": "packages/provider-muse/server",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "packages/provider-pi/server",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/provider-pi/server",
+      "to": "packages/provider-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-core"
+    },
+    {
+      "from": "packages/provider-pi/server",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "packages/provider-opencode/server",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/provider-opencode/server",
+      "to": "packages/provider-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-core"
+    },
+    {
+      "from": "packages/provider-opencode/server",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "packages/source-control-core/server",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/source-control-core/server",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "packages/shared/markdownChunks.ts",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/source-control-forgejo/server",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/source-control-forgejo/server",
+      "to": "packages/provider-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-core"
+    },
+    {
+      "from": "packages/source-control-forgejo/server",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "packages/source-control-forgejo/server",
+      "to": "packages/source-control-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/source-control-core"
+    },
+    {
+      "from": "packages/source-control-azure-devops/server",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/source-control-azure-devops/server",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "packages/source-control-azure-devops/server",
+      "to": "packages/source-control-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/source-control-core"
+    },
+    {
+      "from": "packages/source-control-bitbucket/server",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/source-control-bitbucket/server",
+      "to": "packages/provider-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-core"
+    },
+    {
+      "from": "packages/source-control-bitbucket/server",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "packages/source-control-bitbucket/server",
+      "to": "packages/source-control-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/source-control-core"
+    },
+    {
+      "from": "packages/source-control-cursor-origin/server",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/source-control-cursor-origin/server",
+      "to": "packages/provider-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-core"
+    },
+    {
+      "from": "packages/source-control-cursor-origin/server",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "packages/source-control-cursor-origin/server",
+      "to": "packages/source-control-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/source-control-core"
+    },
+    {
+      "from": "packages/source-control-gitcafe/server",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/source-control-gitcafe/server",
+      "to": "packages/provider-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-core"
+    },
+    {
+      "from": "packages/source-control-gitcafe/server",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "packages/source-control-gitcafe/server",
+      "to": "packages/source-control-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/source-control-core"
+    },
+    {
+      "from": "packages/source-control-gitlab/server",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/source-control-gitlab/server",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "packages/source-control-gitlab/server",
+      "to": "packages/source-control-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/source-control-core"
+    },
+    {
+      "from": "packages/source-control-tanstack-source/server",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/source-control-tanstack-source/server",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "packages/source-control-tanstack-source/server",
+      "to": "packages/source-control-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/source-control-core"
+    },
+    {
+      "from": "packages/ssh/tunnel.ts",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/ssh/tunnel.ts",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "packages/source-control-github",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "packages/source-control-github",
+      "to": "packages/provider-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/provider-core"
+    },
+    {
+      "from": "packages/source-control-github",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    },
+    {
+      "from": "packages/source-control-github",
+      "to": "packages/source-control-core/server",
+      "kind": "viaduct",
+      "dep": "@t3tools/source-control-core"
+    },
+    {
+      "from": "scripts/scenarios",
+      "to": "packages/contracts/orchestrationV2.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/contracts"
+    },
+    {
+      "from": "scripts/scenarios",
+      "to": "packages/shared/markdownChunks.ts",
+      "kind": "viaduct",
+      "dep": "@t3tools/shared"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "3abbeba582",
+      "date": "2026-12-01",
+      "message": "fix(source-control): route nested GitLab merge requests before GitHub pr",
+      "district": "apps"
+    },
+    {
+      "sha": "8adc39c567",
+      "date": "2026-12-01",
+      "message": "fix(server): parse webhook JSON by media type rather than a parameter su",
+      "district": "apps"
+    },
+    {
+      "sha": "ae9bc1bdf0",
+      "date": "2026-12-01",
+      "message": "fix(server): imported thread titles no longer end in half a flag or join",
+      "district": "apps"
+    },
+    {
+      "sha": "9eba01ec86",
+      "date": "2026-12-01",
+      "message": "fix(web): issue rows show the hand cursor on hover, like pull request ro",
+      "district": "apps"
+    },
+    {
+      "sha": "9b27e5a424",
+      "date": "2026-12-01",
+      "message": "fix(web): second Mod+T keeps right-panel Add menu shortcuts working (#46",
+      "district": "apps"
+    },
+    {
+      "sha": "a1181e85c7",
+      "date": "2026-12-01",
+      "message": "fix(shared): preview .cts files that Linux labels application/typescript",
+      "district": "packages"
+    },
+    {
+      "sha": "286cd6d7ee",
+      "date": "2026-12-01",
+      "message": "fix(server): shortened commit text keeps a joined emoji whole (#46545)",
+      "district": "apps"
+    },
+    {
+      "sha": "42f4bcf63f",
+      "date": "2026-12-01",
+      "message": "fix(client-runtime): highlight inline scripts after bundled env unset op",
+      "district": "apps"
+    },
+    {
+      "sha": "a74c8e5612",
+      "date": "2026-12-04",
+      "message": "fix(web): Workflows list scrolls smoothly and numbers pick a choice from",
+      "district": "apps"
+    },
+    {
+      "sha": "7e1d374762",
+      "date": "2026-12-04",
+      "message": "fix(web): ignore modified navigation keys in table and large text previe",
+      "district": "apps"
+    },
+    {
+      "sha": "915054b0a2",
+      "date": "2026-12-04",
+      "message": "fix(server): agents use a forge CLI when the user asks instead of refusi",
+      "district": "apps"
+    },
+    {
+      "sha": "d443b1a18e",
+      "date": "2026-12-04",
+      "message": "fix(desktop): AppImage deep links open from no_new_privs processes (#490",
+      "district": "apps"
+    },
+    {
+      "sha": "b992c196d4",
+      "date": "2026-12-04",
+      "message": "fix(shared): ignore phantom file links inside image labels and across he",
+      "district": "packages"
+    },
+    {
+      "sha": "975b7aa892",
+      "date": "2026-12-04",
+      "message": "fix(server): a rejected commit-all keeps what a terminal staged while ho",
+      "district": "apps"
+    },
+    {
+      "sha": "8941adb5b3",
+      "date": "2026-12-04",
+      "message": "perf(server): limit history reads when stopping a thread (#48987)",
+      "district": "apps"
+    },
+    {
+      "sha": "f12f153155",
+      "date": "2026-12-04",
+      "message": "fix(web): Escape on a retention rule's switch discards its unsaved age i",
+      "district": "apps"
+    },
+    {
+      "sha": "cd81f5c376",
+      "date": "2026-12-08",
+      "message": "fix(web): a quick second arrow-key viewport resize is no longer lost (#5",
+      "district": "apps"
+    },
+    {
+      "sha": "127e9c1970",
+      "date": "2026-12-08",
+      "message": "fix(web): entering an address from a desktop tab shows the new page (#51",
+      "district": "apps"
+    },
+    {
+      "sha": "dde7b49df1",
+      "date": "2026-12-08",
+      "message": "fix(antigravity): live sessions learn per-model thinking levels for non-",
+      "district": "apps"
+    },
+    {
+      "sha": "30501282d6",
+      "date": "2026-12-08",
+      "message": "fix(web): a diff comment quotes the lines it was started on after a refr",
+      "district": "apps"
+    },
+    {
+      "sha": "63071628ce",
+      "date": "2026-12-08",
+      "message": "fix(server): shells from an updated macOS service run the new t3 (#51345",
+      "district": "apps"
+    },
+    {
+      "sha": "294ded711e",
+      "date": "2026-12-08",
+      "message": "fix(server): Antigravity waits for plugin MCP servers before the first p",
+      "district": "apps"
+    },
+    {
+      "sha": "67ca94f82d",
+      "date": "2026-12-08",
+      "message": "fix(web): empty group drafts keep their group when switching projects (#",
+      "district": "apps"
+    },
+    {
+      "sha": "8f56d15546",
+      "date": "2026-12-08",
+      "message": "fix(web): desktop browser tabs line up after the right panel sheet opens",
+      "district": "apps"
+    },
+    {
+      "sha": "1efd5421a8",
+      "date": "2026-12-11",
+      "message": "feat(mobile): voice settings open on one short screen with the rest unde",
+      "district": "apps"
+    },
+    {
+      "sha": "d93ad2704d",
+      "date": "2026-12-11",
+      "message": "fix(shared): extract JSON after a quoted brace in prose (#53152)",
+      "district": "packages"
+    },
+    {
+      "sha": "9c6d6f124d",
+      "date": "2026-12-11",
+      "message": "fix(shared): Read Aloud reads Codex citations and follow-ups as the chip",
+      "district": "packages"
+    },
+    {
+      "sha": "8afa46bc3a",
+      "date": "2026-12-11",
+      "message": "fix(web): the chosen color scheme shows in Windows contrast themes (#531",
+      "district": "apps"
+    },
+    {
+      "sha": "9b4f3fb3c6",
+      "date": "2026-12-11",
+      "message": "fix(server): Antigravity turns recover from mid-turn network transport d",
+      "district": "apps"
+    },
+    {
+      "sha": "105fd9ad42",
+      "date": "2026-12-11",
+      "message": "fix(web): hover cards and popovers no longer cut a letter in half in sho",
+      "district": "apps"
+    },
+    {
+      "sha": "594284c9a6",
+      "date": "2026-12-11",
+      "message": "fix(web): the browser panel reopens on the tab it showed after an agent ",
+      "district": "apps"
+    },
+    {
+      "sha": "d98975fba0",
+      "date": "2026-12-11",
+      "message": "fix(mobile-nitro): sending a new thread no longer waits on the server, s",
+      "district": "apps"
+    },
+    {
+      "sha": "0546d8a700",
+      "date": "2026-12-11",
+      "message": "perf(server): stream Claude transcripts during auto-memory rollback (#53",
+      "district": "apps"
+    },
+    {
+      "sha": "11b4e3e09e",
+      "date": "2026-12-11",
+      "message": "fix(server): imported Claude sessions are no longer titled <system-remin",
+      "district": "apps"
+    },
+    {
+      "sha": "97878097f8",
+      "date": "2026-12-11",
+      "message": "fix(web): a right-to-left EPUB chapter title keeps its opening words in ",
+      "district": "apps"
+    },
+    {
+      "sha": "54dce92b45",
+      "date": "2026-12-11",
+      "message": "fix(web): link hover excerpt keeps a raw HTML break between words (#5364",
+      "district": "apps"
+    },
+    {
+      "sha": "adaa9aa871",
+      "date": "2026-12-11",
+      "message": "fix(server): Claude import keeps messages sent while Claude was working ",
+      "district": "apps"
+    },
+    {
+      "sha": "107a69e1c2",
+      "date": "2026-12-11",
+      "message": "fix(web): the timeline minimap tooltip runs unwrapped inline HTML text t",
+      "district": "apps"
+    },
+    {
+      "sha": "6f4faae79b",
+      "date": "2026-12-11",
+      "message": "fix(web): a right-to-left project name keeps its opening words in the sc",
+      "district": "apps"
+    },
+    {
+      "sha": "e2ecc68504",
+      "date": "2026-12-11",
+      "message": "fix(server): a cut-off Antigravity subagent transcript no longer shows a",
+      "district": "apps"
+    },
+    {
+      "sha": "337ed197c3",
+      "date": "2026-12-11",
+      "message": "fix(server): t3_pending_request accepts quoted question ids from MCP har",
+      "district": "apps"
+    },
+    {
+      "sha": "8d0fa0c029",
+      "date": "2026-12-11",
+      "message": "fix(web): a right-to-left commit headline in the Code tab diff scope men",
+      "district": "apps"
+    },
+    {
+      "sha": "364e80e55f",
+      "date": "2026-12-11",
+      "message": "fix(web): Welcome opened at /welcome/ shows agent setup (#53637)",
+      "district": "apps"
+    },
+    {
+      "sha": "84305c916b",
+      "date": "2026-12-11",
+      "message": "fix(web): the selected calendar day shows in Windows contrast themes (#5",
+      "district": "apps"
+    },
+    {
+      "sha": "a090b306af",
+      "date": "2026-12-11",
+      "message": "fix(cursor): Grok Build reports the bundled Cursor SDK version (#53679)",
+      "district": "apps"
+    },
+    {
+      "sha": "994feb8fb8",
+      "date": "2026-12-11",
+      "message": "fix(web): the model picker's provider marker stops gliding when reduced ",
+      "district": "apps"
+    },
+    {
+      "sha": "7f4700b224",
+      "date": "2026-12-11",
+      "message": "fix(web): a right-to-left pull request title in the PR status tooltip ke",
+      "district": "apps"
+    },
+    {
+      "sha": "9f49fdc79b",
+      "date": "2026-12-11",
+      "message": "test(server): migrate Areas 1-3 to stories and prune legacy orchestratio",
+      "district": "apps"
+    },
+    {
+      "sha": "1afc29bef5",
+      "date": "2026-12-11",
+      "message": "fix(client): show input when an idle parent waits on a child question (#",
+      "district": "apps"
+    },
+    {
+      "sha": "048060a11a",
+      "date": "2026-12-11",
+      "message": "feat(web): thread menus show keyboard shortcuts for the open thread (#53",
+      "district": "apps"
+    },
+    {
+      "sha": "00788552c8",
+      "date": "2026-12-11",
+      "message": "fix(mobile): keep thread row menu short with More submenu (#53370)",
+      "district": "apps"
+    },
+    {
+      "sha": "d46bf4d428",
+      "date": "2026-12-11",
+      "message": "fix: stuck runs, checkpoint renames, worktree races and four more bugs f",
+      "district": "apps"
+    },
+    {
+      "sha": "98a435d242",
+      "date": "2026-12-11",
+      "message": "fix(client-runtime): OpenCode partial file reads strip line numbers and ",
+      "district": "apps"
+    },
+    {
+      "sha": "106a59ce7d",
+      "date": "2026-12-11",
+      "message": "fix(server): a thread added to a snoozed group is snoozed with it (#5140",
+      "district": "apps"
+    },
+    {
+      "sha": "1020b3e05f",
+      "date": "2026-12-11",
+      "message": "fix(web): lay out right-to-left linked pull request titles right to left",
+      "district": "apps"
+    },
+    {
+      "sha": "4cba472ed2",
+      "date": "2026-12-11",
+      "message": "fix(server): time out stalled Homebrew provider downloads (#53561)",
+      "district": "apps"
+    },
+    {
+      "sha": "46e43d3fec",
+      "date": "2026-12-11",
+      "message": "fix(web): Settings defaults to this computer's service when Local is off",
+      "district": "apps"
+    },
+    {
+      "sha": "52bd693577",
+      "date": "2026-12-11",
+      "message": "fix(server): Claude dictation cleanup no longer inserts literal JSON (#5",
+      "district": "apps"
+    },
+    {
+      "sha": "e974ff50ba",
+      "date": "2026-12-11",
+      "message": "fix(client-runtime): thread groups list above ungrouped threads (#51400)",
+      "district": "apps"
+    },
+    {
+      "sha": "5050fa229e",
+      "date": "2026-12-11",
+      "message": "fix(web): tooltips stop gliding between buttons when reduced motion is o",
+      "district": "apps"
+    },
+    {
+      "sha": "1d7095f79a",
+      "date": "2026-12-11",
+      "message": "fix(web): folded pastes start at pasted-text.txt again after the chip is",
+      "district": "apps"
+    },
+    {
+      "sha": "854b50d608",
+      "date": "2026-12-11",
+      "message": "fix(server): keep the machine awake while a pull request watch waits on ",
+      "district": "apps"
+    },
+    {
+      "sha": "6672ab9806",
+      "date": "2026-12-11",
+      "message": "fix(web): a right-to-left side chat header keeps its opening words (#535",
+      "district": "apps"
+    },
+    {
+      "sha": "e0147e09d7",
+      "date": "2026-12-11",
+      "message": "fix(web): EPUB previews keep data URL fonts and images labelled applicat",
+      "district": "apps"
+    },
+    {
+      "sha": "c1ce18597c",
+      "date": "2026-12-11",
+      "message": "fix(web): grouped thread rows follow the sidebar row layout (#51379)",
+      "district": "apps"
+    },
+    {
+      "sha": "a150860758",
+      "date": "2026-12-11",
+      "message": "fix(web): a right-to-left side chat tab keeps its opening words (#53583)",
+      "district": "apps"
+    },
+    {
+      "sha": "54bf99c63c",
+      "date": "2026-12-11",
+      "message": "feat(web): thread group headings show how many threads have a pull reque",
+      "district": "apps"
+    },
+    {
+      "sha": "ff4f95d0f4",
+      "date": "2026-12-11",
+      "message": "fix(server): terminals on systemd before 250 no longer look busy forever",
+      "district": "apps"
+    },
+    {
+      "sha": "0a766f6b32",
+      "date": "2026-12-11",
+      "message": "fix(web): keep emphasis runs beside punctuation literal in the composer ",
+      "district": "apps"
+    },
+    {
+      "sha": "3be79cbadd",
+      "date": "2026-12-11",
+      "message": "fix(client-runtime): a speed change while read aloud prepares keeps the ",
+      "district": "apps"
+    },
+    {
+      "sha": "080eef3a5f",
+      "date": "2026-12-11",
+      "message": "fix(web): thread group headings show their menu button on hover (#53548)",
+      "district": "apps"
+    },
+    {
+      "sha": "9449e1443b",
+      "date": "2026-12-11",
+      "message": "fix(web): snoozed and settled thread groups start collapsed (#51376)",
+      "district": "apps"
+    },
+    {
+      "sha": "9e5f65ec7c",
+      "date": "2026-12-11",
+      "message": "fix(acp): retain sessions while prompt calls remain open (#50434)",
+      "district": "packages"
+    },
+    {
+      "sha": "8394121945",
+      "date": "2026-12-11",
+      "message": "fix(web): drop backdrop saturation and normalize alpha on dropdown-glass",
+      "district": "apps"
+    },
+    {
+      "sha": "4c770c40c9",
+      "date": "2026-12-11",
+      "message": "fix(web): Option+E, I, N and U shortcuts record without a keyboard layou",
+      "district": "apps"
+    },
+    {
+      "sha": "35d6cb6146",
+      "date": "2026-12-11",
+      "message": "fix(shared): Find in Thread finds files cited in multi-paragraph footnot",
+      "district": "packages"
+    },
+    {
+      "sha": "1bf12166c3",
+      "date": "2026-12-11",
+      "message": "fix(web): dragging a right-to-left thread keeps its opening words in the",
+      "district": "apps"
+    },
+    {
+      "sha": "6d884423ee",
+      "date": "2026-12-11",
+      "message": "fix(web): a right-to-left saved view name keeps its opening words in the",
+      "district": "apps"
+    },
+    {
+      "sha": "4872593493",
+      "date": "2026-12-11",
+      "message": "fix(server): a subagent no longer inherits its parent thread's move (#53",
+      "district": "apps"
+    },
+    {
+      "sha": "ab2e87531d",
+      "date": "2026-12-11",
+      "message": "fix(web): a right-to-left commit subject in the Commits menu keeps its o",
+      "district": "apps"
+    },
+    {
+      "sha": "67f96926f1",
+      "date": "2026-12-11",
+      "message": "chore(lint): Effect rules in Oxlint, one suppression syntax, and no warn",
+      "district": "oxlint-plugin-t3code"
+    },
+    {
+      "sha": "12ef4bc393",
+      "date": "2026-12-11",
+      "message": "fix(claude): failed web searches keep the provider's error text (#53529)",
+      "district": "apps"
+    }
+  ]
+}
