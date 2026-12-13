@@ -138,16 +138,38 @@ function isRemoteRepoSpec(spec) {
   return false;
 }
 
-function cloneRemoteTarget(spec) {
+function checkoutSourceOnly(cloneDir) {
+  const sparsePatterns = [
+    '/*',
+    '!*.mp4', '!*.gif', '!*.png', '!*.jpg', '!*.jpeg', '!*.webp', '!*.ico', '!*.bmp',
+    '!*.mp3', '!*.wav', '!*.ogg', '!*.mov', '!*.avi', '!*.mkv',
+    '!*.zip', '!*.tar', '!*.gz', '!*.7z', '!*.rar', '!*.pdf',
+    '!*.woff', '!*.woff2', '!*.ttf', '!*.eot', '!*.otf',
+    '!*.exe', '!*.dll', '!*.so', '!*.dylib', '!*.bin', '!*.wasm',
+    '!*.db', '!*.sqlite', '!*.sqlite3', '!*.lock',
+    '!package-lock.json', '!pnpm-lock.yaml', '!yarn.lock'
+  ].join('\n') + '\n';
+
+  spawnSync('git', ['-C', cloneDir, 'sparse-checkout', 'init', '--no-cone'], { stdio: 'ignore' });
+  const sparseFile = path.join(cloneDir, '.git', 'info', 'sparse-checkout');
+  fs.mkdirSync(path.dirname(sparseFile), { recursive: true });
+  fs.writeFileSync(sparseFile, sparsePatterns, 'utf8');
+  spawnSync('git', ['-C', cloneDir, 'checkout', 'HEAD'], { stdio: 'inherit' });
+}
+
+function cloneRemoteTarget(spec, { maxCommits = 100 } = {}) {
   const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), 'archplan-remote-'));
   const repoName = spec.replace(/\.git$/i, '').split(/[/:]/).filter(Boolean).pop() || 'repo';
   const cloneDir = path.join(tmpBase, repoName);
+  const depth = String(Math.max(10, Math.min(200, maxCommits || 100)));
+  const fastGitArgs = ['--filter=blob:none', '--no-checkout', `--depth=${depth}`, '--single-branch', '--no-tags'];
 
-  console.log(`[ARCHPLAN] Fetching remote repository "${spec}" into temporary sandbox...`);
+  console.log(`[ARCHPLAN] Fast-fetching source tree & git history for "${spec}" (skipping media/binaries)...`);
 
   // Try `gh repo clone` first (handles authenticated private GitHub repos seamlessly)
-  const ghRes = spawnSync('gh', ['repo', 'clone', spec, cloneDir], { stdio: 'inherit' });
+  const ghRes = spawnSync('gh', ['repo', 'clone', spec, cloneDir, '--', ...fastGitArgs], { stdio: 'inherit' });
   if (ghRes.status === 0 && fs.existsSync(cloneDir)) {
+    checkoutSourceOnly(cloneDir);
     return { cloneDir, tmpBase, defaultName: repoName };
   }
 
@@ -155,8 +177,9 @@ function cloneRemoteTarget(spec) {
   const gitUrl = /^(https?:\/\/|git@|ssh:\/\/)/i.test(spec)
     ? spec
     : `https://github.com/${spec.replace(/\.git$/i, '')}.git`;
-  const gitRes = spawnSync('git', ['clone', gitUrl, cloneDir], { stdio: 'inherit' });
+  const gitRes = spawnSync('git', ['clone', ...fastGitArgs, gitUrl, cloneDir], { stdio: 'inherit' });
   if (gitRes.status === 0 && fs.existsSync(cloneDir)) {
+    checkoutSourceOnly(cloneDir);
     return { cloneDir, tmpBase, defaultName: repoName };
   }
 
@@ -168,10 +191,10 @@ async function loadOrScanTarget(targetArg, flags = {}) {
   const rawTarget = flags.input || targetArg;
 
   if (isRemoteRepoSpec(rawTarget)) {
-    const { cloneDir, tmpBase, defaultName } = cloneRemoteTarget(rawTarget);
+    const maxCommits = flags['max-commits'] ? parseInt(flags['max-commits'], 10) : 100;
+    const maxBuildings = flags['max-buildings'] ? parseInt(flags['max-buildings'], 10) : 180;
+    const { cloneDir, tmpBase, defaultName } = cloneRemoteTarget(rawTarget, { maxCommits });
     try {
-      const maxCommits = flags['max-commits'] ? parseInt(flags['max-commits'], 10) : 100;
-      const maxBuildings = flags['max-buildings'] ? parseInt(flags['max-buildings'], 10) : 180;
       const data = await scanRepository(cloneDir, {
         maxCommits: Number.isFinite(maxCommits) ? maxCommits : 100,
         maxBuildings: Number.isFinite(maxBuildings) ? maxBuildings : 180,
