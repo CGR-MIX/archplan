@@ -245,17 +245,34 @@ export class BlueprintRenderer {
       const f = faces[i];
       const fill = washMode
         ? rgba(f.tint, f.alpha * 0.68 * alphaScale)
-        : null;
-      this.drawPoly(ctx, f.pts, fill, `rgba(32, 34, 32, ${(0.32 * alphaScale).toFixed(3)})`, 0.55);
+        : rgba(pal.rgb, 0.035 * alphaScale);
+      const backStroke = washMode
+        ? `rgba(32, 34, 32, ${(0.32 * alphaScale).toFixed(3)})`
+        : rgba(pal.rgb, (0.58 * alphaScale).toFixed(3));
+      this.drawPoly(ctx, f.pts, fill, backStroke, washMode ? 0.55 : 0.72);
     }
 
-    // Front faces with stronger architectural ink
+    // Front faces with stronger architectural ink (or colored X-Ray structural wireframe)
     for (let i = 3; i < faces.length; i++) {
       const f = faces[i];
       const fill = washMode
         ? rgba(f.tint, (f.alpha + (isHighlighted ? 0.11 : 0)) * alphaScale)
-        : null;
-      this.drawPoly(ctx, f.pts, fill, strokeColor, lw);
+        : rgba(pal.rgb, (isHighlighted ? 0.14 : 0.045) * alphaScale);
+      const frontStroke = washMode
+        ? strokeColor
+        : (isHighlighted ? `rgba(190, 58, 42, ${(0.95 * alphaScale).toFixed(3)})` : rgba(pal.rgb, (0.88 * alphaScale).toFixed(3)));
+      this.drawPoly(ctx, f.pts, fill, frontStroke, lw);
+    }
+
+    // In X-Ray mode (!washMode), draw internal diagonal structural cross-bracing core
+    if (!washMode) {
+      ctx.save();
+      ctx.strokeStyle = rgba(pal.rgb, 0.42 * alphaScale);
+      ctx.lineWidth = 0.55;
+      ctx.setLineDash([2.5, 2.5]);
+      this.drawLine(ctx, v[0], v[6], ctx.strokeStyle, 0.55);
+      this.drawLine(ctx, v[1], v[7], ctx.strokeStyle, 0.55);
+      ctx.restore();
     }
 
     return v;
@@ -338,10 +355,12 @@ export class BlueprintRenderer {
     }
     sides.sort((a, b2) => a.depth - b2.depth);
 
-    const strokeMain = `rgba(27, 29, 28, ${((isHighlighted ? 0.92 : 0.72) * alphaScale).toFixed(3)})`;
+    const strokeMain = washMode
+      ? `rgba(27, 29, 28, ${((isHighlighted ? 0.92 : 0.72) * alphaScale).toFixed(3)})`
+      : (isHighlighted ? `rgba(190, 58, 42, ${(0.95 * alphaScale).toFixed(3)})` : rgba(pal.rgb, (0.86 * alphaScale).toFixed(3)));
     for (let i = 0; i < sides.length; i++) {
       const s = sides[i];
-      const fill = washMode ? rgba(s.tint, s.alpha * alphaScale) : null;
+      const fill = washMode ? rgba(s.tint, s.alpha * alphaScale) : rgba(pal.rgb, 0.04 * alphaScale);
       this.drawPoly(ctx, s.pts, fill, strokeMain, isHighlighted ? 1.15 : 0.75);
     }
 
