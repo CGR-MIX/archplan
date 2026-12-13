@@ -1184,13 +1184,13 @@ html, body {
 
           <span class="toolbar-divider"></span>
 
-          <button id="btn-palette" class="tool-btn active" title="Toggle Architectural Wash / Wireframe X-Ray">
-            <svg viewBox="0 0 20 20" width="16" height="16">
-              <path d="M10 2.5a7.5 7.5 0 1 0 0 15c1.1 0 1.8-.7 1.8-1.6 0-.4-.2-.8-.4-1.1-.2-.3-.3-.6-.3-1 0-.9.7-1.6 1.6-1.6h1.3A3.5 3.5 0 0 0 17.5 8.7C17.5 5.2 14.1 2.5 10 2.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
-              <circle cx="6.5" cy="8.5" r="1" fill="currentColor"/>
-              <circle cx="9.5" cy="6.2" r="1" fill="currentColor"/>
-              <circle cx="13" cy="7.5" r="1" fill="currentColor"/>
+          <button id="btn-palette" class="tool-pill-btn" title="Toggle Wireframe X-Ray / Architectural Wash (Hotkey: W)">
+            <svg viewBox="0 0 20 20" width="14" height="14">
+              <polygon points="10,2 17.5,6.2 17.5,13.8 10,18 2.5,13.8 2.5,6.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+              <polyline points="2.5,6.2 10,10.4 17.5,6.2" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <line x1="10" y1="10.4" x2="10" y2="18" stroke="currentColor" stroke-width="1.2"/>
             </svg>
+            <span id="label-xray">X-Ray</span>
           </button>
 
           <button id="btn-links" class="tool-btn active" title="Toggle Viaducts & Conduits">
@@ -1919,17 +1919,34 @@ class BlueprintRenderer {
       const f = faces[i];
       const fill = washMode
         ? rgba(f.tint, f.alpha * 0.68 * alphaScale)
-        : null;
-      this.drawPoly(ctx, f.pts, fill, `rgba(32, 34, 32, ${(0.32 * alphaScale).toFixed(3)})`, 0.55);
+        : rgba(pal.rgb, 0.035 * alphaScale);
+      const backStroke = washMode
+        ? `rgba(32, 34, 32, ${(0.32 * alphaScale).toFixed(3)})`
+        : rgba(pal.rgb, (0.58 * alphaScale).toFixed(3));
+      this.drawPoly(ctx, f.pts, fill, backStroke, washMode ? 0.55 : 0.72);
     }
 
-    // Front faces with stronger architectural ink
+    // Front faces with stronger architectural ink (or colored X-Ray structural wireframe)
     for (let i = 3; i < faces.length; i++) {
       const f = faces[i];
       const fill = washMode
         ? rgba(f.tint, (f.alpha + (isHighlighted ? 0.11 : 0)) * alphaScale)
-        : null;
-      this.drawPoly(ctx, f.pts, fill, strokeColor, lw);
+        : rgba(pal.rgb, (isHighlighted ? 0.14 : 0.045) * alphaScale);
+      const frontStroke = washMode
+        ? strokeColor
+        : (isHighlighted ? `rgba(190, 58, 42, ${(0.95 * alphaScale).toFixed(3)})` : rgba(pal.rgb, (0.88 * alphaScale).toFixed(3)));
+      this.drawPoly(ctx, f.pts, fill, frontStroke, lw);
+    }
+
+    // In X-Ray mode (!washMode), draw internal diagonal structural cross-bracing core
+    if (!washMode) {
+      ctx.save();
+      ctx.strokeStyle = rgba(pal.rgb, 0.42 * alphaScale);
+      ctx.lineWidth = 0.55;
+      ctx.setLineDash([2.5, 2.5]);
+      this.drawLine(ctx, v[0], v[6], ctx.strokeStyle, 0.55);
+      this.drawLine(ctx, v[1], v[7], ctx.strokeStyle, 0.55);
+      ctx.restore();
     }
 
     return v;
@@ -2012,10 +2029,12 @@ class BlueprintRenderer {
     }
     sides.sort((a, b2) => a.depth - b2.depth);
 
-    const strokeMain = `rgba(27, 29, 28, ${((isHighlighted ? 0.92 : 0.72) * alphaScale).toFixed(3)})`;
+    const strokeMain = washMode
+      ? `rgba(27, 29, 28, ${((isHighlighted ? 0.92 : 0.72) * alphaScale).toFixed(3)})`
+      : (isHighlighted ? `rgba(190, 58, 42, ${(0.95 * alphaScale).toFixed(3)})` : rgba(pal.rgb, (0.86 * alphaScale).toFixed(3)));
     for (let i = 0; i < sides.length; i++) {
       const s = sides[i];
-      const fill = washMode ? rgba(s.tint, s.alpha * alphaScale) : null;
+      const fill = washMode ? rgba(s.tint, s.alpha * alphaScale) : rgba(pal.rgb, 0.04 * alphaScale);
       this.drawPoly(ctx, s.pts, fill, strokeMain, isHighlighted ? 1.15 : 0.75);
     }
 
@@ -2667,6 +2686,8 @@ const gridStep = 40;
     ctx.save();
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     ctx.clearRect(0, 0, this.width, this.height);
+    ctx.fillStyle = '#F5F2EB';
+    ctx.fillRect(0, 0, this.width, this.height);
 
     if (!this.layout) {
       ctx.restore();
@@ -3319,12 +3340,12 @@ async function loadInitialArchData() {
     return window.__T3CODE_ARCH_DATA__;
   }
   try {
-    const apiRes = await Promise.resolve({ ok: true, json: async () => window.__T3CODE_ARCH_DATA__ });
+    const apiRes = await fetch('/api/arch');
     if (apiRes.ok) {
       return await apiRes.json();
     }
   } catch (_) {}
-  const response = await Promise.resolve({ ok: true, json: async () => window.__T3CODE_ARCH_DATA__ });
+  const response = await fetch('./data/t3code-arch.json');
   return await response.json();
 }
 
@@ -3769,10 +3790,31 @@ async function initApp() {
   window.addEventListener('keydown', (e) => {
     const tag = (document.activeElement?.tagName || '').toLowerCase();
     const isInput = tag === 'input' || tag === 'textarea' || document.activeElement?.isContentEditable;
-    if (e.key === '/' && !isInput && moduleSearch) {
+    if (isInput) return;
+
+    if (e.key === '/' && moduleSearch) {
       e.preventDefault();
       moduleSearch.focus();
       moduleSearch.select();
+    } else if (e.key === 'q' || e.key === 'Q') {
+      const cam = renderer.getCamera();
+      renderer.setCamera({ yaw: cam.yaw + 0.12 });
+      syncCompass();
+      needsRender = true;
+    } else if (e.key === 'e' || e.key === 'E') {
+      const cam = renderer.getCamera();
+      renderer.setCamera({ yaw: cam.yaw - 0.12 });
+      syncCompass();
+      needsRender = true;
+    } else if (e.key === 'w' || e.key === 'W') {
+      if (btnPalette) btnPalette.click();
+    } else if (e.key === 'v' || e.key === 'V') {
+      if (btnLinks) btnLinks.click();
+    } else if (e.key === 'r' || e.key === 'R') {
+      resetAndFitView();
+    } else if (e.key === ' ') {
+      e.preventDefault();
+      setPlayState(!isPlaying);
     }
   });
 
@@ -4104,9 +4146,10 @@ async function initApp() {
   }
 
   if (btnPalette) {
+    btnPalette.classList.toggle('active', !washMode);
     btnPalette.addEventListener('click', () => {
       washMode = !washMode;
-      btnPalette.classList.toggle('active', washMode);
+      btnPalette.classList.toggle('active', !washMode);
       renderer.setState({ washMode });
       needsRender = true;
     });
