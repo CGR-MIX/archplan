@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn, spawnSync } from 'node:child_process';
 
-import { scanRepository } from '../src/cli/scanner.js';
+import { scanRepository, scanRemoteGitHubRepo } from '../src/cli/scanner.js';
 import { startServer } from '../src/cli/server.js';
 import { generateA1Svg } from '../src/cli/exportSvgHeadless.js';
 
@@ -193,11 +193,23 @@ async function loadOrScanTarget(targetArg, flags = {}) {
   if (isRemoteRepoSpec(rawTarget)) {
     const maxCommits = flags['max-commits'] ? parseInt(flags['max-commits'], 10) : 100;
     const maxBuildings = flags['max-buildings'] ? parseInt(flags['max-buildings'], 10) : 180;
+    const opts = {
+      maxCommits: Number.isFinite(maxCommits) ? maxCommits : 100,
+      maxBuildings: Number.isFinite(maxBuildings) ? maxBuildings : 180,
+      projectName: flags.name || undefined
+    };
+
+    try {
+      const data = await scanRemoteGitHubRepo(rawTarget, opts);
+      return { data, sourcePath: null, isJson: true };
+    } catch {
+      // Fallback to shallow git clone for non-GitHub URLs or offline gh CLI
+    }
+
     const { cloneDir, tmpBase, defaultName } = cloneRemoteTarget(rawTarget, { maxCommits });
     try {
       const data = await scanRepository(cloneDir, {
-        maxCommits: Number.isFinite(maxCommits) ? maxCommits : 100,
-        maxBuildings: Number.isFinite(maxBuildings) ? maxBuildings : 180,
+        ...opts,
         projectName: flags.name || defaultName
       });
       return { data, sourcePath: null, isJson: true };
