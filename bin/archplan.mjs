@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 
 import { scanRepository } from '../src/cli/scanner.js';
 import { startServer } from '../src/cli/server.js';
@@ -29,24 +30,35 @@ Usage:
   archplan <command> [target] [options]
 
 Commands:
-  scan [dir]                 Scan a repository and generate an archplan JSON model
-    --out <file>             Output JSON path (default: ./archplan.json)
-    --max-commits <n>        Max git commits to analyze (default: 40)
+  scan [dir-or-repo]         Scan a local directory OR remote GitHub repo (owner/repo or URL)
+    -o, --out <file>         Output JSON path (default: ./archplan.json)
+    --max-buildings <n>      Max building modules to group (default: 180)
+    --max-commits <n>        Max git commits to analyze (default: 100)
     --name <title>           Override project display name
 
-  serve [dir-or-json]        Scan directory (or load JSON) and launch interactive studio
+  serve [target]             Scan local/remote repo (or load JSON) and launch interactive studio
+    -i, --input <target>     Input directory, JSON file, or GitHub owner/repo
     --port <n>               HTTP port (default: 4173)
     --no-open                Do not automatically open browser
 
-  export [dir-or-json]       Export architectural sheet or standalone bundle
-    --format <svg|html|json> Output format (default: svg)
-    --out <file>             Output file path
+  export [target]            Export architectural sheet or standalone bundle
+    -i, --input <target>     Input directory, JSON file, or GitHub owner/repo
+    -f, --format <fmt>       Output format: svg | html | json (default: svg)
+    -o, --out <file>         Output file path
 
 Global Options:
   -h, --help                 Show this help message
   -v, --version              Show CLI version
 `.trim());
 }
+
+const SHORT_FLAG_MAP = {
+  '-o': 'out',
+  '-i': 'input',
+  '-f': 'format',
+  '-p': 'port',
+  '-n': 'name'
+};
 
 function parseArgs(argv) {
   const args = argv.slice(2);
@@ -61,6 +73,13 @@ function parseArgs(argv) {
       flags.version = true;
     } else if (arg === '--no-open') {
       flags.noOpen = true;
+    } else if (SHORT_FLAG_MAP[arg]) {
+      const key = SHORT_FLAG_MAP[arg];
+      if (i + 1 < args.length && !args[i + 1].startsWith('-')) {
+        flags[key] = args[++i];
+      } else {
+        flags[key] = true;
+      }
     } else if (arg.startsWith('--')) {
       const [key, inlineVal] = arg.slice(2).split('=');
       if (inlineVal !== undefined) {
@@ -109,8 +128,66 @@ function printSummary(data, outPath = null) {
   console.log(`└──────────────────────────────────────────────────────────────┘\n`);
 }
 
+function isRemoteRepoSpec(spec) {
+  if (!spec || typeof spec !== 'string') return false;
+  if (/^(https?:\/\/|git@|ssh:\/\/)/i.test(spec)) return true;
+  if (/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(spec)) {
+    const localCandidate = path.resolve(process.cwd(), spec);
+    if (!fs.existsSync(localCandidate)) return true;
+  }
+  return false;
+}
+
+function cloneRemoteTarget(spec) {
+  const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), 'archplan-remote-'));
+  const repoName = spec.replace(/\.git$/i, '').split(/[/:]/).filter(Boolean).pop() || 'repo';
+  const cloneDir = path.join(tmpBase, repoName);
+
+  console.log(`[ARCHPLAN] Fetching remote repository "${spec}" into temporary sandbox...`);
+
+  // Try `gh repo clone` first (handles authenticated private GitHub repos seamlessly)
+  const ghRes = spawnSync('gh', ['repo', 'clone', spec, cloneDir], { stdio: 'inherit' });
+  if (ghRes.status === 0 && fs.existsSync(cloneDir)) {
+    return { cloneDir, tmpBase, defaultName: repoName };
+  }
+
+  // Fallback to `git clone`
+  const gitUrl = /^(https?:\/\/|git@|ssh:\/\/)/i.test(spec)
+    ? spec
+    : `https://github.com/${spec.replace(/\.git$/i, '')}.git`;
+  const gitRes = spawnSync('git', ['clone', gitUrl, cloneDir], { stdio: 'inherit' });
+  if (gitRes.status === 0 && fs.existsSync(cloneDir)) {
+    return { cloneDir, tmpBase, defaultName: repoName };
+  }
+
+  fs.rmSync(tmpBase, { recursive: true, force: true });
+  throw new Error(`Failed to clone remote repository: ${spec}`);
+}
+
 async function loadOrScanTarget(targetArg, flags = {}) {
-  const resolved = targetArg ? path.resolve(process.cwd(), targetArg) : process.cwd();
+  const rawTarget = flags.input || targetArg;
+
+  if (isRemoteRepoSpec(rawTarget)) {
+    const { cloneDir, tmpBase, defaultName } = cloneRemoteTarget(rawTarget);
+    try {
+      const maxCommits = flags['max-commits'] ? parseInt(flags['max-commits'], 10) : 100;
+      const maxBuildings = flags['max-buildings'] ? parseInt(flags['max-buildings'], 10) : 180;
+      const data = await scanRepository(cloneDir, {
+        maxCommits: Number.isFinite(maxCommits) ? maxCommits : 100,
+        maxBuildings: Number.isFinite(maxBuildings) ? maxBuildings : 180,
+        projectName: flags.name || defaultName
+      });
+      return { data, sourcePath: null, isJson: true };
+    } finally {
+      try {
+        fs.rmSync(tmpBase, { recursive: true, force: true });
+      } catch {
+        // Ignore cleanup errors on Windows file locks
+      }
+    }
+  }
+
+  const resolved = rawTarget ? path.resolve(process.cwd(), rawTarget) : process.cwd();
 
   if (resolved.endsWith('.json') && fs.existsSync(resolved) && fs.statSync(resolved).isFile()) {
     const raw = fs.readFileSync(resolved, 'utf8');
@@ -119,12 +196,14 @@ async function loadOrScanTarget(targetArg, flags = {}) {
   }
 
   if (!fs.existsSync(resolved) || !fs.statSync(resolved).isDirectory()) {
-    throw new Error(`Target path does not exist or is not a directory/JSON file: ${resolved}`);
+    throw new Error(`Target path does not exist or is not a directory/JSON/GitHub repo: ${rawTarget || resolved}`);
   }
 
-  const maxCommits = flags['max-commits'] ? parseInt(flags['max-commits'], 10) : 40;
+  const maxCommits = flags['max-commits'] ? parseInt(flags['max-commits'], 10) : 100;
+  const maxBuildings = flags['max-buildings'] ? parseInt(flags['max-buildings'], 10) : 180;
   const data = await scanRepository(resolved, {
-    maxCommits: Number.isFinite(maxCommits) ? maxCommits : 40,
+    maxCommits: Number.isFinite(maxCommits) ? maxCommits : 100,
+    maxBuildings: Number.isFinite(maxBuildings) ? maxBuildings : 180,
     projectName: flags.name || undefined
   });
 
@@ -218,7 +297,7 @@ async function run() {
   }
 
   if (command === 'scan') {
-    const targetDir = positionals[1] || process.cwd();
+    const targetDir = flags.input || positionals[1] || process.cwd();
     const outFile = path.resolve(process.cwd(), flags.out || './archplan.json');
     const { data } = await loadOrScanTarget(targetDir, flags);
 
@@ -229,7 +308,7 @@ async function run() {
   }
 
   if (command === 'serve') {
-    const targetArg = positionals[1] || process.cwd();
+    const targetArg = flags.input || positionals[1] || process.cwd();
     const port = flags.port ? parseInt(flags.port, 10) : 4173;
     const { data, sourcePath, isJson } = await loadOrScanTarget(targetArg, flags);
 
@@ -263,7 +342,7 @@ async function run() {
   }
 
   if (command === 'export') {
-    const targetArg = positionals[1] || process.cwd();
+    const targetArg = flags.input || positionals[1] || process.cwd();
     const format = String(flags.format || 'svg').toLowerCase();
     const { data } = await loadOrScanTarget(targetArg, flags);
 
