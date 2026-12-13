@@ -816,9 +816,10 @@ async function initApp() {
   }
 
   if (btnPalette) {
+    btnPalette.classList.toggle('active', !washMode);
     btnPalette.addEventListener('click', () => {
       washMode = !washMode;
-      btnPalette.classList.toggle('active', washMode);
+      btnPalette.classList.toggle('active', !washMode);
       renderer.setState({ washMode });
       needsRender = true;
     });
