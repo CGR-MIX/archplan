@@ -460,10 +460,31 @@ async function initApp() {
   window.addEventListener('keydown', (e) => {
     const tag = (document.activeElement?.tagName || '').toLowerCase();
     const isInput = tag === 'input' || tag === 'textarea' || document.activeElement?.isContentEditable;
-    if (e.key === '/' && !isInput && moduleSearch) {
+    if (isInput) return;
+
+    if (e.key === '/' && moduleSearch) {
       e.preventDefault();
       moduleSearch.focus();
       moduleSearch.select();
+    } else if (e.key === 'q' || e.key === 'Q') {
+      const cam = renderer.getCamera();
+      renderer.setCamera({ yaw: cam.yaw + 0.12 });
+      syncCompass();
+      needsRender = true;
+    } else if (e.key === 'e' || e.key === 'E') {
+      const cam = renderer.getCamera();
+      renderer.setCamera({ yaw: cam.yaw - 0.12 });
+      syncCompass();
+      needsRender = true;
+    } else if (e.key === 'w' || e.key === 'W') {
+      if (btnPalette) btnPalette.click();
+    } else if (e.key === 'v' || e.key === 'V') {
+      if (btnLinks) btnLinks.click();
+    } else if (e.key === 'r' || e.key === 'R') {
+      resetAndFitView();
+    } else if (e.key === ' ') {
+      e.preventDefault();
+      setPlayState(!isPlaying);
     }
   });
 
@@ -645,8 +666,8 @@ async function initApp() {
           if (btnResetView) btnResetView.classList.remove('active');
         }
         renderer.setCamera({
-          yaw: cam.yaw + dx * 0.0065,
-          pitch: Math.max(0.25, Math.min(1.22, cam.pitch + dy * 0.0055)),
+          yaw: cam.yaw - dx * 0.0065,
+          pitch: Math.max(0.25, Math.min(1.22, cam.pitch - dy * 0.0055)),
         });
         syncCompass();
       }
