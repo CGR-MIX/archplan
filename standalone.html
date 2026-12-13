@@ -3954,8 +3954,8 @@ async function initApp() {
           if (btnResetView) btnResetView.classList.remove('active');
         }
         renderer.setCamera({
-          yaw: cam.yaw + dx * 0.0065,
-          pitch: Math.max(0.25, Math.min(1.22, cam.pitch + dy * 0.0055)),
+          yaw: cam.yaw - dx * 0.0065,
+          pitch: Math.max(0.25, Math.min(1.22, cam.pitch - dy * 0.0055)),
         });
         syncCompass();
       }
